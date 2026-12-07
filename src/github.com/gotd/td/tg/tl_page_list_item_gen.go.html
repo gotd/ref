@@ -585,7 +585,7 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-271"><code>	<span class="comment">// Checked field of PageListItemBlocks.</span></code></span>
 <span class="codeline" id="line-272"><code>	<a href="../../../../../use/github.com/gotd/td/tg..PageListItemBlocks.Checked.html" class="ident">Checked</a> <a href="../../../../../pkg/builtin.html#name-bool" class="ident">bool</a></code></span>
 <span class="codeline" id="line-273"><code>	<span class="comment">// Blocks</span></code></span>
-<span class="codeline" id="line-274"><code>	<a href="../../../../../use/github.com/gotd/td/tg..PageListItemBlocks.Blocks.html" class="ident">Blocks</a> []<a href="tl_page_block_gen.go.html#line-7812" class="ident">PageBlockClass</a></code></span>
+<span class="codeline" id="line-274"><code>	<a href="../../../../../use/github.com/gotd/td/tg..PageListItemBlocks.Blocks.html" class="ident">Blocks</a> []<a href="tl_page_block_gen.go.html#line-7865" class="ident">PageBlockClass</a></code></span>
 <span class="codeline" id="line-275"><code>}</code></span>
 <span class="codeline" id="line-276"><code></code></span>
 <span class="codeline" id="line-277"><code><span class="comment">// PageListItemBlocksTypeID is TL type id of PageListItemBlocks.</span></code></span>
@@ -637,7 +637,7 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-323"><code><span class="keyword">func</span> (<label for="r63" class="ident">p</label> *<a href="#line-266" class="ident">PageListItemBlocks</a>) <label for="r64" class="ident"><a href="../../../../../use/github.com/gotd/td/tg..PageListItemBlocks.FillFrom.html" class="ident">FillFrom</a></label>(<label for="r65" class="ident">from</label> <span class="keyword">interface</span> {</code></span>
 <span class="codeline" id="line-324"><code>	<label for="r66" class="ident">GetCheckbox</label>() (<label for="r67" class="ident">value</label> <a href="../../../../../pkg/builtin.html#name-bool" class="ident">bool</a>)</code></span>
 <span class="codeline" id="line-325"><code>	<label for="r68" class="ident">GetChecked</label>() (<label for="r69" class="ident">value</label> <a href="../../../../../pkg/builtin.html#name-bool" class="ident">bool</a>)</code></span>
-<span class="codeline" id="line-326"><code>	<label for="r70" class="ident">GetBlocks</label>() (<label for="r71" class="ident">value</label> []<a href="tl_page_block_gen.go.html#line-7812" class="ident">PageBlockClass</a>)</code></span>
+<span class="codeline" id="line-326"><code>	<label for="r70" class="ident">GetBlocks</label>() (<label for="r71" class="ident">value</label> []<a href="tl_page_block_gen.go.html#line-7865" class="ident">PageBlockClass</a>)</code></span>
 <span class="codeline" id="line-327"><code>}) {</code></span>
 <span class="codeline" id="line-328"><code>	<label for="r63" class="ident">p</label>.<a href="#line-270" class="ident">Checkbox</a> = <label for="r65" class="ident">from</label>.<label for="r66" class="ident">GetCheckbox</label>()</code></span>
 <span class="codeline" id="line-329"><code>	<label for="r63" class="ident">p</label>.<a href="#line-272" class="ident">Checked</a> = <label for="r65" class="ident">from</label>.<label for="r68" class="ident">GetChecked</label>()</code></span>
@@ -755,10 +755,10 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-441"><code>		}</code></span>
 <span class="codeline" id="line-442"><code></code></span>
 <span class="codeline" id="line-443"><code>		<span class="keyword">if</span> <label for="r97" class="ident">headerLen</label> &gt; <span class="lit-number">0</span> {</code></span>
-<span class="codeline" id="line-444"><code>			<label for="r93" class="ident">p</label>.<a href="#line-274" class="ident">Blocks</a> = <a href="../../../../../pkg/builtin.html#name-make" class="ident">make</a>([]<a href="tl_page_block_gen.go.html#line-7812" class="ident">PageBlockClass</a>, <span class="lit-number">0</span>, <label for="r97" class="ident">headerLen</label>%<a href="../../../../../pkg/github.com/gotd/td/bin.html" class="ident i6">bin</a>.<a href="../bin/const.go.html#line-4" class="ident">PreallocateLimit</a>)</code></span>
+<span class="codeline" id="line-444"><code>			<label for="r93" class="ident">p</label>.<a href="#line-274" class="ident">Blocks</a> = <a href="../../../../../pkg/builtin.html#name-make" class="ident">make</a>([]<a href="tl_page_block_gen.go.html#line-7865" class="ident">PageBlockClass</a>, <span class="lit-number">0</span>, <label for="r97" class="ident">headerLen</label>%<a href="../../../../../pkg/github.com/gotd/td/bin.html" class="ident i6">bin</a>.<a href="../bin/const.go.html#line-4" class="ident">PreallocateLimit</a>)</code></span>
 <span class="codeline" id="line-445"><code>		}</code></span>
 <span class="codeline" id="line-446"><code>		<span class="keyword">for</span> <label for="r99" class="ident">idx</label> := <span class="lit-number">0</span>; <label for="r99" class="ident">idx</label> &lt; <label for="r97" class="ident">headerLen</label>; <label for="r99" class="ident">idx</label>++ {</code></span>
-<span class="codeline" id="line-447"><code>			<label for="r100" class="ident">value</label>, <label for="r101" class="ident">err</label> := <a href="tl_page_block_gen.go.html#line-7832" class="ident">DecodePageBlock</a>(<label for="r95" class="ident">b</label>)</code></span>
+<span class="codeline" id="line-447"><code>			<label for="r100" class="ident">value</label>, <label for="r101" class="ident">err</label> := <a href="tl_page_block_gen.go.html#line-7885" class="ident">DecodePageBlock</a>(<label for="r95" class="ident">b</label>)</code></span>
 <span class="codeline" id="line-448"><code>			<span class="keyword">if</span> <label for="r101" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
 <span class="codeline" id="line-449"><code>				<span class="keyword">return</span> <a href="../../../../../pkg/fmt.html" class="ident i2">fmt</a>.<a href="../../../../fmt/errors.go.html#line-23" class="ident">Errorf</a>(<span class="lit-string">"unable to decode pageListItemBlocks#63ca67aa: field blocks: %w"</span>, <label for="r101" class="ident">err</label>)</code></span>
 <span class="codeline" id="line-450"><code>			}</code></span>
@@ -807,7 +807,7 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-493"><code>}</code></span>
 <span class="codeline" id="line-494"><code></code></span>
 <span class="codeline" id="line-495"><code><span class="comment">// GetBlocks returns value of Blocks field.</span></code></span>
-<span class="codeline" id="line-496"><code><span class="keyword">func</span> (<label for="r114" class="ident">p</label> *<a href="#line-266" class="ident">PageListItemBlocks</a>) <label for="r115" class="ident"><a href="../../../../../use/github.com/gotd/td/tg..PageListItemBlocks.GetBlocks.html" class="ident">GetBlocks</a></label>() (<label for="r116" class="ident">value</label> []<a href="tl_page_block_gen.go.html#line-7812" class="ident">PageBlockClass</a>) {</code></span>
+<span class="codeline" id="line-496"><code><span class="keyword">func</span> (<label for="r114" class="ident">p</label> *<a href="#line-266" class="ident">PageListItemBlocks</a>) <label for="r115" class="ident"><a href="../../../../../use/github.com/gotd/td/tg..PageListItemBlocks.GetBlocks.html" class="ident">GetBlocks</a></label>() (<label for="r116" class="ident">value</label> []<a href="tl_page_block_gen.go.html#line-7865" class="ident">PageBlockClass</a>) {</code></span>
 <span class="codeline" id="line-497"><code>	<span class="keyword">if</span> <label for="r114" class="ident">p</label> == <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
 <span class="codeline" id="line-498"><code>		<span class="keyword">return</span></code></span>
 <span class="codeline" id="line-499"><code>	}</code></span>

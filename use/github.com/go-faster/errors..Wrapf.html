@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../pkg/github.com/go-faster/errors.html">github.com/go-faster/errors</a>.<a href="../../../src/github.com/go-faster/errors/wrap.go.html#line-96">Wrapf</a></b></span>
 
-<span class="title">48 uses</span>
+<span class="title">54 uses</span>
 
 	github.com/go-faster/errors (current package)
 		<a href="../../../src/github.com/go-faster/errors/wrap.go.html#line-96">wrap.go#L96</a>: func <b>Wrapf</b>(err error, format string, a ...interface{}) error {
@@ -22,6 +22,8 @@
 		<a href="../../../src/github.com/go-faster/jx/dec_float.go.html#line-294" class="path-duplicate">dec_float.go</a><a href="../../../src/github.com/go-faster/jx/dec_float.go.html#line-294">#L294</a>: 		return errors.<b>Wrapf</b>(err, "leading %q", c)
 
 	<a href="../../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-86">ping.go#L86</a>: 					return errors.<b>Wrapf</b>(errPongMissed, "nothing received in %s", silent)
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-89" class="path-duplicate">ping.go</a><a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-89">#L89</a>: 					return errors.<b>Wrapf</b>(errPongMissed, "no pong in %s", waited)
 		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-52">read.go#L52</a>: 		return errors.<b>Wrapf</b>(errRejected, "unexpected type %s", id.Type())
 		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-92" class="path-duplicate">read.go</a><a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-92">#L92</a>: 		return nil, errors.<b>Wrapf</b>(errRejected, "invalid session (got %d, expected %d)", msg.SessionID, session.ID)
 		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-100" class="path-duplicate">read.go</a><a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-100">#L100</a>: 		return nil, errors.<b>Wrapf</b>(err, "bad message id %d", msg.MessageID)
@@ -44,9 +46,10 @@
 		<a href="../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-48">log_group.go#L48</a>: 			return errors.<b>Wrapf</b>(err, "task %s", taskName)
 
 	<a href="../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../../../src/github.com/gotd/td/telegram/file_dc.go.html#line-44">file_dc.go#L44</a>: 		return nil, errors.<b>Wrapf</b>(err, "create pool to DC %d", dc)
+		<a href="../../../src/github.com/gotd/td/telegram/file_dc.go.html#line-48">file_dc.go#L48</a>: 		return nil, errors.<b>Wrapf</b>(err, "create pool to DC %d", dc)
 		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-127">pool.go#L127</a>: 				return nil, errors.<b>Wrapf</b>(err, "fetch CDN public keys for DC %d", dcID)
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-101">sub_conns.go#L101</a>: 			return errors.<b>Wrapf</b>(err, "create connection to DC %d", dc)
+		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-265" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-265">#L265</a>: 		return nil, errors.<b>Wrapf</b>(ErrNoMediaOnly, "DC %d", dc)
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-104">sub_conns.go#L104</a>: 			return errors.<b>Wrapf</b>(err, "create connection to DC %d", dc)
 		<a href="../../../src/github.com/gotd/td/telegram/tdlib_json.go.html#line-123">tdlib_json.go#L123</a>: 		return "", errors.<b>Wrapf</b>(err, "decode TDLib JSON for %q", telegramName)
 		<a href="../../../src/github.com/gotd/td/telegram/transfer.go.html#line-14">transfer.go#L14</a>: 		return nil, errors.<b>Wrapf</b>(err, "export auth to %d", dcID)
 		<a href="../../../src/github.com/gotd/td/telegram/transfer.go.html#line-39" class="path-duplicate">transfer.go</a><a href="../../../src/github.com/gotd/td/telegram/transfer.go.html#line-39">#L39</a>: 			return errors.<b>Wrapf</b>(err, "export to %d", dc)
@@ -76,6 +79,11 @@
 		<a href="../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-206" class="path-duplicate">cdn_verify.go</a><a href="../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-206">#L206</a>: 			return nil, errors.<b>Wrapf</b>(
 		<a href="../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-258" class="path-duplicate">cdn_verify.go</a><a href="../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-258">#L258</a>: 				return errors.<b>Wrapf</b>(
 		<a href="../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-17">retry.go#L17</a>: 	err = errors.<b>Wrapf</b>(err, "%s: retry limit reached (%d)", op, attempts)
+
+	<a href="../../../pkg/github.com/gotd/td/telegram/uploader.html">github.com/gotd/td/telegram/uploader</a>
+		<a href="../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-52">big.go#L52</a>: 			return 0, errors.<b>Wrapf</b>(err, "send upload part %d RPC", p.id)
+		<a href="../../../src/github.com/gotd/td/telegram/uploader/helpers.go.html#line-92">helpers.go#L92</a>: 		return nil, errors.<b>Wrapf</b>(err, "parse url %q", rawURL)
+		<a href="../../../src/github.com/gotd/td/telegram/uploader/helpers.go.html#line-97" class="path-duplicate">helpers.go</a><a href="../../../src/github.com/gotd/td/telegram/uploader/helpers.go.html#line-97">#L97</a>: 		return nil, errors.<b>Wrapf</b>(err, "open %q", rawURL)
 
 	<a href="../../../pkg/github.com/gotd/td/tg.html">github.com/gotd/td/tg</a>
 		<a href="../../../src/github.com/gotd/td/tg/json_invoke.go.html#line-214">json_invoke.go#L214</a>: 			return errors.<b>Wrapf</b>(err, "encode field %s", field.SchemaName)

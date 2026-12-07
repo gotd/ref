@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">type <b><a href="../pkg/sync.html">sync</a>.<a href="../src/sync/mutex.go.html#line-30">Mutex</a></b></span>
 
-<span class="title">122 uses</span>
+<span class="title">124 uses</span>
 
 	sync (current package)
 		<a href="../src/sync/mutex.go.html#line-30">mutex.go#L30</a>: type <b>Mutex</b> struct {
@@ -42,10 +42,11 @@
 		<a href="../src/github.com/gotd/neo/time.go.html#line-37">time.go#L37</a>: 	mux      sync.<b>Mutex</b>
 
 	<a href="../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
-		<a href="../src/github.com/gotd/td/mtproto/conn.go.html#line-102">conn.go#L102</a>: 	reqMux              sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/mtproto/conn.go.html#line-116" class="path-duplicate">conn.go</a><a href="../src/github.com/gotd/td/mtproto/conn.go.html#line-116">#L116</a>: 	pingMux sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/mtproto/conn.go.html#line-124">conn.go#L124</a>: 	reqMux              sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/mtproto/conn.go.html#line-138" class="path-duplicate">conn.go</a><a href="../src/github.com/gotd/td/mtproto/conn.go.html#line-138">#L138</a>: 	pingMux sync.<b>Mutex</b>
 		<a href="../src/github.com/gotd/td/mtproto/server_time.go.html#line-27">server_time.go#L27</a>: 	mux sync.<b>Mutex</b>
 		<a href="../src/github.com/gotd/td/mtproto/session_state.go.html#line-16">session_state.go#L16</a>: 	mux             sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/mtproto/unanswered.go.html#line-16">unanswered.go#L16</a>: 	mux   sync.<b>Mutex</b>
 
 	<a href="../pkg/github.com/gotd/td/mtproto/salts.html">github.com/gotd/td/mtproto/salts</a>
 		<a href="../src/github.com/gotd/td/mtproto/salts/salts.go.html#line-16">salts.go#L16</a>: 	saltsMux sync.<b>Mutex</b>
@@ -55,7 +56,7 @@
 
 	<a href="../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>
 		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-40">pool.go#L40</a>: 	mu sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/pool/req_map.go.html#line-13">req_map.go#L13</a>: 	mux sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/pool/req_map.go.html#line-12">req_map.go#L12</a>: 	mux sync.<b>Mutex</b>
 
 	<a href="../pkg/github.com/gotd/td/proto.html">github.com/gotd/td/proto</a>
 		<a href="../src/github.com/gotd/td/proto/message_id.go.html#line-144">message_id.go#L144</a>: 	mux  sync.<b>Mutex</b>
@@ -77,13 +78,13 @@
 
 	<a href="../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
 		<a href="../src/github.com/gotd/td/telegram/cdn_pool_manager.go.html#line-54">cdn_pool_manager.go#L54</a>: 	mux sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-126">client.go#L126</a>: 	connMux     sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-142" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-142">#L142</a>: 	freezeMux     sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-151" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-151">#L151</a>: 	fileInvokersMux sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-173" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-173">#L173</a>: 	sessionsMux   sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-177" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-177">#L177</a>: 	saveMux sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-188" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-188">#L188</a>: 	cdnKeysMux  sync.<b>Mutex</b>
-		<a href="../src/github.com/gotd/td/telegram/download.go.html#line-161">download.go#L161</a>: 	mux  sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-128">client.go#L128</a>: 	connMux     sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-144" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-144">#L144</a>: 	freezeMux     sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-155" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-155">#L155</a>: 	fileInvokersMux sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-177" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-177">#L177</a>: 	sessionsMux   sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-181" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-181">#L181</a>: 	saveMux sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/telegram/client.go.html#line-192" class="path-duplicate">client.go</a><a href="../src/github.com/gotd/td/telegram/client.go.html#line-192">#L192</a>: 	cdnKeysMux  sync.<b>Mutex</b>
+		<a href="../src/github.com/gotd/td/telegram/download.go.html#line-187">download.go#L187</a>: 	mux  sync.<b>Mutex</b>
 		<a href="../src/github.com/gotd/td/telegram/lifecycle.go.html#line-44">lifecycle.go#L44</a>: 	mux sync.<b>Mutex</b>
 		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-27">sub_conns.go#L27</a>: 	mux     sync.<b>Mutex</b>
 
@@ -100,6 +101,9 @@
 
 	<a href="../pkg/github.com/gotd/td/telegram/internal/manager.html">github.com/gotd/td/telegram/internal/manager</a>
 		<a href="../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-88">conn.go#L88</a>: 	mux     sync.<b>Mutex</b>
+
+	<a href="../pkg/github.com/gotd/td/telegram/uploader.html">github.com/gotd/td/telegram/uploader</a>
+		<a href="../src/github.com/gotd/td/telegram/uploader/upload.go.html#line-36">upload.go#L36</a>: 	confirmedMux   sync.<b>Mutex</b>
 
 	<a href="../pkg/github.com/gotd/td/tg.html">github.com/gotd/td/tg</a>
 		<a href="../src/github.com/gotd/td/tg/tl_handlers_gen.go.html#line-16">tl_handlers_gen.go#L16</a>: 	_ = sync.<b>Mutex</b>{}

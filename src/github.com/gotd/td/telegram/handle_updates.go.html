@@ -37,14 +37,21 @@ input[id=r17]:checked ~pre label[for=r17],
 input[id=r18]:checked ~pre label[for=r18],
 input[id=r19]:checked ~pre label[for=r19],
 input[id=r20]:checked ~pre label[for=r20],
-input[id=r21]:checked ~pre label[for=r21]
+input[id=r21]:checked ~pre label[for=r21],
+input[id=r22]:checked ~pre label[for=r22],
+input[id=r23]:checked ~pre label[for=r23],
+input[id=r24]:checked ~pre label[for=r24],
+input[id=r25]:checked ~pre label[for=r25],
+input[id=r26]:checked ~pre label[for=r26]
 {background: #226; color: #ff8;}
 input[id=i0]:checked ~pre .i0,
 input[id=i1]:checked ~pre .i1,
 input[id=i2]:checked ~pre .i2,
 input[id=i3]:checked ~pre .i3,
 input[id=i4]:checked ~pre .i4,
-input[id=i5]:checked ~pre .i5
+input[id=i5]:checked ~pre .i5,
+input[id=i6]:checked ~pre .i6,
+input[id=i7]:checked ~pre .i7
 {background: brown; color: #eed;}
 </style><input id="r0" type="radio" name="g"/>
 <input id="r1" type="radio" name="g"/>
@@ -68,12 +75,19 @@ input[id=i5]:checked ~pre .i5
 <input id="r19" type="radio" name="g"/>
 <input id="r20" type="radio" name="g"/>
 <input id="r21" type="radio" name="g"/>
+<input id="r22" type="radio" name="g"/>
+<input id="r23" type="radio" name="g"/>
+<input id="r24" type="radio" name="g"/>
+<input id="r25" type="radio" name="g"/>
+<input id="r26" type="radio" name="g"/>
 <input id="i0" type="radio" name="i"/>
 <input id="i1" type="radio" name="i"/>
 <input id="i2" type="radio" name="i"/>
 <input id="i3" type="radio" name="i"/>
 <input id="i4" type="radio" name="i"/>
 <input id="i5" type="radio" name="i"/>
+<input id="i6" type="radio" name="i"/>
+<input id="i7" type="radio" name="i"/>
 
 <pre class="line-numbers">
 <span class="codeline" id="line-1"><code><span class="keyword">package</span> telegram</code></span>
@@ -86,53 +100,76 @@ input[id=i5]:checked ~pre .i5
 <span class="codeline" id="line-8"><code>	<label for="i2"><span class="lit-string i2">"github.com/gotd/log"</span></label></code></span>
 <span class="codeline" id="line-9"><code></code></span>
 <span class="codeline" id="line-10"><code>	<label for="i3"><span class="lit-string i3">"github.com/gotd/td/bin"</span></label></code></span>
-<span class="codeline" id="line-11"><code>	<label for="i4"><span class="lit-string i4">"github.com/gotd/td/telegram/internal/upconv"</span></label></code></span>
-<span class="codeline" id="line-12"><code>	<label for="i5"><span class="lit-string i5">"github.com/gotd/td/tg"</span></label></code></span>
-<span class="codeline" id="line-13"><code>)</code></span>
-<span class="codeline" id="line-14"><code></code></span>
-<span class="codeline" id="line-15"><code><span class="keyword">func</span> (<label for="r0" class="ident">c</label> *<a href="client.go.html#line-59" class="ident">Client</a>) <label for="r1" class="ident"><a href="../../../../../use/github.com/gotd/td/telegram..Client.updateInterceptor^74d19.html" class="ident">updateInterceptor</a></label>(<label for="r2" class="ident">updates</label> ...<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_update_gen.go.html#line-37704" class="ident">UpdateClass</a>) {</code></span>
-<span class="codeline" id="line-16"><code>	<span class="keyword">for</span> <label for="r3" class="ident">_</label>, <label for="r4" class="ident">update</label> := <span class="keyword">range</span> <label for="r2" class="ident">updates</label> {</code></span>
-<span class="codeline" id="line-17"><code>		<span class="keyword">switch</span> u := <label for="r4" class="ident">update</label>.(<span class="keyword">type</span>) {</code></span>
-<span class="codeline" id="line-18"><code>		<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_update_gen.go.html#line-9869" class="ident">UpdateConfig</a>, *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_update_gen.go.html#line-3051" class="ident">UpdateDCOptions</a>:</code></span>
-<span class="codeline" id="line-19"><code>			<label for="r0" class="ident">c</label>.<a href="cfg.go.html#line-35" class="ident">fetchConfig</a>(<label for="r0" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>)</code></span>
-<span class="codeline" id="line-20"><code>		<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_update_gen.go.html#line-3374" class="ident">UpdateServiceNotification</a>:</code></span>
-<span class="codeline" id="line-21"><code>			<label for="r0" class="ident">c</label>.<a href="account_status.go.html#line-122" class="ident">handleServiceNotification</a>(<label for="r5" class="ident">u</label>)</code></span>
-<span class="codeline" id="line-22"><code>		}</code></span>
-<span class="codeline" id="line-23"><code>	}</code></span>
-<span class="codeline" id="line-24"><code>}</code></span>
-<span class="codeline" id="line-25"><code></code></span>
-<span class="codeline" id="line-26"><code><span class="keyword">func</span> (<label for="r6" class="ident">c</label> *<a href="client.go.html#line-59" class="ident">Client</a>) <label for="r7" class="ident"><a href="../../../../../use/github.com/gotd/td/telegram..Client.processUpdates^e1e22.html" class="ident">processUpdates</a></label>(<label for="r8" class="ident">updates</label> <a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-2917" class="ident">UpdatesClass</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
-<span class="codeline" id="line-27"><code>	<span class="keyword">switch</span> u := <label for="r8" class="ident">updates</label>.(<span class="keyword">type</span>) {</code></span>
-<span class="codeline" id="line-28"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-2116" class="ident">Updates</a>:</code></span>
-<span class="codeline" id="line-29"><code>		<label for="r6" class="ident">c</label>.<a href="#line-15" class="ident">updateInterceptor</a>(<label for="r9" class="ident">u</label>.<a href="../tg/tl_updates_gen.go.html#line-2118" class="ident">Updates</a>...)</code></span>
-<span class="codeline" id="line-30"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-222" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>, <label for="r9" class="ident">u</label>)</code></span>
-<span class="codeline" id="line-31"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-1778" class="ident">UpdatesCombined</a>:</code></span>
-<span class="codeline" id="line-32"><code>		<label for="r6" class="ident">c</label>.<a href="#line-15" class="ident">updateInterceptor</a>(<label for="r10" class="ident">u</label>.<a href="../tg/tl_updates_gen.go.html#line-1780" class="ident">Updates</a>...)</code></span>
-<span class="codeline" id="line-33"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-222" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>, <label for="r10" class="ident">u</label>)</code></span>
-<span class="codeline" id="line-34"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-1611" class="ident">UpdateShort</a>:</code></span>
-<span class="codeline" id="line-35"><code>		<label for="r6" class="ident">c</label>.<a href="#line-15" class="ident">updateInterceptor</a>(<label for="r11" class="ident">u</label>.<a href="../tg/tl_updates_gen.go.html#line-1613" class="ident">Update</a>)</code></span>
-<span class="codeline" id="line-36"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-222" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>, <label for="r11" class="ident">u</label>)</code></span>
-<span class="codeline" id="line-37"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-150" class="ident">UpdateShortMessage</a>:</code></span>
-<span class="codeline" id="line-38"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-222" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>, <a href="../../../../../pkg/github.com/gotd/td/telegram/internal/upconv.html" class="ident i4">upconv</a>.<a href="internal/upconv/upconv.go.html#line-49" class="ident">ShortMessage</a>(<label for="r12" class="ident">u</label>))</code></span>
-<span class="codeline" id="line-39"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-868" class="ident">UpdateShortChatMessage</a>:</code></span>
-<span class="codeline" id="line-40"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-222" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>, <a href="../../../../../pkg/github.com/gotd/td/telegram/internal/upconv.html" class="ident i4">upconv</a>.<a href="internal/upconv/upconv.go.html#line-79" class="ident">ShortChatMessage</a>(<label for="r13" class="ident">u</label>))</code></span>
-<span class="codeline" id="line-41"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-2429" class="ident">UpdateShortSentMessage</a>:</code></span>
-<span class="codeline" id="line-42"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-222" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>, <a href="../../../../../pkg/github.com/gotd/td/telegram/internal/upconv.html" class="ident i4">upconv</a>.<a href="internal/upconv/upconv.go.html#line-106" class="ident">ShortSentMessage</a>(<label for="r14" class="ident">u</label>))</code></span>
-<span class="codeline" id="line-43"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-48" class="ident">UpdatesTooLong</a>:</code></span>
-<span class="codeline" id="line-44"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-222" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>, <label for="r15" class="ident">u</label>)</code></span>
-<span class="codeline" id="line-45"><code>	<span class="keyword">default</span>:</code></span>
-<span class="codeline" id="line-46"><code>		<label for="r6" class="ident">c</label>.<a href="client.go.html#line-193" class="ident">log</a>.<a href="../../log/helper.go.html#line-70" class="ident">Warn</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-200" class="ident">ctx</a>, <span class="lit-string">"Ignoring update"</span>, <a href="../../../../../pkg/github.com/gotd/log.html" class="ident i2">log</a>.<a href="../../log/attr.go.html#line-138" class="ident">String</a>(<span class="lit-string">"update_type"</span>, <a href="../../../../../pkg/fmt.html" class="ident i0">fmt</a>.<a href="../../../../fmt/print.go.html#line-237" class="ident">Sprintf</a>(<span class="lit-string">"%T"</span>, <label for="r16" class="ident">u</label>)))</code></span>
-<span class="codeline" id="line-47"><code>	}</code></span>
-<span class="codeline" id="line-48"><code>	<span class="keyword">return</span> <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
-<span class="codeline" id="line-49"><code>}</code></span>
-<span class="codeline" id="line-50"><code></code></span>
-<span class="codeline" id="line-51"><code><span class="keyword">func</span> (<label for="r17" class="ident">c</label> *<a href="client.go.html#line-59" class="ident">Client</a>) <label for="r18" class="ident"><a href="../../../../../use/github.com/gotd/td/telegram..Client.handleUpdates^38242.html" class="ident">handleUpdates</a></label>(<label for="r19" class="ident">b</label> *<a href="../../../../../pkg/github.com/gotd/td/bin.html" class="ident i3">bin</a>.<a href="../bin/buffer.go.html#line-8" class="ident">Buffer</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
-<span class="codeline" id="line-52"><code>	<label for="r20" class="ident">updates</label>, <label for="r21" class="ident">err</label> := <a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i5">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-2937" class="ident">DecodeUpdates</a>(<label for="r19" class="ident">b</label>)</code></span>
-<span class="codeline" id="line-53"><code>	<span class="keyword">if</span> <label for="r21" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-54"><code>		<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i1">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<label for="r21" class="ident">err</label>, <span class="lit-string">"decode updates"</span>)</code></span>
-<span class="codeline" id="line-55"><code>	}</code></span>
-<span class="codeline" id="line-56"><code>	<span class="keyword">return</span> <label for="r17" class="ident">c</label>.<a href="#line-26" class="ident">processUpdates</a>(<label for="r20" class="ident">updates</label>)</code></span>
-<span class="codeline" id="line-57"><code>}</code></span>
+<span class="codeline" id="line-11"><code>	<label for="i4"><span class="lit-string i4">"github.com/gotd/td/mtproto"</span></label></code></span>
+<span class="codeline" id="line-12"><code>	<label for="i5"><span class="lit-string i5">"github.com/gotd/td/proto"</span></label></code></span>
+<span class="codeline" id="line-13"><code>	<label for="i6"><span class="lit-string i6">"github.com/gotd/td/telegram/internal/upconv"</span></label></code></span>
+<span class="codeline" id="line-14"><code>	<label for="i7"><span class="lit-string i7">"github.com/gotd/td/tg"</span></label></code></span>
+<span class="codeline" id="line-15"><code>)</code></span>
+<span class="codeline" id="line-16"><code></code></span>
+<span class="codeline" id="line-17"><code><span class="keyword">func</span> (<label for="r0" class="ident">c</label> *<a href="client.go.html#line-59" class="ident">Client</a>) <label for="r1" class="ident"><a href="../../../../../use/github.com/gotd/td/telegram..Client.updateInterceptor^74d19.html" class="ident">updateInterceptor</a></label>(<label for="r2" class="ident">updates</label> ...<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_update_gen.go.html#line-37800" class="ident">UpdateClass</a>) {</code></span>
+<span class="codeline" id="line-18"><code>	<span class="keyword">for</span> <label for="r3" class="ident">_</label>, <label for="r4" class="ident">update</label> := <span class="keyword">range</span> <label for="r2" class="ident">updates</label> {</code></span>
+<span class="codeline" id="line-19"><code>		<span class="keyword">switch</span> u := <label for="r4" class="ident">update</label>.(<span class="keyword">type</span>) {</code></span>
+<span class="codeline" id="line-20"><code>		<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_update_gen.go.html#line-9965" class="ident">UpdateConfig</a>, *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_update_gen.go.html#line-3051" class="ident">UpdateDCOptions</a>:</code></span>
+<span class="codeline" id="line-21"><code>			<label for="r0" class="ident">c</label>.<a href="cfg.go.html#line-35" class="ident">fetchConfig</a>(<label for="r0" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>)</code></span>
+<span class="codeline" id="line-22"><code>		<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_update_gen.go.html#line-3374" class="ident">UpdateServiceNotification</a>:</code></span>
+<span class="codeline" id="line-23"><code>			<label for="r0" class="ident">c</label>.<a href="account_status.go.html#line-122" class="ident">handleServiceNotification</a>(<label for="r5" class="ident">u</label>)</code></span>
+<span class="codeline" id="line-24"><code>		}</code></span>
+<span class="codeline" id="line-25"><code>	}</code></span>
+<span class="codeline" id="line-26"><code>}</code></span>
+<span class="codeline" id="line-27"><code></code></span>
+<span class="codeline" id="line-28"><code><span class="keyword">func</span> (<label for="r6" class="ident">c</label> *<a href="client.go.html#line-59" class="ident">Client</a>) <label for="r7" class="ident"><a href="../../../../../use/github.com/gotd/td/telegram..Client.processUpdates^e1e22.html" class="ident">processUpdates</a></label>(<label for="r8" class="ident">updates</label> <a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-2917" class="ident">UpdatesClass</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
+<span class="codeline" id="line-29"><code>	<span class="keyword">switch</span> u := <label for="r8" class="ident">updates</label>.(<span class="keyword">type</span>) {</code></span>
+<span class="codeline" id="line-30"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-2116" class="ident">Updates</a>:</code></span>
+<span class="codeline" id="line-31"><code>		<label for="r6" class="ident">c</label>.<a href="#line-17" class="ident">updateInterceptor</a>(<label for="r9" class="ident">u</label>.<a href="../tg/tl_updates_gen.go.html#line-2118" class="ident">Updates</a>...)</code></span>
+<span class="codeline" id="line-32"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-226" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <label for="r9" class="ident">u</label>)</code></span>
+<span class="codeline" id="line-33"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-1778" class="ident">UpdatesCombined</a>:</code></span>
+<span class="codeline" id="line-34"><code>		<label for="r6" class="ident">c</label>.<a href="#line-17" class="ident">updateInterceptor</a>(<label for="r10" class="ident">u</label>.<a href="../tg/tl_updates_gen.go.html#line-1780" class="ident">Updates</a>...)</code></span>
+<span class="codeline" id="line-35"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-226" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <label for="r10" class="ident">u</label>)</code></span>
+<span class="codeline" id="line-36"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-1611" class="ident">UpdateShort</a>:</code></span>
+<span class="codeline" id="line-37"><code>		<label for="r6" class="ident">c</label>.<a href="#line-17" class="ident">updateInterceptor</a>(<label for="r11" class="ident">u</label>.<a href="../tg/tl_updates_gen.go.html#line-1613" class="ident">Update</a>)</code></span>
+<span class="codeline" id="line-38"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-226" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <label for="r11" class="ident">u</label>)</code></span>
+<span class="codeline" id="line-39"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-150" class="ident">UpdateShortMessage</a>:</code></span>
+<span class="codeline" id="line-40"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-226" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <a href="../../../../../pkg/github.com/gotd/td/telegram/internal/upconv.html" class="ident i6">upconv</a>.<a href="internal/upconv/upconv.go.html#line-49" class="ident">ShortMessage</a>(<label for="r12" class="ident">u</label>))</code></span>
+<span class="codeline" id="line-41"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-868" class="ident">UpdateShortChatMessage</a>:</code></span>
+<span class="codeline" id="line-42"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-226" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <a href="../../../../../pkg/github.com/gotd/td/telegram/internal/upconv.html" class="ident i6">upconv</a>.<a href="internal/upconv/upconv.go.html#line-79" class="ident">ShortChatMessage</a>(<label for="r13" class="ident">u</label>))</code></span>
+<span class="codeline" id="line-43"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-2429" class="ident">UpdateShortSentMessage</a>:</code></span>
+<span class="codeline" id="line-44"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-226" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <a href="../../../../../pkg/github.com/gotd/td/telegram/internal/upconv.html" class="ident i6">upconv</a>.<a href="internal/upconv/upconv.go.html#line-106" class="ident">ShortSentMessage</a>(<label for="r14" class="ident">u</label>))</code></span>
+<span class="codeline" id="line-45"><code>	<span class="keyword">case</span> *<a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-48" class="ident">UpdatesTooLong</a>:</code></span>
+<span class="codeline" id="line-46"><code>		<span class="keyword">return</span> <label for="r6" class="ident">c</label>.<a href="client.go.html#line-226" class="ident">updateHandler</a>.<a href="client.go.html#line-33" class="ident">Handle</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <label for="r15" class="ident">u</label>)</code></span>
+<span class="codeline" id="line-47"><code>	<span class="keyword">default</span>:</code></span>
+<span class="codeline" id="line-48"><code>		<label for="r6" class="ident">c</label>.<a href="client.go.html#line-197" class="ident">log</a>.<a href="../../log/helper.go.html#line-70" class="ident">Warn</a>(<label for="r6" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <span class="lit-string">"Ignoring update"</span>, <a href="../../../../../pkg/github.com/gotd/log.html" class="ident i2">log</a>.<a href="../../log/attr.go.html#line-138" class="ident">String</a>(<span class="lit-string">"update_type"</span>, <a href="../../../../../pkg/fmt.html" class="ident i0">fmt</a>.<a href="../../../../fmt/print.go.html#line-237" class="ident">Sprintf</a>(<span class="lit-string">"%T"</span>, <label for="r16" class="ident">u</label>)))</code></span>
+<span class="codeline" id="line-49"><code>	}</code></span>
+<span class="codeline" id="line-50"><code>	<span class="keyword">return</span> <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
+<span class="codeline" id="line-51"><code>}</code></span>
+<span class="codeline" id="line-52"><code></code></span>
+<span class="codeline" id="line-53"><code><span class="keyword">func</span> (<label for="r17" class="ident">c</label> *<a href="client.go.html#line-59" class="ident">Client</a>) <label for="r18" class="ident"><a href="../../../../../use/github.com/gotd/td/telegram..Client.handleUpdates^38242.html" class="ident">handleUpdates</a></label>(<label for="r19" class="ident">b</label> *<a href="../../../../../pkg/github.com/gotd/td/bin.html" class="ident i3">bin</a>.<a href="../bin/buffer.go.html#line-8" class="ident">Buffer</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
+<span class="codeline" id="line-54"><code>	<span class="keyword">return</span> <label for="r17" class="ident">c</label>.<a href="#line-59" class="ident">handleUpdatesInfo</a>(<a href="../../../../../pkg/github.com/gotd/td/mtproto.html" class="ident i4">mtproto</a>.<a href="../mtproto/conn.go.html#line-32" class="ident">MessageInfo</a>{}, <label for="r19" class="ident">b</label>)</code></span>
+<span class="codeline" id="line-55"><code>}</code></span>
+<span class="codeline" id="line-56"><code></code></span>
+<span class="codeline" id="line-57"><code><span class="comment">// handleUpdatesInfo handles updates pushed by the server and records their</span></code></span>
+<span class="codeline" id="line-58"><code><span class="comment">// timings, see updateTiming.</span></code></span>
+<span class="codeline" id="line-59"><code><span class="keyword">func</span> (<label for="r20" class="ident">c</label> *<a href="client.go.html#line-59" class="ident">Client</a>) <label for="r21" class="ident"><a href="../../../../../use/github.com/gotd/td/telegram..Client.handleUpdatesInfo^89b33.html" class="ident">handleUpdatesInfo</a></label>(<label for="r22" class="ident">info</label> <a href="../../../../../pkg/github.com/gotd/td/mtproto.html" class="ident i4">mtproto</a>.<a href="../mtproto/conn.go.html#line-32" class="ident">MessageInfo</a>, <label for="r23" class="ident">b</label> *<a href="../../../../../pkg/github.com/gotd/td/bin.html" class="ident i3">bin</a>.<a href="../bin/buffer.go.html#line-8" class="ident">Buffer</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
+<span class="codeline" id="line-60"><code>	<label for="r24" class="ident">updates</label>, <label for="r25" class="ident">err</label> := <a href="../../../../../pkg/github.com/gotd/td/tg.html" class="ident i7">tg</a>.<a href="../tg/tl_updates_gen.go.html#line-2937" class="ident">DecodeUpdates</a>(<label for="r23" class="ident">b</label>)</code></span>
+<span class="codeline" id="line-61"><code>	<span class="keyword">if</span> <label for="r25" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-62"><code>		<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i1">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<label for="r25" class="ident">err</label>, <span class="lit-string">"decode updates"</span>)</code></span>
+<span class="codeline" id="line-63"><code>	}</code></span>
+<span class="codeline" id="line-64"><code>	<span class="keyword">if</span> <label for="r22" class="ident">info</label>.<a href="../mtproto/conn.go.html#line-38" class="ident">Received</a>.<a href="../../../../time/time.go.html#line-262" class="ident">IsZero</a>() {</code></span>
+<span class="codeline" id="line-65"><code>		<span class="comment">// Not from a connection (tests).</span></code></span>
+<span class="codeline" id="line-66"><code>		<span class="keyword">return</span> <label for="r20" class="ident">c</label>.<a href="#line-28" class="ident">processUpdates</a>(<label for="r24" class="ident">updates</label>)</code></span>
+<span class="codeline" id="line-67"><code>	}</code></span>
+<span class="codeline" id="line-68"><code></code></span>
+<span class="codeline" id="line-69"><code>	<label for="r26" class="ident">start</label> := <label for="r20" class="ident">c</label>.<a href="metrics.go.html#line-232" class="ident">now</a>()</code></span>
+<span class="codeline" id="line-70"><code>	<label for="r25" class="ident">err</label> = <label for="r20" class="ident">c</label>.<a href="#line-28" class="ident">processUpdates</a>(<label for="r24" class="ident">updates</label>)</code></span>
+<span class="codeline" id="line-71"><code>	<label for="r20" class="ident">c</label>.<a href="metrics.go.html#line-192" class="ident">meters</a>().<a href="update_timing.go.html#line-47" class="ident">updateTiming</a>(<label for="r20" class="ident">c</label>.<a href="client.go.html#line-204" class="ident">ctx</a>, <label for="r20" class="ident">c</label>.<a href="client.go.html#line-197" class="ident">log</a>, <a href="update_timing.go.html#line-36" class="ident">updateTiming</a>{</code></span>
+<span class="codeline" id="line-72"><code>		<a href="update_timing.go.html#line-37" class="ident">created</a>:  <a href="../../../../../pkg/github.com/gotd/td/proto.html" class="ident i5">proto</a>.<a href="../proto/message_id.go.html#line-49" class="ident">MessageID</a>(<label for="r22" class="ident">info</label>.<a href="../mtproto/conn.go.html#line-35" class="ident">ID</a>).<a href="../proto/message_id.go.html#line-92" class="ident">Time</a>(),</code></span>
+<span class="codeline" id="line-73"><code>		<a href="update_timing.go.html#line-38" class="ident">received</a>: <label for="r22" class="ident">info</label>.<a href="../mtproto/conn.go.html#line-38" class="ident">Received</a>,</code></span>
+<span class="codeline" id="line-74"><code>		<a href="update_timing.go.html#line-39" class="ident">offset</a>:   <label for="r22" class="ident">info</label>.<a href="../mtproto/conn.go.html#line-43" class="ident">ServerTimeOffset</a>,</code></span>
+<span class="codeline" id="line-75"><code>		<a href="update_timing.go.html#line-40" class="ident">start</a>:    <label for="r26" class="ident">start</label>,</code></span>
+<span class="codeline" id="line-76"><code>		<a href="update_timing.go.html#line-41" class="ident">done</a>:     <label for="r20" class="ident">c</label>.<a href="metrics.go.html#line-232" class="ident">now</a>(),</code></span>
+<span class="codeline" id="line-77"><code>		<a href="update_timing.go.html#line-42" class="ident">failed</a>:   <label for="r25" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a>,</code></span>
+<span class="codeline" id="line-78"><code>	}, <label for="r24" class="ident">updates</label>)</code></span>
+<span class="codeline" id="line-79"><code>	<span class="keyword">return</span> <label for="r25" class="ident">err</label></code></span>
+<span class="codeline" id="line-80"><code>}</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

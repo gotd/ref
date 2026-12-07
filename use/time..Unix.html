@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../pkg/time.html">time</a>.<a href="../src/time/time.go.html#line-1655">Unix</a></b></span>
 
-<span class="title">37 uses</span>
+<span class="title">39 uses</span>
 
 	time (current package)
 		<a href="../src/time/time.go.html#line-1655">time.go#L1655</a>: func <b>Unix</b>(sec int64, nsec int64) Time {
@@ -33,6 +33,7 @@
 		<a href="../src/github.com/gotd/td/mtproto/connect.go.html#line-233">connect.go#L233</a>: 	c.serverTime.observe(time.<b>Unix</b>(serverTime, 0))
 		<a href="../src/github.com/gotd/td/mtproto/handle_future_salts.go.html#line-23">handle_future_salts.go#L23</a>: 	serverTime := time.<b>Unix</b>(int64(res.Now), 0)
 		<a href="../src/github.com/gotd/td/mtproto/pfs.go.html#line-38">pfs.go#L38</a>: 		wait := time.<b>Unix</b>(renewAt, 0).Sub(c.clock.Now())
+		<a href="../src/github.com/gotd/td/mtproto/ping.go.html#line-81">ping.go#L81</a>: 				silent := now.Sub(time.<b>Unix</b>(0, c.lastReceived.Load()))
 
 	<a href="../pkg/github.com/gotd/td/proto.html">github.com/gotd/td/proto</a>
 		<a href="../src/github.com/gotd/td/proto/message_id.go.html#line-96">message_id.go#L96</a>: 	return time.<b>Unix</b>(intPart, nanos).UTC()
@@ -42,6 +43,7 @@
 
 	<a href="../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
 		<a href="../src/github.com/gotd/td/telegram/account_status.go.html#line-176">account_status.go#L176</a>: 		return time.<b>Unix</b>(int64(n.Value), 0)
+		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-67">update_timing.go#L67</a>: 		delay := t.created.Sub(time.<b>Unix</b>(int64(date), 0))
 
 	<a href="../pkg/github.com/gotd/td/telegram/auth.html">github.com/gotd/td/telegram/auth</a>
 		<a href="../src/github.com/gotd/td/telegram/auth/password.go.html#line-139">password.go#L139</a>: 	retryDate := time.<b>Unix</b>(int64(r.Result.RetryDate), 0)

@@ -11,31 +11,33 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../pkg/github.com/gotd/log.html">github.com/gotd/log</a>.<a href="../../../src/github.com/gotd/log/attr.go.html#line-183">Error</a></b></span>
 
-<span class="title">43 uses</span>
+<span class="title">47 uses</span>
 
 	github.com/gotd/log (current package)
 		<a href="../../../src/github.com/gotd/log/attr.go.html#line-183">attr.go#L183</a>: func <b>Error</b>(err error) Attr {
 
 	<a href="../../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
-		<a href="../../../src/github.com/gotd/td/mtproto/ack.go.html#line-32">ack.go#L32</a>: 			c.log.Error(ctx, "Failed to ACK", log.<b>Error</b>(err), log.Any("msg_ids", buf))
+		<a href="../../../src/github.com/gotd/td/mtproto/ack.go.html#line-33">ack.go#L33</a>: 				logger.Debug(ctx, "Acks dropped: connection closed", log.<b>Error</b>(err), log.Int("count", len(buf)))
+		<a href="../../../src/github.com/gotd/td/mtproto/ack.go.html#line-38" class="path-duplicate">ack.go</a><a href="../../../src/github.com/gotd/td/mtproto/ack.go.html#line-38">#L38</a>: 			c.log.Error(ctx, "Failed to ACK", log.<b>Error</b>(err), log.Any("msg_ids", buf))
 		<a href="../../../src/github.com/gotd/td/mtproto/bind.go.html#line-206">bind.go#L206</a>: 		c.log.Warn(ctx, "Permanent key check failed, reconnecting without dropping the key", log.<b>Error</b>(err))
-		<a href="../../../src/github.com/gotd/td/mtproto/conn.go.html#line-235">conn.go#L235</a>: 		c.log.Debug(ctx, "Failed to cleanup connection", log.<b>Error</b>(err))
-		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-153">ping.go#L153</a>: 					log.<b>Error</b>(err),
+		<a href="../../../src/github.com/gotd/td/mtproto/conn.go.html#line-269">conn.go#L269</a>: 		c.log.Debug(ctx, "Failed to cleanup connection", log.<b>Error</b>(err))
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-217">ping.go#L217</a>: 					log.<b>Error</b>(err),
 		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-118">read.go#L118</a>: 		c.log.Warn(ctx, "Ignoring rejected message", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-128" class="path-duplicate">read.go</a><a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-128">#L128</a>: 		c.log.Warn(ctx, "Error while handling message", log.<b>Error</b>(err))
-		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-288" class="path-duplicate">read.go</a><a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-288">#L288</a>: 				logger.Error(ctx, "Failed to process message", log.<b>Error</b>(err))
+		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-293" class="path-duplicate">read.go</a><a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-293">#L293</a>: 				logger.Error(ctx, "Failed to process message", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-83">write.go#L83</a>: 		logger.Debug(ctx, "Send failed", log.<b>Error</b>(err), log.Duration("elapsed", c.clock.Now().Sub(locked)))
 
 	<a href="../../../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-123">pool.go#L123</a>: 		log.<b>Error</b>(deadErr),
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-267" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-267">#L267</a>: 				log.<b>Error</b>(err),
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-273" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-273">#L273</a>: 			c.log.Debug(ctx, "DC Invoke failed", log.<b>Error</b>(err))
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-122">pool.go#L122</a>: 		log.<b>Error</b>(deadErr),
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-266" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-266">#L266</a>: 				log.<b>Error</b>(err),
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-272" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-272">#L272</a>: 			c.log.Debug(ctx, "DC Invoke failed", log.<b>Error</b>(err))
 
 	<a href="../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-169">engine.go#L169</a>: 		logger.Debug(ctx, "Context done before result", log.Bool("sent", sent), log.<b>Error</b>(ctx.Err()))
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-185" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-185">#L185</a>: 			logger.Info(ctx, "Failed to drop request", log.<b>Error</b>(err))
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-205" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-205">#L205</a>: 		logger.Debug(ctx, "Result received", log.<b>Error</b>(resultErr))
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-263" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-263">#L263</a>: 					logger.Error(ctx, "Retry failed", log.<b>Error</b>(err))
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-187">engine.go#L187</a>: 		logger.Debug(ctx, "Context done before result", log.Bool("sent", sent), log.<b>Error</b>(ctx.Err()))
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-203" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-203">#L203</a>: 			logger.Info(ctx, "Failed to drop request", log.<b>Error</b>(err))
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-223" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-223">#L223</a>: 		logger.Debug(ctx, "Result received", log.<b>Error</b>(resultErr))
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-290" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-290">#L290</a>: 					logger.Error(ctx, "Retry failed", log.<b>Error</b>(err))
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-380" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-380">#L380</a>: 			log.<b>Error</b>(rpcErr),
 
 	<a href="../../../pkg/github.com/gotd/td/tdsync.html">github.com/gotd/td/tdsync</a>
 		<a href="../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-47">log_group.go#L47</a>: 			l.Debug(ctx, "Task stopped", log.<b>Error</b>(err), log.Duration("elapsed", elapsed))
@@ -44,21 +46,23 @@
 		<a href="../../../src/github.com/gotd/td/telegram/account_status.go.html#line-269">account_status.go#L269</a>: 			c.log.Warn(ctx, "Failed to check freeze state", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/builder.go.html#line-116">builder.go#L116</a>: 			log.For(logger).Warn(ctx, "TestClient run failed", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/cfg.go.html#line-38">cfg.go#L38</a>: 		c.log.Warn(ctx, "Got error on config update", log.<b>Error</b>(err))
-		<a href="../../../src/github.com/gotd/td/telegram/client.go.html#line-292">client.go#L292</a>: 		client.log.Warn(context.Background(), "Create metrics, metrics are disabled", log.<b>Error</b>(err))
+		<a href="../../../src/github.com/gotd/td/telegram/client.go.html#line-298">client.go#L298</a>: 		client.log.Warn(context.Background(), "Create metrics, metrics are disabled", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-62">connect.go#L62</a>: 					c.log.Warn(ctx, "Got error on self", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-161" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-161">#L161</a>: 					"will not reconnect", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-167" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-167">#L167</a>: 				c.log.Warn(ctx, "Permanent connection error, will not reconnect", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-177" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-177">#L177</a>: 			log.<b>Error</b>(err),
 		<a href="../../../src/github.com/gotd/td/telegram/connection_state.go.html#line-116">connection_state.go#L116</a>: 		log.<b>Error</b>(e.Err),
+		<a href="../../../src/github.com/gotd/td/telegram/download.go.html#line-52">download.go#L52</a>: 			log.<b>Error</b>(err),
 		<a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-180">invoke.go#L180</a>: 			log.<b>Error</b>(err),
 		<a href="../../../src/github.com/gotd/td/telegram/logout.go.html#line-88">logout.go#L88</a>: 					c.log.Debug(ctx, "Guest DC log out failed", log.Int("dc_id", dc), log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/logout.go.html#line-93" class="path-duplicate">logout.go</a><a href="../../../src/github.com/gotd/td/telegram/logout.go.html#line-93">#L93</a>: 				c.log.Debug(ctx, "Close guest DC pool", log.Int("dc_id", dc), log.<b>Error</b>(err))
-		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-220">metrics.go#L220</a>: 		c.log.Warn(context.Background(), "Register pools gauge", log.<b>Error</b>(err))
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-255">metrics.go#L255</a>: 		c.log.Warn(context.Background(), "Register pools gauge", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/session.go.html#line-215">session.go#L215</a>: 		c.log.Warn(ctx, "Failed to save DC keys", log.Int("dc_id", dc), log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/session.go.html#line-251" class="path-duplicate">session.go</a><a href="../../../src/github.com/gotd/td/telegram/session.go.html#line-251">#L251</a>: 			c.log.Debug(ctx, "Update handler failed on updatesTooLong", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/session.go.html#line-279" class="path-duplicate">session.go</a><a href="../../../src/github.com/gotd/td/telegram/session.go.html#line-279">#L279</a>: 		c.log.Warn(ctx, "Failed to save self ID", log.<b>Error</b>(err))
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-108">sub_conns.go#L108</a>: 				log.<b>Error</b>(err),
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-230" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-230">#L230</a>: 			log.<b>Error</b>(err),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-111">sub_conns.go#L111</a>: 				log.<b>Error</b>(err),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-185" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-185">#L185</a>: 			log.<b>Error</b>(err),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-248" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-248">#L248</a>: 			log.<b>Error</b>(err),
 
 	<a href="../../../pkg/github.com/gotd/td/telegram/downloader.html">github.com/gotd/td/telegram/downloader</a>
 		<a href="../../../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-227">metrics.go#L227</a>: 		o.log.Debug(ctx, "Download failed", log.<b>Error</b>(err))
@@ -70,7 +74,7 @@
 		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-175">conn.go#L175</a>: 			c.log.Debug(ctx, "Connection dead", log.<b>Error</b>(err))
 		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-216" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-216">#L216</a>: 			log.<b>Error</b>(ctx.Err()),
 		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-279" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-279">#L279</a>: 			log.<b>Error</b>(err),
-		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-467" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-467">#L467</a>: 			log.<b>Error</b>(err), log.Duration("duration", duration),
+		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-475" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-475">#L475</a>: 			log.<b>Error</b>(err), log.Duration("duration", duration),
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

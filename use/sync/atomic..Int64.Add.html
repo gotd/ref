@@ -11,13 +11,30 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../pkg/sync/atomic.html">sync/atomic</a>.<a href="../../src/sync/atomic/type.go.html#line-107">Int64</a>.<a href="../../src/sync/atomic/type.go.html#line-128">Add</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">4 uses</span>
+<span class="title">13 uses</span>
 
 	sync/atomic (current package)
 		<a href="../../src/sync/atomic/type.go.html#line-128">type.go#L128</a>: func (x *Int64) <b>Add</b>(delta int64) (new int64) { return AddInt64(&amp;x.v, delta) }
 
 	<a href="../../pkg/github.com/coder/websocket.html">github.com/coder/websocket</a>
 		<a href="../../src/github.com/coder/websocket/conn.go.html#line-224">conn.go#L224</a>: 	p := c.pingCounter.<b>Add</b>(1)
+
+	<a href="../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
+		<a href="../../src/github.com/gotd/td/mtproto/conn.go.html#line-232">conn.go#L232</a>: 		conn.wireID = wireConnID.<b>Add</b>(1)
+		<a href="../../src/github.com/gotd/td/mtproto/unanswered.go.html#line-42">unanswered.go#L42</a>: 	u.total.<b>Add</b>(int64(n) - prev)
+		<a href="../../src/github.com/gotd/td/mtproto/unanswered.go.html#line-51" class="path-duplicate">unanswered.go</a><a href="../../src/github.com/gotd/td/mtproto/unanswered.go.html#line-51">#L51</a>: 		u.total.<b>Add</b>(-n)
+
+	<a href="../../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>
+		<a href="../../src/github.com/gotd/td/pool/pool.go.html#line-178">pool.go#L178</a>: 		id := c.nextConn.<b>Add</b>(1)
+		<a href="../../src/github.com/gotd/td/pool/req_map.go.html#line-25">req_map.go#L25</a>: 	key = reqKey(r.nextRequest.<b>Add</b>(1))
+
+	<a href="../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
+		<a href="../../src/github.com/gotd/td/telegram/pool.go.html#line-64">pool.go#L64</a>: 	id := c.connsCounter.<b>Add</b>(1)
+		<a href="../../src/github.com/gotd/td/telegram/pool.go.html#line-145" class="path-duplicate">pool.go</a><a href="../../src/github.com/gotd/td/telegram/pool.go.html#line-145">#L145</a>: 		id := c.connsCounter.<b>Add</b>(1)
+		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-241">session.go#L241</a>: 	if c.primarySessions.<b>Add</b>(1) == 1 || c.noUpdatesMode || c.updateHandler == nil {
+
+	<a href="../../pkg/github.com/gotd/td/telegram/uploader.html">github.com/gotd/td/telegram/uploader</a>
+		<a href="../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-112">big.go#L112</a>: 				upload.sentParts.<b>Add</b>(1)
 
 	<a href="../../pkg/github.com/refraction-networking/utls.html">github.com/refraction-networking/utls</a>
 		<a href="../../src/github.com/refraction-networking/utls/cache.go.html#line-61">cache.go#L61</a>: 	e.refs.<b>Add</b>(1)

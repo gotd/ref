@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/bin.html">github.com/gotd/td/bin</a>.<a href="../../../../src/github.com/gotd/td/bin/buffer.go.html#line-8">Buffer</a>.<a href="../../../../src/github.com/gotd/td/bin/buffer.go.html#line-61">Len</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">28 uses</span>
+<span class="title">30 uses</span>
 
 	github.com/gotd/td/bin (current package)
 		<a href="../../../../src/github.com/gotd/td/bin/buffer.go.html#line-61">buffer.go#L61</a>: func (b Buffer) <b>Len</b>() int {
@@ -28,6 +28,7 @@
 		<a href="../../../../src/github.com/gotd/td/mtproto/new_encrypted_msg.go.html#line-45">new_encrypted_msg.go#L45</a>: 		compress := c.compressThreshold &gt; 0 &amp;&amp; payloadBuf.<b>Len</b>() &gt; c.compressThreshold
 		<a href="../../../../src/github.com/gotd/td/mtproto/new_encrypted_msg.go.html#line-74" class="path-duplicate">new_encrypted_msg.go</a><a href="../../../../src/github.com/gotd/td/mtproto/new_encrypted_msg.go.html#line-74">#L74</a>: 				MessageDataLen:         int32(body.<b>Len</b>()), // #nosec G115: bounded by the message size limit
 		<a href="../../../../src/github.com/gotd/td/mtproto/write.go.html#line-78">write.go#L78</a>: 		log.Int("size_bytes", b.<b>Len</b>()),
+		<a href="../../../../src/github.com/gotd/td/mtproto/write.go.html#line-87" class="path-duplicate">write.go</a><a href="../../../../src/github.com/gotd/td/mtproto/write.go.html#line-87">#L87</a>: 		c.unanswered.sent(msgID, b.<b>Len</b>())
 		<a href="../../../../src/github.com/gotd/td/mtproto/zap.go.html#line-26">zap.go#L26</a>: 	return c.logWithType(b).With(log.Int("size_bytes", b.<b>Len</b>()))
 
 	<a href="../../../../pkg/github.com/gotd/td/proto.html">github.com/gotd/td/proto</a>
@@ -54,6 +55,9 @@
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram/downloader.html">github.com/gotd/td/telegram/downloader</a>
 		<a href="../../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-331">cdn_verify.go#L331</a>: 	binary.BigEndian.PutUint32(iv.Buf[iv.<b>Len</b>()-4:], uint32(offset/16))
+
+	<a href="../../../../pkg/github.com/gotd/td/telegram/uploader.html">github.com/gotd/td/telegram/uploader</a>
+		<a href="../../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-57">big.go#L57</a>: 			return p.buf.<b>Len</b>(), nil
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

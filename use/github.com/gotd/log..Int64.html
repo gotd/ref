@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../pkg/github.com/gotd/log.html">github.com/gotd/log</a>.<a href="../../../src/github.com/gotd/log/attr.go.html#line-148">Int64</a></b></span>
 
-<span class="title">55 uses</span>
+<span class="title">58 uses</span>
 
 	github.com/gotd/log (current package)
 		<a href="../../../src/github.com/gotd/log/attr.go.html#line-144">attr.go#L144</a>: 	return <b>Int64</b>(key, int64(value))
@@ -29,49 +29,52 @@
 		<a href="../../../src/github.com/gotd/td/mtproto/bind.go.html#line-189" class="path-duplicate">bind.go</a><a href="../../../src/github.com/gotd/td/mtproto/bind.go.html#line-189">#L189</a>: 				log.<b>Int64</b>("perm_key_age", age),
 		<a href="../../../src/github.com/gotd/td/mtproto/bind.go.html#line-195" class="path-duplicate">bind.go</a><a href="../../../src/github.com/gotd/td/mtproto/bind.go.html#line-195">#L195</a>: 			log.<b>Int64</b>("perm_key_age", age),
 		<a href="../../../src/github.com/gotd/td/mtproto/handle_bad_msg.go.html#line-70">handle_bad_msg.go#L70</a>: 				log.<b>Int64</b>("bad_msg_id", bad.BadMsgID),
-		<a href="../../../src/github.com/gotd/td/mtproto/handle_container.go.html#line-42">handle_container.go#L42</a>: 		c.log.Debug(ctx, "Ignoring duplicate message in container", log.<b>Int64</b>("msg_id", msg.ID))
-		<a href="../../../src/github.com/gotd/td/mtproto/handle_message.go.html#line-21">handle_message.go#L21</a>: 	c.logWithBuffer(b).Debug(ctx, "Handle message", log.<b>Int64</b>("msg_id", msgID))
+		<a href="../../../src/github.com/gotd/td/mtproto/handle_bad_msg.go.html#line-93" class="path-duplicate">handle_bad_msg.go</a><a href="../../../src/github.com/gotd/td/mtproto/handle_bad_msg.go.html#line-93">#L93</a>: 				log.<b>Int64</b>("bad_msg_id", bad.BadMsgID),
+		<a href="../../../src/github.com/gotd/td/mtproto/handle_container.go.html#line-43">handle_container.go#L43</a>: 		c.log.Debug(ctx, "Ignoring duplicate message in container", log.<b>Int64</b>("msg_id", msg.ID))
+		<a href="../../../src/github.com/gotd/td/mtproto/handle_message.go.html#line-22">handle_message.go#L22</a>: 	c.logWithBuffer(b).Debug(ctx, "Handle message", log.<b>Int64</b>("msg_id", msgID))
 		<a href="../../../src/github.com/gotd/td/mtproto/handle_result.go.html#line-27">handle_result.go#L27</a>: 	msgID := log.<b>Int64</b>("msg_id", res.RequestMessageID)
 		<a href="../../../src/github.com/gotd/td/mtproto/handle_session_created.go.html#line-25">handle_session_created.go#L25</a>: 		log.<b>Int64</b>("unique_id", s.UniqueID),
 		<a href="../../../src/github.com/gotd/td/mtproto/handle_session_created.go.html#line-26" class="path-duplicate">handle_session_created.go</a><a href="../../../src/github.com/gotd/td/mtproto/handle_session_created.go.html#line-26">#L26</a>: 		log.<b>Int64</b>("first_msg_id", s.FirstMsgID),
 		<a href="../../../src/github.com/gotd/td/mtproto/new_encrypted_msg.go.html#line-80">new_encrypted_msg.go#L80</a>: 	logger.Debug(context.Background(), "Request", log.<b>Int64</b>("msg_id", id))
 		<a href="../../../src/github.com/gotd/td/mtproto/pfs.go.html#line-51">pfs.go#L51</a>: 			log.<b>Int64</b>("expires_at", expiresAt),
 		<a href="../../../src/github.com/gotd/td/mtproto/pfs.go.html#line-52" class="path-duplicate">pfs.go</a><a href="../../../src/github.com/gotd/td/mtproto/pfs.go.html#line-52">#L52</a>: 			log.<b>Int64</b>("renew_at", renewAt),
-		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-47">ping.go#L47</a>: 			c.log.Debug(ctx, "Salt changed, sending the ping again", log.<b>Int64</b>("ping_id", pingID))
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-75">ping.go#L75</a>: 				c.log.Debug(ctx, "Salt changed, sending the ping again", log.<b>Int64</b>("ping_id", pingID))
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-92" class="path-duplicate">ping.go</a><a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-92">#L92</a>: 					log.<b>Int64</b>("ping_id", pingID),
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-94" class="path-duplicate">ping.go</a><a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-94">#L94</a>: 					log.<b>Int64</b>("unanswered_bytes", behind),
 		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-162">read.go#L162</a>: 				log.<b>Int64</b>("msg_id", msgID),
 		<a href="../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-89">rpc.go#L89</a>: 		log.<b>Int64</b>("msg_id", req.MsgID),
-		<a href="../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-113" class="path-duplicate">rpc.go</a><a href="../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-113">#L113</a>: 			c.log.Info(ctx, "Retrying request after basMsgErr", log.<b>Int64</b>("msg_id", req.MsgID))
+		<a href="../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-116" class="path-duplicate">rpc.go</a><a href="../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-116">#L116</a>: 			c.log.Info(ctx, "Retrying request after basMsgErr", log.<b>Int64</b>("msg_id", req.MsgID))
 		<a href="../../../src/github.com/gotd/td/mtproto/salt.go.html#line-25">salt.go#L25</a>: 		c.log.Info(context.Background(), "Salt updated", log.<b>Int64</b>("old", oldSalt), log.<b>Int64</b>("new", salt))
 		<a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-62">write.go#L62</a>: 			log.<b>Int64</b>("msg_id", msgID),
 		<a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-76" class="path-duplicate">write.go</a><a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-76">#L76</a>: 		log.<b>Int64</b>("msg_id", msgID),
 
 	<a href="../../../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-121">pool.go#L121</a>: 		log.<b>Int64</b>("remaining", remaining),
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-122" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-122">#L122</a>: 		log.<b>Int64</b>("conn_id", r.id),
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-148" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-148">#L148</a>: 		c.log.Debug(ctx, "Transfer connection to requester", log.<b>Int64</b>("conn_id", r.id))
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-151" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-151">#L151</a>: 	c.log.Debug(ctx, "Connection released", log.<b>Int64</b>("conn_id", r.id))
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-169" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-169">#L169</a>: 		c.log.Debug(ctx, "Re-using free connection", log.<b>Int64</b>("conn_id", r.id))
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-181" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-181">#L181</a>: 			log.<b>Int64</b>("conn_id", id),
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-200" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-200">#L200</a>: 	c.log.Debug(ctx, "Waiting for free connect", log.<b>Int64</b>("request_id", int64(key)))
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-205" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-205">#L205</a>: 			log.<b>Int64</b>("conn_id", conn.id),
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-206" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-206">#L206</a>: 			log.<b>Int64</b>("request_id", int64(key)),
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-266" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-266">#L266</a>: 				log.<b>Int64</b>("conn_id", conn.id),
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-120">pool.go#L120</a>: 		log.<b>Int64</b>("remaining", remaining),
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-121" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-121">#L121</a>: 		log.<b>Int64</b>("conn_id", r.id),
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-147" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-147">#L147</a>: 		c.log.Debug(ctx, "Transfer connection to requester", log.<b>Int64</b>("conn_id", r.id))
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-150" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-150">#L150</a>: 	c.log.Debug(ctx, "Connection released", log.<b>Int64</b>("conn_id", r.id))
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-168" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-168">#L168</a>: 		c.log.Debug(ctx, "Re-using free connection", log.<b>Int64</b>("conn_id", r.id))
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-180" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-180">#L180</a>: 			log.<b>Int64</b>("conn_id", id),
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-199" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-199">#L199</a>: 	c.log.Debug(ctx, "Waiting for free connect", log.<b>Int64</b>("request_id", int64(key)))
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-204" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-204">#L204</a>: 			log.<b>Int64</b>("conn_id", conn.id),
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-205" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-205">#L205</a>: 			log.<b>Int64</b>("request_id", int64(key)),
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-265" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-265">#L265</a>: 				log.<b>Int64</b>("conn_id", conn.id),
 
 	<a href="../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
 		<a href="../../../src/github.com/gotd/td/rpc/ack.go.html#line-17">ack.go#L17</a>: 			e.log.Debug(context.Background(), "Acknowledge callback not set", log.<b>Int64</b>("msg_id", id))
 		<a href="../../../src/github.com/gotd/td/rpc/ack.go.html#line-31" class="path-duplicate">ack.go</a><a href="../../../src/github.com/gotd/td/rpc/ack.go.html#line-31">#L31</a>: 	logger := e.log.With(log.<b>Int64</b>("ack_id", id))
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-94">engine.go#L94</a>: 	logger := e.log.With(log.<b>Int64</b>("msg_id", req.MsgID))
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-221" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-221">#L221</a>: 		logger  = e.log.Named("retry").With(log.<b>Int64</b>("msg_id", req.MsgID))
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-291" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-291">#L291</a>: 			log.<b>Int64</b>("msg_id", msgID),
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-341" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-341">#L341</a>: 		e.log.Warn(context.Background(), "rpc callback not set", log.<b>Int64</b>("msg_id", msgID))
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-103">engine.go#L103</a>: 	logger := e.log.With(log.<b>Int64</b>("msg_id", req.MsgID))
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-239" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-239">#L239</a>: 		logger  = e.log.Named("retry").With(log.<b>Int64</b>("msg_id", req.MsgID))
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-322" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-322">#L322</a>: 		fields := []log.Attr{log.<b>Int64</b>("msg_id", msgID), log.Int("pending", pending)}
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-379" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-379">#L379</a>: 			log.<b>Int64</b>("msg_id", msgID),
 
 	<a href="../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-126">conn_builder.go#L126</a>: 		log.<b>Int64</b>("conn_id", id),
+		<a href="../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-131">conn_builder.go#L131</a>: 		log.<b>Int64</b>("conn_id", id),
 		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-97">pool.go#L97</a>: 			log.<b>Int64</b>("max", max),
 		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-106" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-106">#L106</a>: 			log.<b>Int64</b>("max", max),
 		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-179" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-179">#L179</a>: 			log.<b>Int64</b>("conn_id", id),
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-228">sub_conns.go#L228</a>: 			log.<b>Int64</b>("max", cache.max),
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-237" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-237">#L237</a>: 		log.<b>Int64</b>("max", cache.max),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-246">sub_conns.go#L246</a>: 			log.<b>Int64</b>("max", cache.max),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-255" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-255">#L255</a>: 		log.<b>Int64</b>("max", cache.max),
 
 	<a href="../../../pkg/github.com/gotd/td/telegram/downloader.html">github.com/gotd/td/telegram/downloader</a>
 		<a href="../../../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-236">metrics.go#L236</a>: 	o.log.Debug(ctx, "Resume download", log.<b>Int64</b>("offset", offset))

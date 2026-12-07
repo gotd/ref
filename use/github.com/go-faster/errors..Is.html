@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../pkg/github.com/go-faster/errors.html">github.com/go-faster/errors</a>.<a href="../../../src/github.com/go-faster/errors/wrap.go.html#line-120">Is</a></b></span>
 
-<span class="title">40 uses</span>
+<span class="title">42 uses</span>
 
 	github.com/go-faster/errors (current package)
 		<a href="../../../src/github.com/go-faster/errors/wrap.go.html#line-120">wrap.go#L120</a>: func <b>Is</b>(err, target error) bool {
@@ -21,12 +21,12 @@
 		<a href="../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-22">rpc.go#L22</a>: 		if errors.<b>Is</b>(err, errSessionReset) {
 
 	<a href="../../../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>
-		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-250">pool.go#L250</a>: 			if errors.<b>Is</b>(err, ErrConnDead) {
+		<a href="../../../src/github.com/gotd/td/pool/pool.go.html#line-249">pool.go#L249</a>: 			if errors.<b>Is</b>(err, ErrConnDead) {
 		<a href="../../../src/github.com/gotd/td/pool/pool_conn.go.html#line-22">pool_conn.go#L22</a>: 	return errors.<b>Is</b>(err, ErrConnDead) || errors.<b>Is</b>(err, rpc.ErrEngineClosed)
 
 	<a href="../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-155">engine.go#L155</a>: 	case err != nil &amp;&amp; !errors.<b>Is</b>(err, retryCtx.Err()):
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-259" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-259">#L259</a>: 					if errors.<b>Is</b>(err, context.Canceled) {
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-173">engine.go#L173</a>: 	case err != nil &amp;&amp; !errors.<b>Is</b>(err, retryCtx.Err()):
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-286" class="path-duplicate">engine.go</a><a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-286">#L286</a>: 					if errors.<b>Is</b>(err, context.Canceled) {
 
 	<a href="../../../pkg/github.com/gotd/td/session/tdesktop.html">github.com/gotd/td/session/tdesktop</a>
 		<a href="../../../src/github.com/gotd/td/session/tdesktop/file.go.html#line-44">file.go#L44</a>: 			if errors.<b>Is</b>(err, fs.ErrNotExist) ||
@@ -38,9 +38,9 @@
 		<a href="../../../src/github.com/gotd/td/telegram/cdn_conn_dead.go.html#line-16">cdn_conn_dead.go#L16</a>: 	if errors.<b>Is</b>(err, exchange.ErrKeyFingerprintNotFound) {
 		<a href="../../../src/github.com/gotd/td/telegram/cdn_conn_dead.go.html#line-40" class="path-duplicate">cdn_conn_dead.go</a><a href="../../../src/github.com/gotd/td/telegram/cdn_conn_dead.go.html#line-40">#L40</a>: 	if !errors.<b>Is</b>(err, mtproto.ErrPFSDropKeysRequired) {
 		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-132">connect.go#L132</a>: 	if errors.<b>Is</b>(err, exchange.ErrKeyFingerprintNotFound) {
-		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-280" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-280">#L280</a>: 			if closeErr := conn.Close(); !errors.<b>Is</b>(closeErr, context.Canceled) {
-		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-285" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-285">#L285</a>: 			if closeErr := conn.Close(); !errors.<b>Is</b>(closeErr, context.Canceled) {
-		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-342" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-342">#L342</a>: 	if err := g.Wait(); !errors.<b>Is</b>(err, context.Canceled) {
+		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-281" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-281">#L281</a>: 			if closeErr := conn.Close(); !errors.<b>Is</b>(closeErr, context.Canceled) {
+		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-286" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-286">#L286</a>: 			if closeErr := conn.Close(); !errors.<b>Is</b>(closeErr, context.Canceled) {
+		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-343" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-343">#L343</a>: 	if err := g.Wait(); !errors.<b>Is</b>(err, context.Canceled) {
 		<a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-139">invoke.go#L139</a>: 		timedOut := err != nil &amp;&amp; ctx.Err() == nil &amp;&amp; errors.<b>Is</b>(context.Cause(reqCtx), errNoResponse)
 		<a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-208" class="path-duplicate">invoke.go</a><a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-208">#L208</a>: 	return errors.<b>Is</b>(err, pool.ErrConnDead) || errors.<b>Is</b>(err, rpc.ErrEngineClosed)
 		<a href="../../../src/github.com/gotd/td/telegram/lifecycle.go.html#line-168">lifecycle.go#L168</a>: 		if lifeErr := o.lifetime.Err(); lifeErr != nil &amp;&amp; errors.<b>Is</b>(err, lifeErr) {
@@ -62,6 +62,10 @@
 		<a href="../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-23">retry.go#L23</a>: 	return errors.<b>Is</b>(err, exchange.ErrKeyFingerprintNotFound)
 		<a href="../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-43" class="path-duplicate">retry.go</a><a href="../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-43">#L43</a>: 	if tgerr.Is(err, tg.ErrTimeout) || errors.<b>Is</b>(err, context.DeadlineExceeded) {
 		<a href="../../../src/github.com/gotd/td/telegram/downloader/verify_local.go.html#line-55">verify_local.go#L55</a>: 		if _, err := r.ReadAt(data, hash.Offset); err != nil &amp;&amp; !errors.<b>Is</b>(err, io.EOF) {
+
+	<a href="../../../pkg/github.com/gotd/td/telegram/uploader.html">github.com/gotd/td/telegram/uploader</a>
+		<a href="../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-87">big.go#L87</a>: 			case errors.<b>Is</b>(err, io.ErrUnexpectedEOF):
+		<a href="../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-93" class="path-duplicate">big.go</a><a href="../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-93">#L93</a>: 			case errors.<b>Is</b>(err, io.EOF):
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

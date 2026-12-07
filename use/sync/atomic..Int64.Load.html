@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../pkg/sync/atomic.html">sync/atomic</a>.<a href="../../src/sync/atomic/type.go.html#line-107">Int64</a>.<a href="../../src/sync/atomic/type.go.html#line-114">Load</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">8 uses</span>
+<span class="title">17 uses</span>
 
 	sync/atomic (current package)
 		<a href="../../src/sync/atomic/type.go.html#line-114">type.go#L114</a>: func (x *Int64) <b>Load</b>() int64 { return LoadInt64(&amp;x.v) }
@@ -23,9 +23,22 @@
 		<a href="../../src/github.com/coder/websocket/read.go.html#line-527" class="path-duplicate">read.go</a><a href="../../src/github.com/coder/websocket/read.go.html#line-527">#L527</a>: 		reason := fmt.Errorf("read limited at %d bytes", lr.limit.<b>Load</b>())
 
 	<a href="../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
+		<a href="../../src/github.com/gotd/td/mtproto/ping.go.html#line-81">ping.go#L81</a>: 				silent := now.Sub(time.Unix(0, c.lastReceived.<b>Load</b>()))
 		<a href="../../src/github.com/gotd/td/mtproto/server_time.go.html#line-48">server_time.go#L48</a>: 	return t.base.Now().Add(time.Duration(t.offset.<b>Load</b>()))
 		<a href="../../src/github.com/gotd/td/mtproto/server_time.go.html#line-53" class="path-duplicate">server_time.go</a><a href="../../src/github.com/gotd/td/mtproto/server_time.go.html#line-53">#L53</a>: 	return time.Duration(t.offset.<b>Load</b>())
 		<a href="../../src/github.com/gotd/td/mtproto/server_time.go.html#line-88" class="path-duplicate">server_time.go</a><a href="../../src/github.com/gotd/td/mtproto/server_time.go.html#line-88">#L88</a>: 	if diff &gt; t.offset.<b>Load</b>()+int64(minOffsetStep) {
+		<a href="../../src/github.com/gotd/td/mtproto/unanswered.go.html#line-57">unanswered.go#L57</a>: 	return u.total.<b>Load</b>()
+		<a href="../../src/github.com/gotd/td/mtproto/write.go.html#line-128">write.go#L128</a>: 	return msgID &lt; c.sessionStartMsgID.<b>Load</b>()
+
+	<a href="../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
+		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-261">session.go#L261</a>: 	id = c.selfID.<b>Load</b>()
+		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-270" class="path-duplicate">session.go</a><a href="../../src/github.com/gotd/td/telegram/session.go.html#line-270">#L270</a>: 	if c.selfID.<b>Load</b>() == u.ID &amp;&amp; c.selfBot.Load() == u.Bot {
+		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-324" class="path-duplicate">session.go</a><a href="../../src/github.com/gotd/td/telegram/session.go.html#line-324">#L324</a>: 	if id := c.selfID.<b>Load</b>(); id != 0 {
+
+	<a href="../../pkg/github.com/gotd/td/telegram/uploader.html">github.com/gotd/td/telegram/uploader</a>
+		<a href="../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-106">big.go#L106</a>: 				id:     int(upload.sentParts.<b>Load</b>()),
+		<a href="../../src/github.com/gotd/td/telegram/uploader/uploader.go.html#line-152">uploader.go#L152</a>: 		Parts:       int(upload.sentParts.<b>Load</b>()),
+		<a href="../../src/github.com/gotd/td/telegram/uploader/uploader.go.html#line-165" class="path-duplicate">uploader.go</a><a href="../../src/github.com/gotd/td/telegram/uploader/uploader.go.html#line-165">#L165</a>: 		Parts: int(upload.sentParts.<b>Load</b>()),
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

@@ -111,9 +111,11 @@ input[id=i1]:checked ~pre .i1
 <span class="codeline" id="line-58"><code></code></span>
 <span class="codeline" id="line-59"><code><span class="comment">// Wait blocks until all function calls from the Go method have returned, then</span></code></span>
 <span class="codeline" id="line-60"><code><span class="comment">// returns the first non-nil error (if any) from them.</span></code></span>
-<span class="codeline" id="line-61"><code><span class="keyword">func</span> (<label for="r12" class="ident">g</label> *<a href="#line-13" class="ident">CancellableGroup</a>) <label for="r13" class="ident"><a href="../../../../../use/github.com/gotd/td/tdsync..CancellableGroup.Wait.html" class="ident">Wait</a></label>() <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
-<span class="codeline" id="line-62"><code>	<span class="keyword">return</span> <label for="r12" class="ident">g</label>.<a href="#line-16" class="ident">group</a>.<a href="../../../../golang.org/x/sync/errgroup/errgroup.go.html#line-55" class="ident">Wait</a>()</code></span>
-<span class="codeline" id="line-63"><code>}</code></span>
+<span class="codeline" id="line-61"><code><span class="comment">// Wait also cancels the group context and releases its connection to the parent.</span></code></span>
+<span class="codeline" id="line-62"><code><span class="keyword">func</span> (<label for="r12" class="ident">g</label> *<a href="#line-13" class="ident">CancellableGroup</a>) <label for="r13" class="ident"><a href="../../../../../use/github.com/gotd/td/tdsync..CancellableGroup.Wait.html" class="ident">Wait</a></label>() <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
+<span class="codeline" id="line-63"><code>	<span class="keyword">defer</span> <label for="r12" class="ident">g</label>.<a href="#line-14" class="ident">cancel</a>()</code></span>
+<span class="codeline" id="line-64"><code>	<span class="keyword">return</span> <label for="r12" class="ident">g</label>.<a href="#line-16" class="ident">group</a>.<a href="../../../../golang.org/x/sync/errgroup/errgroup.go.html#line-55" class="ident">Wait</a>()</code></span>
+<span class="codeline" id="line-65"><code>}</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

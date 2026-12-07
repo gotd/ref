@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/clock.html">github.com/gotd/td/clock</a>.<a href="../../../../src/github.com/gotd/td/clock/clock.go.html#line-11">Clock</a>.<a href="../../../../src/github.com/gotd/td/clock/clock.go.html#line-13">Timer</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">10 uses</span>
+<span class="title">12 uses</span>
 
 	github.com/gotd/td/clock (current package)
 		<a href="../../../../src/github.com/gotd/td/clock/clock.go.html#line-13">clock.go#L13</a>: 	<b>Timer</b>(d time.Duration) Timer
@@ -19,11 +19,13 @@
 	<a href="../../../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
 		<a href="../../../../src/github.com/gotd/td/mtproto/bind.go.html#line-43">bind.go#L43</a>: 				timer := c.clock.<b>Timer</b>(bindRetryDelay(attempt))
 		<a href="../../../../src/github.com/gotd/td/mtproto/pfs.go.html#line-43">pfs.go#L43</a>: 		timer := c.clock.<b>Timer</b>(wait)
-		<a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-133">ping.go#L133</a>: 	timer := c.clock.<b>Timer</b>(interval)
-		<a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-164" class="path-duplicate">ping.go</a><a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-164">#L164</a>: 			timer = c.clock.<b>Timer</b>(max(interval-elapsed, 0))
+		<a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-59">ping.go#L59</a>: 		timer = c.clock.<b>Timer</b>(timeout)
+		<a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-99" class="path-duplicate">ping.go</a><a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-99">#L99</a>: 				timer = c.clock.<b>Timer</b>(min(silentLimit-silent, waitLimit-waited, timeout))
+		<a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-199" class="path-duplicate">ping.go</a><a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-199">#L199</a>: 	timer := c.clock.<b>Timer</b>(interval)
+		<a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-228" class="path-duplicate">ping.go</a><a href="../../../../src/github.com/gotd/td/mtproto/ping.go.html#line-228">#L228</a>: 			timer = c.clock.<b>Timer</b>(max(interval-elapsed, 0))
 
 	<a href="../../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
-		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-232">engine.go#L232</a>: 		timer := e.clock.<b>Timer</b>(e.retryInterval)
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-251">engine.go#L251</a>: 		timer := e.clock.<b>Timer</b>(e.retryInterval)
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
 		<a href="../../../../src/github.com/gotd/td/telegram/builder.go.html#line-122">builder.go#L122</a>: 				timer := clock.System.<b>Timer</b>(timeout + 1*time.Second)
