@@ -9,15 +9,17 @@
 <script src="../../../../jvs/golds-v0.8.7.js"></script>
 <body onload="onPageLoad()"><div>
 
-<pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>.<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-17">Engine</a>.<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-27">retryInterval</a></b></span><span style="font-size: large;"><i> (field)</i></span>
+<pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>.<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-17">Engine</a>.<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-34">retryInterval</a></b></span><span style="font-size: large;"><i> (field)</i></span>
 
-<span class="title">4 uses</span>
+<span class="title">6 uses</span>
 
 	github.com/gotd/td/rpc (current package)
-		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-27">engine.go#L27</a>: 	<b>retryInterval</b> time.Duration
-		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-61" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-61">#L61</a>: 		<b>retryInterval</b>: cfg.RetryInterval,
-		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-232" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-232">#L232</a>: 		timer := e.clock.Timer(e.<b>retryInterval</b>)
-		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-255" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-255">#L255</a>: 				timer.Reset(e.<b>retryInterval</b>)
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-34">engine.go#L34</a>: 	<b>retryInterval</b> time.Duration
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-69" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-69">#L69</a>: 		<b>retryInterval</b>: cfg.RetryInterval,
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-251" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-251">#L251</a>: 		timer := e.clock.Timer(e.<b>retryInterval</b>)
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-278" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-278">#L278</a>: 				if left := e.<b>retryInterval</b> + e.backlog() - e.clock.Now().Sub(sentAt); left &gt; 0 {
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-279" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-279">#L279</a>: 					timer.Reset(min(left, e.<b>retryInterval</b>))
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-282" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-282">#L282</a>: 				timer.Reset(e.<b>retryInterval</b>)
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

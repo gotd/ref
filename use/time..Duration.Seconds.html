@@ -11,17 +11,22 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../pkg/time.html">time</a>.<a href="../src/time/time.go.html#line-915">Duration</a>.<a href="../src/time/time.go.html#line-1090">Seconds</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">5 uses</span>
+<span class="title">10 uses</span>
 
 	time (current package)
 		<a href="../src/time/time.go.html#line-1090">time.go#L1090</a>: func (d Duration) <b>Seconds</b>() float64 {
 
 	<a href="../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
-		<a href="../src/github.com/gotd/td/mtproto/ping.go.html#line-120">ping.go#L120</a>: 		return c.pingInterval, int((c.pingInterval + c.pingTimeout).<b>Seconds</b>())
+		<a href="../src/github.com/gotd/td/mtproto/ping.go.html#line-186">ping.go#L186</a>: 		return c.pingInterval, int((c.pingInterval + c.pingTimeout).<b>Seconds</b>())
 
 	<a href="../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
 		<a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-72">invoke.go#L72</a>: 	m.invokeDuration.Record(ctx, c.now().Sub(start).<b>Seconds</b>(), m.invokeResult(ctx, err)...)
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-212">sub_conns.go#L212</a>: 	m.poolDuration.Record(ctx, elapsed.<b>Seconds</b>(), metric.WithAttributes(
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-230">sub_conns.go#L230</a>: 	m.poolDuration.Record(ctx, elapsed.<b>Seconds</b>(), metric.WithAttributes(
+		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-53">update_timing.go#L53</a>: 	m.updateReceiveDelay.Record(ctx, receive.<b>Seconds</b>())
+		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-54" class="path-duplicate">update_timing.go</a><a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-54">#L54</a>: 	m.updateProcess.Record(ctx, process.<b>Seconds</b>())
+		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-56" class="path-duplicate">update_timing.go</a><a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-56">#L56</a>: 		m.updateHandle.Record(ctx, handle.<b>Seconds</b>(), m.updateFailed...)
+		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-58" class="path-duplicate">update_timing.go</a><a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-58">#L58</a>: 		m.updateHandle.Record(ctx, handle.<b>Seconds</b>(), m.updateOK...)
+		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-73" class="path-duplicate">update_timing.go</a><a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-73">#L73</a>: 		m.updateServerDelay.Record(ctx, delay.<b>Seconds</b>(), opts...)
 
 	<a href="../pkg/github.com/gotd/td/telegram/downloader.html">github.com/gotd/td/telegram/downloader</a>
 		<a href="../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-207">metrics.go#L207</a>: 	o.duration.Record(ctx, time.Since(start).<b>Seconds</b>(), o.kindAttrs[k])

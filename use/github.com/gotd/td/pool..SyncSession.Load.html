@@ -11,13 +11,14 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>.<a href="../../../../src/github.com/gotd/td/pool/session.go.html#line-21">SyncSession</a>.<a href="../../../../src/github.com/gotd/td/pool/session.go.html#line-70">Load</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">16 uses</span>
+<span class="title">18 uses</span>
 
 	github.com/gotd/td/pool (current package)
 		<a href="../../../../src/github.com/gotd/td/pool/session.go.html#line-70">session.go#L70</a>: func (s *SyncSession) <b>Load</b>() (data Session) {
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-137">download.go#L137</a>: 	return d.WithScheduler(c.DownloadScheduler(c.session.<b>Load</b>().DC))
+		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-47">download.go#L47</a>: 	dc := c.session.<b>Load</b>().DC
+		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-163" class="path-duplicate">download.go</a><a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-163">#L163</a>: 	return d.WithScheduler(c.DownloadScheduler(c.session.<b>Load</b>().DC))
 		<a href="../../../../src/github.com/gotd/td/telegram/logout.go.html#line-65">logout.go#L65</a>: 		home = c.session.<b>Load</b>().DC
 		<a href="../../../../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-52">migrate_to_dc.go#L52</a>: 	s := c.session.<b>Load</b>()
 		<a href="../../../../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-68" class="path-duplicate">migrate_to_dc.go</a><a href="../../../../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-68">#L68</a>: 	from := c.session.<b>Load</b>().DC
@@ -32,6 +33,7 @@
 		<a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-195" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-195">#L195</a>: 			key = s.<b>Load</b>().AuthKey
 		<a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-356" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-356">#L356</a>: 	primaryDC := c.session.<b>Load</b>().DC
 		<a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-397" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-397">#L397</a>: 		if prev := existing.<b>Load</b>(); data.KeyCreatedAt == 0 &amp;&amp; prev.AuthKey.ID == data.AuthKey.ID {
+		<a href="../../../../src/github.com/gotd/td/telegram/upload.go.html#line-41">upload.go#L41</a>: 	return c.invokeCachedDC(ctx, c.uploadPools, c.session.<b>Load</b>().DC, input, output)
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

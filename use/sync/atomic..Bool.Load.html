@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../pkg/sync/atomic.html">sync/atomic</a>.<a href="../../src/sync/atomic/type.go.html#line-13">Bool</a>.<a href="../../src/sync/atomic/type.go.html#line-19">Load</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">74 uses</span>
+<span class="title">78 uses</span>
 
 	sync/atomic (current package)
 		<a href="../../src/sync/atomic/type.go.html#line-19">type.go#L19</a>: func (x *Bool) <b>Load</b>() bool { return LoadUint32(&amp;x.v) != 0 }
@@ -36,6 +36,9 @@
 	<a href="../../pkg/crypto/tls/internal/fips140tls.html">crypto/tls/internal/fips140tls</a>
 		<a href="../../src/crypto/tls/internal/fips140tls/fipstls.go.html#line-32">fipstls.go#L32</a>: 	return required.<b>Load</b>()
 
+	<a href="../../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>
+		<a href="../../src/github.com/gotd/td/pool/pool.go.html#line-242">pool.go#L242</a>: 	if c.closed.<b>Load</b>() {
+
 	<a href="../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
 		<a href="../../src/github.com/gotd/td/telegram/auth_lost.go.html#line-226">auth_lost.go#L226</a>: 	if !c.auth.authorized.<b>Load</b>() || c.auth.loggedOut.<b>Load</b>() {
 		<a href="../../src/github.com/gotd/td/telegram/auth_lost.go.html#line-310" class="path-duplicate">auth_lost.go</a><a href="../../src/github.com/gotd/td/telegram/auth_lost.go.html#line-310">#L310</a>: 	if c.auth.authorized.<b>Load</b>() {
@@ -43,7 +46,10 @@
 		<a href="../../src/github.com/gotd/td/telegram/connect.go.html#line-71">connect.go#L71</a>: 				if c.auth.stopped.<b>Load</b>() {
 		<a href="../../src/github.com/gotd/td/telegram/pool.go.html#line-169">pool.go#L169</a>: 			!suppressSetup.<b>Load</b>() {
 		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-134">session.go#L134</a>: 	if c.storage == nil || c.auth.loggedOut.<b>Load</b>() {
+		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-262" class="path-duplicate">session.go</a><a href="../../src/github.com/gotd/td/telegram/session.go.html#line-262">#L262</a>: 	return id, c.selfBot.<b>Load</b>(), id != 0
+		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-270" class="path-duplicate">session.go</a><a href="../../src/github.com/gotd/td/telegram/session.go.html#line-270">#L270</a>: 	if c.selfID.Load() == u.ID &amp;&amp; c.selfBot.<b>Load</b>() == u.Bot {
 		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-284" class="path-duplicate">session.go</a><a href="../../src/github.com/gotd/td/telegram/session.go.html#line-284">#L284</a>: 	if c.storage == nil || c.auth.loggedOut.<b>Load</b>() {
+		<a href="../../src/github.com/gotd/td/telegram/session.go.html#line-326" class="path-duplicate">session.go</a><a href="../../src/github.com/gotd/td/telegram/session.go.html#line-326">#L326</a>: 		data.Bot = c.selfBot.<b>Load</b>()
 
 	<a href="../../pkg/github.com/gotd/td/telegram/internal/manager.html">github.com/gotd/td/telegram/internal/manager</a>
 		<a href="../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-263">conn.go#L263</a>: 	if c.needsInit.<b>Load</b>() {

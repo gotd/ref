@@ -133,13 +133,13 @@ input[id=i7]:checked ~pre .i7
 <span class="codeline" id="line-65"><code></code></span>
 <span class="codeline" id="line-66"><code><span class="comment">// CreateConn creates new connection.</span></code></span>
 <span class="codeline" id="line-67"><code><span class="keyword">func</span> <label for="r8" class="ident"><a href="../../../../../../../pkg/github.com/gotd/td/telegram/internal/manager.html#name-CreateConn" class="ident">CreateConn</a></label>(</code></span>
-<span class="codeline" id="line-68"><code>	<label for="r9" class="ident">create</label> <a href="../../../../../../../pkg/github.com/gotd/td/mtproto.html" class="ident i5">mtproto</a>.<a href="../../../mtproto/conn.go.html#line-48" class="ident">Dialer</a>,</code></span>
+<span class="codeline" id="line-68"><code>	<label for="r9" class="ident">create</label> <a href="../../../../../../../pkg/github.com/gotd/td/mtproto.html" class="ident i5">mtproto</a>.<a href="../../../mtproto/conn.go.html#line-69" class="ident">Dialer</a>,</code></span>
 <span class="codeline" id="line-69"><code>	<label for="r10" class="ident">mode</label> <a href="conn.go.html#line-31" class="ident">ConnMode</a>,</code></span>
 <span class="codeline" id="line-70"><code>	<label for="r11" class="ident">appID</label> <a href="../../../../../../../pkg/builtin.html#name-int" class="ident">int</a>,</code></span>
 <span class="codeline" id="line-71"><code>	<label for="r12" class="ident">opts</label> <a href="../../../../../../../pkg/github.com/gotd/td/mtproto.html" class="ident i5">mtproto</a>.<a href="../../../mtproto/options.go.html#line-21" class="ident">Options</a>,</code></span>
 <span class="codeline" id="line-72"><code>	<label for="r13" class="ident">connOpts</label> <a href="#line-24" class="ident">ConnOptions</a>,</code></span>
 <span class="codeline" id="line-73"><code>) *<a href="conn.go.html#line-43" class="ident">Conn</a> {</code></span>
-<span class="codeline" id="line-74"><code>	<label for="r13" class="ident">connOpts</label>.<a href="#line-49" class="ident">setDefaults</a>(<label for="r12" class="ident">opts</label>.<a href="../../../mtproto/options.go.html#line-82" class="ident">Clock</a>)</code></span>
+<span class="codeline" id="line-74"><code>	<label for="r13" class="ident">connOpts</label>.<a href="#line-49" class="ident">setDefaults</a>(<label for="r12" class="ident">opts</label>.<a href="../../../mtproto/options.go.html#line-86" class="ident">Clock</a>)</code></span>
 <span class="codeline" id="line-75"><code>	<label for="r14" class="ident">conn</label> := &amp;<a href="conn.go.html#line-43" class="ident">Conn</a>{</code></span>
 <span class="codeline" id="line-76"><code>		<a href="conn.go.html#line-45" class="ident">mode</a>: <label for="r10" class="ident">mode</label>,</code></span>
 <span class="codeline" id="line-77"><code>		<span class="comment">// Store real DC id for mode-specific init shortcuts (CDN mode).</span></code></span>
@@ -147,7 +147,7 @@ input[id=i7]:checked ~pre .i7
 <span class="codeline" id="line-79"><code>		<a href="conn.go.html#line-51" class="ident">appID</a>:       <label for="r11" class="ident">appID</label>,</code></span>
 <span class="codeline" id="line-80"><code>		<a href="conn.go.html#line-52" class="ident">device</a>:      <label for="r13" class="ident">connOpts</label>.<a href="#line-31" class="ident">Device</a>,</code></span>
 <span class="codeline" id="line-81"><code>		<a href="conn.go.html#line-54" class="ident">layer</a>:       <label for="r13" class="ident">connOpts</label>.<a href="#line-30" class="ident">Layer</a>,</code></span>
-<span class="codeline" id="line-82"><code>		<a href="conn.go.html#line-65" class="ident">clock</a>:       <label for="r12" class="ident">opts</label>.<a href="../../../mtproto/options.go.html#line-82" class="ident">Clock</a>,</code></span>
+<span class="codeline" id="line-82"><code>		<a href="conn.go.html#line-65" class="ident">clock</a>:       <label for="r12" class="ident">opts</label>.<a href="../../../mtproto/options.go.html#line-86" class="ident">Clock</a>,</code></span>
 <span class="codeline" id="line-83"><code>		<a href="conn.go.html#line-69" class="ident">handler</a>:     <label for="r13" class="ident">connOpts</label>.<a href="#line-32" class="ident">Handler</a>,</code></span>
 <span class="codeline" id="line-84"><code>		<a href="conn.go.html#line-90" class="ident">sessionInit</a>: <a href="../../../../../../../pkg/github.com/gotd/td/tdsync.html" class="ident i6">tdsync</a>.<a href="../../../tdsync/ready.go.html#line-15" class="ident">NewReady</a>(),</code></span>
 <span class="codeline" id="line-85"><code>		<a href="conn.go.html#line-91" class="ident">gotConfig</a>:   <a href="../../../../../../../pkg/github.com/gotd/td/tdsync.html" class="ident i6">tdsync</a>.<a href="../../../tdsync/ready.go.html#line-15" class="ident">NewReady</a>(),</code></span>
@@ -169,7 +169,7 @@ input[id=i7]:checked ~pre .i7
 <span class="codeline" id="line-101"><code>	}</code></span>
 <span class="codeline" id="line-102"><code>	<label for="r12" class="ident">opts</label>.<a href="../../../mtproto/options.go.html#line-36" class="ident">Handler</a> = <label for="r14" class="ident">conn</label></code></span>
 <span class="codeline" id="line-103"><code>	<label for="r12" class="ident">opts</label>.<a href="../../../mtproto/options.go.html#line-34" class="ident">Logger</a> = <label for="r14" class="ident">conn</label>.<a href="conn.go.html#line-66" class="ident">log</a>.<a href="../../../../log/helper.go.html#line-50" class="ident">Named</a>(<span class="lit-string">"mtproto"</span>).<a href="../../../../log/helper.go.html#line-40" class="ident">Logger</a>()</code></span>
-<span class="codeline" id="line-104"><code>	<label for="r14" class="ident">conn</label>.<a href="conn.go.html#line-48" class="ident">proto</a> = <a href="../../../../../../../pkg/github.com/gotd/td/mtproto.html" class="ident i5">mtproto</a>.<a href="../../../mtproto/conn.go.html#line-153" class="ident">New</a>(<label for="r9" class="ident">create</label>, <label for="r12" class="ident">opts</label>)</code></span>
+<span class="codeline" id="line-104"><code>	<label for="r14" class="ident">conn</label>.<a href="conn.go.html#line-48" class="ident">proto</a> = <a href="../../../../../../../pkg/github.com/gotd/td/mtproto.html" class="ident i5">mtproto</a>.<a href="../../../mtproto/conn.go.html#line-182" class="ident">New</a>(<label for="r9" class="ident">create</label>, <label for="r12" class="ident">opts</label>)</code></span>
 <span class="codeline" id="line-105"><code></code></span>
 <span class="codeline" id="line-106"><code>	<span class="keyword">return</span> <label for="r14" class="ident">conn</label></code></span>
 <span class="codeline" id="line-107"><code>}</code></span>

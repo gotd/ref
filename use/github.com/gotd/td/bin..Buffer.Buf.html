@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/bin.html">github.com/gotd/td/bin</a>.<a href="../../../../src/github.com/gotd/td/bin/buffer.go.html#line-8">Buffer</a>.<a href="../../../../src/github.com/gotd/td/bin/buffer.go.html#line-9">Buf</a></b></span><span style="font-size: large;"><i> (field)</i></span>
 
-<span class="title">174 uses</span>
+<span class="title">179 uses</span>
 
 	github.com/gotd/td/bin (current package)
 		<a href="../../../../src/github.com/gotd/td/bin/buffer.go.html#line-9">buffer.go#L9</a>: 	<b>Buf</b> []byte
@@ -88,14 +88,14 @@
 
 	<a href="../../../../pkg/github.com/gotd/td/exchange.html">github.com/gotd/td/exchange</a>
 		<a href="../../../../src/github.com/gotd/td/exchange/client_flow.go.html#line-125">client_flow.go#L125</a>: 	data, err := crypto.RSAPad(b.<b>Buf</b>, selectedPubKey.RSA, c.rand)
-		<a href="../../../../src/github.com/gotd/td/exchange/client_flow.go.html#line-223" class="path-duplicate">client_flow.go</a><a href="../../../../src/github.com/gotd/td/exchange/client_flow.go.html#line-223">#L223</a>: 		clientEncrypted, err := crypto.EncryptExchangeAnswer(c.rand, b.<b>Buf</b>, key, iv)
+		<a href="../../../../src/github.com/gotd/td/exchange/client_flow.go.html#line-226" class="path-duplicate">client_flow.go</a><a href="../../../../src/github.com/gotd/td/exchange/client_flow.go.html#line-226">#L226</a>: 		clientEncrypted, err := crypto.EncryptExchangeAnswer(c.rand, b.<b>Buf</b>, key, iv)
 		<a href="../../../../src/github.com/gotd/td/exchange/proto.go.html#line-87">proto.go#L87</a>: 				Frame:     append([]byte(nil), b.<b>Buf</b>...),
 
 	<a href="../../../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
-		<a href="../../../../src/github.com/gotd/td/mtproto/handle_container.go.html#line-39">handle_container.go#L39</a>: 		handleErr = c.handleMessage(ctx, msg.ID, &amp;bin.Buffer{<b>Buf</b>: msg.Body})
-		<a href="../../../../src/github.com/gotd/td/mtproto/handle_gzip.go.html#line-17">handle_gzip.go#L17</a>: 	return &amp;bin.Buffer{<b>Buf</b>: content.Data}, nil
+		<a href="../../../../src/github.com/gotd/td/mtproto/handle_container.go.html#line-40">handle_container.go#L40</a>: 		handleErr = c.handleMessage(ctx, received, msg.ID, &amp;bin.Buffer{<b>Buf</b>: msg.Body})
+		<a href="../../../../src/github.com/gotd/td/mtproto/handle_gzip.go.html#line-18">handle_gzip.go#L18</a>: 	return &amp;bin.Buffer{<b>Buf</b>: content.Data}, nil
 		<a href="../../../../src/github.com/gotd/td/mtproto/new_encrypted_msg.go.html#line-75">new_encrypted_msg.go#L75</a>: 				MessageDataWithPadding: body.<b>Buf</b>,
-		<a href="../../../../src/github.com/gotd/td/mtproto/read.go.html#line-125">read.go#L125</a>: 	if err := c.handleMessage(ctx, msg.MessageID, &amp;bin.Buffer{<b>Buf</b>: msg.Data()}); err != nil {
+		<a href="../../../../src/github.com/gotd/td/mtproto/read.go.html#line-125">read.go#L125</a>: 	if err := c.handleMessage(ctx, received, msg.MessageID, &amp;bin.Buffer{<b>Buf</b>: msg.Data()}); err != nil {
 
 	<a href="../../../../pkg/github.com/gotd/td/proto.html">github.com/gotd/td/proto</a>
 		<a href="../../../../src/github.com/gotd/td/proto/rpc_result.go.html#line-37">rpc_result.go#L37</a>: 	r.Result = append(r.Result[:0], b.<b>Buf</b>...)
@@ -148,6 +148,12 @@
 		<a href="../../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-329">cdn_verify.go#L329</a>: 	copy(iv.<b>Buf</b>, redirect.EncryptionIv)
 		<a href="../../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-331" class="path-duplicate">cdn_verify.go</a><a href="../../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-331">#L331</a>: 	binary.BigEndian.PutUint32(iv.<b>Buf</b>[iv.Len()-4:], uint32(offset/16))
 		<a href="../../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-334" class="path-duplicate">cdn_verify.go</a><a href="../../../../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-334">#L334</a>: 	cipher.NewCTR(block, iv.<b>Buf</b>).XORKeyStream(dst, src)
+
+	<a href="../../../../pkg/github.com/gotd/td/telegram/uploader.html">github.com/gotd/td/telegram/uploader</a>
+		<a href="../../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-38">big.go#L38</a>: 				Bytes:          p.buf.<b>Buf</b>,
+		<a href="../../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-44" class="path-duplicate">big.go</a><a href="../../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-44">#L44</a>: 				Bytes:    p.buf.<b>Buf</b>,
+		<a href="../../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-82" class="path-duplicate">big.go</a><a href="../../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-82">#L82</a>: 			n, err := io.ReadFull(r, buf.<b>Buf</b>)
+		<a href="../../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-104" class="path-duplicate">big.go</a><a href="../../../../src/github.com/gotd/td/telegram/uploader/big.go.html#line-104">#L104</a>: 			buf.<b>Buf</b> = buf.<b>Buf</b>[:n]
 
 	<a href="../../../../pkg/github.com/gotd/td/tg.html">github.com/gotd/td/tg</a>
 		<a href="../../../../src/github.com/gotd/td/tg/json_invoke.go.html#line-127">json_invoke.go#L127</a>: 	d.buffer = &amp;bin.Buffer{<b>Buf</b>: make([]byte, len(b.<b>Buf</b>))}

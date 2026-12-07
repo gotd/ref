@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../pkg/github.com/gotd/log.html">github.com/gotd/log</a>.<a href="../../../src/github.com/gotd/log/attr.go.html#line-172">Duration</a></b></span>
 
-<span class="title">30 uses</span>
+<span class="title">35 uses</span>
 
 	github.com/gotd/log (current package)
 		<a href="../../../src/github.com/gotd/log/attr.go.html#line-172">attr.go#L172</a>: func <b>Duration</b>(key string, value time.Duration) Attr {
@@ -20,24 +20,25 @@
 		<a href="../../../src/github.com/gotd/td/exchange/client_flow.go.html#line-76">client_flow.go#L76</a>: 	c.log.Debug(ctx, "PQ decomposing complete", log.<b>Duration</b>("took", c.clock.Now().Sub(start)))
 
 	<a href="../../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
-		<a href="../../../src/github.com/gotd/td/mtproto/ack.go.html#line-38">ack.go#L38</a>: 			log.<b>Duration</b>("elapsed", c.clock.Now().Sub(start)),
+		<a href="../../../src/github.com/gotd/td/mtproto/ack.go.html#line-44">ack.go#L44</a>: 			log.<b>Duration</b>("elapsed", c.clock.Now().Sub(start)),
 		<a href="../../../src/github.com/gotd/td/mtproto/connect.go.html#line-63">connect.go#L63</a>: 			log.<b>Duration</b>("duration", c.clock.Now().Sub(start)),
 		<a href="../../../src/github.com/gotd/td/mtproto/connect.go.html#line-93" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/mtproto/connect.go.html#line-93">#L93</a>: 			log.<b>Duration</b>("duration", c.clock.Now().Sub(start)),
 		<a href="../../../src/github.com/gotd/td/mtproto/connect.go.html#line-106" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/mtproto/connect.go.html#line-106">#L106</a>: 		log.<b>Duration</b>("duration", c.clock.Now().Sub(start)),
 		<a href="../../../src/github.com/gotd/td/mtproto/connect.go.html#line-135" class="path-duplicate">connect.go</a><a href="../../../src/github.com/gotd/td/mtproto/connect.go.html#line-135">#L135</a>: 		log.<b>Duration</b>("timeout", c.exchangeTimeout),
 		<a href="../../../src/github.com/gotd/td/mtproto/handle_session_created.go.html#line-34">handle_session_created.go#L34</a>: 			log.<b>Duration</b>("time_difference", now.Sub(created)),
-		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-142">ping.go#L142</a>: 			logger.Debug(ctx, "Sending ping", log.<b>Duration</b>("timeout", c.pingTimeout))
-		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-154" class="path-duplicate">ping.go</a><a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-154">#L154</a>: 					log.<b>Duration</b>("elapsed", c.clock.Now().Sub(start)),
-		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-159" class="path-duplicate">ping.go</a><a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-159">#L159</a>: 			logger.Debug(ctx, "Ping acknowledged", log.<b>Duration</b>("elapsed", elapsed))
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-93">ping.go#L93</a>: 					log.<b>Duration</b>("waited", waited),
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-208" class="path-duplicate">ping.go</a><a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-208">#L208</a>: 			logger.Debug(ctx, "Sending ping", log.<b>Duration</b>("timeout", c.pingTimeout))
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-218" class="path-duplicate">ping.go</a><a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-218">#L218</a>: 					log.<b>Duration</b>("elapsed", c.clock.Now().Sub(start)),
+		<a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-223" class="path-duplicate">ping.go</a><a href="../../../src/github.com/gotd/td/mtproto/ping.go.html#line-223">#L223</a>: 			logger.Debug(ctx, "Ping acknowledged", log.<b>Duration</b>("elapsed", elapsed))
 		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-73">read.go#L73</a>: 			log.<b>Duration</b>("offset", c.serverTime.Offset()),
 		<a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-163" class="path-duplicate">read.go</a><a href="../../../src/github.com/gotd/td/mtproto/read.go.html#line-163">#L163</a>: 				log.<b>Duration</b>("waited", waited),
 		<a href="../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-42">rpc.go#L42</a>: 				log.<b>Duration</b>("server_time_offset", c.serverTimeOffset()),
 		<a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-64">write.go#L64</a>: 			log.<b>Duration</b>("waited", waited),
 		<a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-83" class="path-duplicate">write.go</a><a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-83">#L83</a>: 		logger.Debug(ctx, "Send failed", log.Error(err), log.<b>Duration</b>("elapsed", c.clock.Now().Sub(locked)))
-		<a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-88" class="path-duplicate">write.go</a><a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-88">#L88</a>: 		logger.Warn(ctx, "Slow write: transport send took too long", log.<b>Duration</b>("elapsed", elapsed))
+		<a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-91" class="path-duplicate">write.go</a><a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-91">#L91</a>: 		logger.Warn(ctx, "Slow write: transport send took too long", log.<b>Duration</b>("elapsed", elapsed))
 
 	<a href="../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-47">engine.go#L47</a>: 		log.<b>Duration</b>("retry_interval", cfg.RetryInterval),
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-55">engine.go#L55</a>: 		log.<b>Duration</b>("retry_interval", cfg.RetryInterval),
 
 	<a href="../../../pkg/github.com/gotd/td/tdsync.html">github.com/gotd/td/tdsync</a>
 		<a href="../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-47">log_group.go#L47</a>: 			l.Debug(ctx, "Task stopped", log.Error(err), log.<b>Duration</b>("elapsed", elapsed))
@@ -47,15 +48,19 @@
 		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-178">connect.go#L178</a>: 			log.<b>Duration</b>("backoff", timeout),
 		<a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-151">invoke.go#L151</a>: 					log.<b>Duration</b>("timeout", timeout),
 		<a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-162" class="path-duplicate">invoke.go</a><a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-162">#L162</a>: 				log.<b>Duration</b>("timeout", timeout),
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-229">sub_conns.go#L229</a>: 			log.<b>Duration</b>("duration", elapsed),
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-238" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-238">#L238</a>: 		log.<b>Duration</b>("duration", elapsed),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-247">sub_conns.go#L247</a>: 			log.<b>Duration</b>("duration", elapsed),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-257" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-257">#L257</a>: 		log.<b>Duration</b>("duration", elapsed),
+		<a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-101">update_timing.go#L101</a>: 		log.<b>Duration</b>("receive_delay", receive),
+		<a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-102" class="path-duplicate">update_timing.go</a><a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-102">#L102</a>: 		log.<b>Duration</b>("process", process),
+		<a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-103" class="path-duplicate">update_timing.go</a><a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-103">#L103</a>: 		log.<b>Duration</b>("handle", handle),
+		<a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-108" class="path-duplicate">update_timing.go</a><a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-108">#L108</a>: 		attrs = append(attrs, log.<b>Duration</b>("server_delay", maxDelay))
 
 	<a href="../../../pkg/github.com/gotd/td/telegram/internal/manager.html">github.com/gotd/td/telegram/internal/manager</a>
 		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-164">conn.go#L164</a>: 			log.<b>Duration</b>("duration", end.Sub(start)),
 		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-208" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-208">#L208</a>: 		c.log.Debug(ctx, "Connection became ready", log.<b>Duration</b>("waited", c.clock.Now().Sub(start)))
 		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-211" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-211">#L211</a>: 		c.log.Debug(ctx, "Connection died while waiting for readiness", log.<b>Duration</b>("waited", c.clock.Now().Sub(start)))
 		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-215" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-215">#L215</a>: 			log.<b>Duration</b>("waited", c.clock.Now().Sub(start)),
-		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-467" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-467">#L467</a>: 			log.Error(err), log.<b>Duration</b>("duration", duration),
+		<a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-475" class="path-duplicate">conn.go</a><a href="../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-475">#L475</a>: 			log.Error(err), log.<b>Duration</b>("duration", duration),
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

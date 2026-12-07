@@ -695,7 +695,7 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-299"><code><span class="comment">	//  1) https://core.telegram.org/api/drafts</span></code></span>
 <span class="codeline" id="line-300"><code><span class="comment">	//</span></code></span>
 <span class="codeline" id="line-301"><code><span class="comment">	// Use SetDraft and GetDraft helpers.</span></code></span>
-<span class="codeline" id="line-302"><code>	<a href="../../../../../use/github.com/gotd/td/tg..MonoForumDialog.Draft.html" class="ident">Draft</a> <a href="tl_draft_message_gen.go.html#line-824" class="ident">DraftMessageClass</a></code></span>
+<span class="codeline" id="line-302"><code>	<a href="../../../../../use/github.com/gotd/td/tg..MonoForumDialog.Draft.html" class="ident">Draft</a> <a href="tl_draft_message_gen.go.html#line-920" class="ident">DraftMessageClass</a></code></span>
 <span class="codeline" id="line-303"><code>}</code></span>
 <span class="codeline" id="line-304"><code></code></span>
 <span class="codeline" id="line-305"><code><span class="comment">// MonoForumDialogTypeID is TL type id of MonoForumDialog.</span></code></span>
@@ -771,7 +771,7 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-375"><code>	<label for="r75" class="ident">GetReadOutboxMaxID</label>() (<label for="r76" class="ident">value</label> <a href="../../../../../pkg/builtin.html#name-int" class="ident">int</a>)</code></span>
 <span class="codeline" id="line-376"><code>	<label for="r77" class="ident">GetUnreadCount</label>() (<label for="r78" class="ident">value</label> <a href="../../../../../pkg/builtin.html#name-int" class="ident">int</a>)</code></span>
 <span class="codeline" id="line-377"><code>	<label for="r79" class="ident">GetUnreadReactionsCount</label>() (<label for="r80" class="ident">value</label> <a href="../../../../../pkg/builtin.html#name-int" class="ident">int</a>)</code></span>
-<span class="codeline" id="line-378"><code>	<label for="r81" class="ident">GetDraft</label>() (<label for="r82" class="ident">value</label> <a href="tl_draft_message_gen.go.html#line-824" class="ident">DraftMessageClass</a>, <label for="r83" class="ident">ok</label> <a href="../../../../../pkg/builtin.html#name-bool" class="ident">bool</a>)</code></span>
+<span class="codeline" id="line-378"><code>	<label for="r81" class="ident">GetDraft</label>() (<label for="r82" class="ident">value</label> <a href="tl_draft_message_gen.go.html#line-920" class="ident">DraftMessageClass</a>, <label for="r83" class="ident">ok</label> <a href="../../../../../pkg/builtin.html#name-bool" class="ident">bool</a>)</code></span>
 <span class="codeline" id="line-379"><code>}) {</code></span>
 <span class="codeline" id="line-380"><code>	<label for="r62" class="ident">m</label>.<a href="#line-277" class="ident">UnreadMark</a> = <label for="r64" class="ident">from</label>.<label for="r65" class="ident">GetUnreadMark</label>()</code></span>
 <span class="codeline" id="line-381"><code>	<label for="r62" class="ident">m</label>.<a href="#line-283" class="ident">NopaidMessagesException</a> = <label for="r64" class="ident">from</label>.<label for="r67" class="ident">GetNopaidMessagesException</label>()</code></span>
@@ -972,7 +972,7 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-576"><code>		<label for="r106" class="ident">m</label>.<a href="#line-295" class="ident">UnreadReactionsCount</a> = <label for="r120" class="ident">value</label></code></span>
 <span class="codeline" id="line-577"><code>	}</code></span>
 <span class="codeline" id="line-578"><code>	<span class="keyword">if</span> <label for="r106" class="ident">m</label>.<a href="#line-272" class="ident">Flags</a>.<a href="../bin/fields.go.html#line-37" class="ident">Has</a>(<span class="lit-number">1</span>) {</code></span>
-<span class="codeline" id="line-579"><code>		<label for="r122" class="ident">value</label>, <label for="r123" class="ident">err</label> := <a href="tl_draft_message_gen.go.html#line-857" class="ident">DecodeDraftMessage</a>(<label for="r108" class="ident">b</label>)</code></span>
+<span class="codeline" id="line-579"><code>		<label for="r122" class="ident">value</label>, <label for="r123" class="ident">err</label> := <a href="tl_draft_message_gen.go.html#line-956" class="ident">DecodeDraftMessage</a>(<label for="r108" class="ident">b</label>)</code></span>
 <span class="codeline" id="line-580"><code>		<span class="keyword">if</span> <label for="r123" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
 <span class="codeline" id="line-581"><code>			<span class="keyword">return</span> <a href="../../../../../pkg/fmt.html" class="ident i2">fmt</a>.<a href="../../../../fmt/errors.go.html#line-23" class="ident">Errorf</a>(<span class="lit-string">"unable to decode monoForumDialog#64407ea7: field draft: %w"</span>, <label for="r123" class="ident">err</label>)</code></span>
 <span class="codeline" id="line-582"><code>		}</code></span>
@@ -1068,14 +1068,14 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-672"><code>}</code></span>
 <span class="codeline" id="line-673"><code></code></span>
 <span class="codeline" id="line-674"><code><span class="comment">// SetDraft sets value of Draft conditional field.</span></code></span>
-<span class="codeline" id="line-675"><code><span class="keyword">func</span> (<label for="r154" class="ident">m</label> *<a href="#line-267" class="ident">MonoForumDialog</a>) <label for="r155" class="ident"><a href="../../../../../use/github.com/gotd/td/tg..MonoForumDialog.SetDraft.html" class="ident">SetDraft</a></label>(<label for="r156" class="ident">value</label> <a href="tl_draft_message_gen.go.html#line-824" class="ident">DraftMessageClass</a>) {</code></span>
+<span class="codeline" id="line-675"><code><span class="keyword">func</span> (<label for="r154" class="ident">m</label> *<a href="#line-267" class="ident">MonoForumDialog</a>) <label for="r155" class="ident"><a href="../../../../../use/github.com/gotd/td/tg..MonoForumDialog.SetDraft.html" class="ident">SetDraft</a></label>(<label for="r156" class="ident">value</label> <a href="tl_draft_message_gen.go.html#line-920" class="ident">DraftMessageClass</a>) {</code></span>
 <span class="codeline" id="line-676"><code>	<label for="r154" class="ident">m</label>.<a href="#line-272" class="ident">Flags</a>.<a href="../bin/fields.go.html#line-47" class="ident">Set</a>(<span class="lit-number">1</span>)</code></span>
 <span class="codeline" id="line-677"><code>	<label for="r154" class="ident">m</label>.<a href="#line-302" class="ident">Draft</a> = <label for="r156" class="ident">value</label></code></span>
 <span class="codeline" id="line-678"><code>}</code></span>
 <span class="codeline" id="line-679"><code></code></span>
 <span class="codeline" id="line-680"><code><span class="comment">// GetDraft returns value of Draft conditional field and</span></code></span>
 <span class="codeline" id="line-681"><code><span class="comment">// boolean which is true if field was set.</span></code></span>
-<span class="codeline" id="line-682"><code><span class="keyword">func</span> (<label for="r157" class="ident">m</label> *<a href="#line-267" class="ident">MonoForumDialog</a>) <label for="r158" class="ident"><a href="../../../../../use/github.com/gotd/td/tg..MonoForumDialog.GetDraft.html" class="ident">GetDraft</a></label>() (<label for="r159" class="ident">value</label> <a href="tl_draft_message_gen.go.html#line-824" class="ident">DraftMessageClass</a>, <label for="r160" class="ident">ok</label> <a href="../../../../../pkg/builtin.html#name-bool" class="ident">bool</a>) {</code></span>
+<span class="codeline" id="line-682"><code><span class="keyword">func</span> (<label for="r157" class="ident">m</label> *<a href="#line-267" class="ident">MonoForumDialog</a>) <label for="r158" class="ident"><a href="../../../../../use/github.com/gotd/td/tg..MonoForumDialog.GetDraft.html" class="ident">GetDraft</a></label>() (<label for="r159" class="ident">value</label> <a href="tl_draft_message_gen.go.html#line-920" class="ident">DraftMessageClass</a>, <label for="r160" class="ident">ok</label> <a href="../../../../../pkg/builtin.html#name-bool" class="ident">bool</a>) {</code></span>
 <span class="codeline" id="line-683"><code>	<span class="keyword">if</span> <label for="r157" class="ident">m</label> == <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
 <span class="codeline" id="line-684"><code>		<span class="keyword">return</span></code></span>
 <span class="codeline" id="line-685"><code>	}</code></span>

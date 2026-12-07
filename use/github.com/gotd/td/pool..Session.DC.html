@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>.<a href="../../../../src/github.com/gotd/td/pool/session.go.html#line-11">Session</a>.<a href="../../../../src/github.com/gotd/td/pool/session.go.html#line-12">DC</a></b></span><span style="font-size: large;"><i> (field)</i></span>
 
-<span class="title">31 uses</span>
+<span class="title">33 uses</span>
 
 	github.com/gotd/td/pool (current package)
 		<a href="../../../../src/github.com/gotd/td/pool/session.go.html#line-12">session.go#L12</a>: 	<b>DC</b>      int
@@ -20,11 +20,12 @@
 	<a href="../../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
 		<a href="../../../../src/github.com/gotd/td/telegram/cdn_conn_dead.go.html#line-52">cdn_conn_dead.go#L52</a>: 		s = pool.NewSyncSession(pool.Session{<b>DC</b>: dcID})
 		<a href="../../../../src/github.com/gotd/td/telegram/cdn_conn_dead.go.html#line-55" class="path-duplicate">cdn_conn_dead.go</a><a href="../../../../src/github.com/gotd/td/telegram/cdn_conn_dead.go.html#line-55">#L55</a>: 	s.Store(pool.Session{<b>DC</b>: dcID})
-		<a href="../../../../src/github.com/gotd/td/telegram/client.go.html#line-258">client.go#L258</a>: 			<b>DC</b>: opt.DC,
-		<a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-127">conn_builder.go#L127</a>: 		log.Int("dc_id", s.<b>DC</b>),
-		<a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-130" class="path-duplicate">conn_builder.go</a><a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-130">#L130</a>: 		dialer = c.primaryDC(s.<b>DC</b>)
-		<a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-133" class="path-duplicate">conn_builder.go</a><a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-133">#L133</a>: 	dc := s.<b>DC</b>
-		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-137">download.go#L137</a>: 	return d.WithScheduler(c.DownloadScheduler(c.session.Load().<b>DC</b>))
+		<a href="../../../../src/github.com/gotd/td/telegram/client.go.html#line-262">client.go#L262</a>: 			<b>DC</b>: opt.DC,
+		<a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-132">conn_builder.go#L132</a>: 		log.Int("dc_id", s.<b>DC</b>),
+		<a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-135" class="path-duplicate">conn_builder.go</a><a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-135">#L135</a>: 		dialer = c.primaryDC(s.<b>DC</b>)
+		<a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-138" class="path-duplicate">conn_builder.go</a><a href="../../../../src/github.com/gotd/td/telegram/conn_builder.go.html#line-138">#L138</a>: 	dc := s.<b>DC</b>
+		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-47">download.go#L47</a>: 	dc := c.session.Load().<b>DC</b>
+		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-163" class="path-duplicate">download.go</a><a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-163">#L163</a>: 	return d.WithScheduler(c.DownloadScheduler(c.session.Load().<b>DC</b>))
 		<a href="../../../../src/github.com/gotd/td/telegram/logout.go.html#line-65">logout.go#L65</a>: 		home = c.session.Load().<b>DC</b>
 		<a href="../../../../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-53">migrate_to_dc.go#L53</a>: 	if s.<b>DC</b> == dcID {
 		<a href="../../../../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-68" class="path-duplicate">migrate_to_dc.go</a><a href="../../../../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-68">#L68</a>: 	from := c.session.Load().<b>DC</b>
@@ -47,6 +48,7 @@
 		<a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-396" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-396">#L396</a>: 	if existing, ok := target[data.<b>DC</b>]; ok {
 		<a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-405" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-405">#L405</a>: 	target[data.<b>DC</b>] = pool.NewSyncSession(data)
 		<a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-418" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/session.go.html#line-418">#L418</a>: 		<b>DC</b>:           dc,
+		<a href="../../../../src/github.com/gotd/td/telegram/upload.go.html#line-41">upload.go#L41</a>: 	return c.invokeCachedDC(ctx, c.uploadPools, c.session.Load().<b>DC</b>, input, output)
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">type <b><a href="../../../pkg/go.opentelemetry.io/otel/metric.html">go.opentelemetry.io/otel/metric</a>.<a href="../../../src/go.opentelemetry.io/otel/metric/instrument.go.html#line-248">RecordOption</a></b></span>
 
-<span class="title">18 uses</span>
+<span class="title">22 uses</span>
 
 	go.opentelemetry.io/otel/metric (current package)
 		<a href="../../../src/go.opentelemetry.io/otel/metric/instrument.go.html#line-248">instrument.go#L248</a>: type <b>RecordOption</b> interface {
@@ -29,13 +29,17 @@
 		<a href="../../../src/go.opentelemetry.io/otel/metric/noop/noop.go.html#line-262" class="path-duplicate">noop.go</a><a href="../../../src/go.opentelemetry.io/otel/metric/noop/noop.go.html#line-262">#L262</a>: func (Float64Gauge) Record(context.Context, float64, ...metric.<b>RecordOption</b>) {}
 
 	<a href="../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-61">metrics.go#L61</a>: 	invokeOK       []metric.<b>RecordOption</b>
-		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-62" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-62">#L62</a>: 	invokeCanceled []metric.<b>RecordOption</b>
-		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-63" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-63">#L63</a>: 	invokeError    []metric.<b>RecordOption</b>
-		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-167" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-167">#L167</a>: func resultOptions(kv ...attribute.KeyValue) []metric.<b>RecordOption</b> {
-		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-168" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-168">#L168</a>: 	return []metric.<b>RecordOption</b>{metric.WithAttributeSet(attribute.NewSet(kv...))}
-		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-172" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-172">#L172</a>: func (m *clientMetrics) invokeResult(ctx context.Context, err error) []metric.<b>RecordOption</b> {
-		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-178" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-178">#L178</a>: 			return v.([]metric.<b>RecordOption</b>)
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-68">metrics.go#L68</a>: 	invokeOK       []metric.<b>RecordOption</b>
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-69" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-69">#L69</a>: 	invokeCanceled []metric.<b>RecordOption</b>
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-70" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-70">#L70</a>: 	invokeError    []metric.<b>RecordOption</b>
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-71" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-71">#L71</a>: 	updateChannel  []metric.<b>RecordOption</b>
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-72" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-72">#L72</a>: 	updateOther    []metric.<b>RecordOption</b>
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-73" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-73">#L73</a>: 	updateOK       []metric.<b>RecordOption</b>
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-74" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-74">#L74</a>: 	updateFailed   []metric.<b>RecordOption</b>
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-200" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-200">#L200</a>: func resultOptions(kv ...attribute.KeyValue) []metric.<b>RecordOption</b> {
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-201" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-201">#L201</a>: 	return []metric.<b>RecordOption</b>{metric.WithAttributeSet(attribute.NewSet(kv...))}
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-205" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-205">#L205</a>: func (m *clientMetrics) invokeResult(ctx context.Context, err error) []metric.<b>RecordOption</b> {
+		<a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-211" class="path-duplicate">metrics.go</a><a href="../../../src/github.com/gotd/td/telegram/metrics.go.html#line-211">#L211</a>: 			return v.([]metric.<b>RecordOption</b>)
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

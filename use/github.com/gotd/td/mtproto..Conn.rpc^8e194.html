@@ -9,28 +9,28 @@
 <script src="../../../../jvs/golds-v0.8.7.js"></script>
 <body onload="onPageLoad()"><div>
 
-<pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>.<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-51">Conn</a>.<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-57">rpc</a></b></span><span style="font-size: large;"><i> (field)</i></span>
+<pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>.<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-72">Conn</a>.<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-79">rpc</a></b></span><span style="font-size: large;"><i> (field)</i></span>
 
 <span class="title">19 uses</span>
 
 	github.com/gotd/td/mtproto (current package)
 		<a href="../../../../src/github.com/gotd/td/mtproto/bind.go.html#line-136">bind.go#L136</a>: 	err = c.<b>rpc</b>.Do(ctx, call)
 		<a href="../../../../src/github.com/gotd/td/mtproto/bind.go.html#line-142" class="path-duplicate">bind.go</a><a href="../../../../src/github.com/gotd/td/mtproto/bind.go.html#line-142">#L142</a>: 		err = c.<b>rpc</b>.Do(ctx, call)
-		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-57">conn.go#L57</a>: 	<b>rpc</b>           *rpc.Engine
-		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-191" class="path-duplicate">conn.go</a><a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-191">#L191</a>: 		<b>rpc</b>:               opt.engine,
-		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-213" class="path-duplicate">conn.go</a><a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-213">#L213</a>: 	if conn.<b>rpc</b> == nil {
-		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-214" class="path-duplicate">conn.go</a><a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-214">#L214</a>: 		conn.<b>rpc</b> = rpc.New(conn.writeContentMessage, rpc.Options{
-		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-232" class="path-duplicate">conn.go</a><a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-232">#L232</a>: 	c.<b>rpc</b>.ForceClose()
+		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-79">conn.go#L79</a>: 	<b>rpc</b>           *rpc.Engine
+		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-220" class="path-duplicate">conn.go</a><a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-220">#L220</a>: 		<b>rpc</b>:               opt.engine,
+		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-242" class="path-duplicate">conn.go</a><a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-242">#L242</a>: 	if conn.<b>rpc</b> == nil {
+		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-243" class="path-duplicate">conn.go</a><a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-243">#L243</a>: 		conn.<b>rpc</b> = rpc.New(conn.writeContentMessage, rpc.Options{
+		<a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-266" class="path-duplicate">conn.go</a><a href="../../../../src/github.com/gotd/td/mtproto/conn.go.html#line-266">#L266</a>: 	c.<b>rpc</b>.ForceClose()
 		<a href="../../../../src/github.com/gotd/td/mtproto/handle_ack.go.html#line-20">handle_ack.go#L20</a>: 	c.<b>rpc</b>.NotifyAcks(ack.MsgIDs)
 		<a href="../../../../src/github.com/gotd/td/mtproto/handle_bad_msg.go.html#line-74">handle_bad_msg.go#L74</a>: 		c.<b>rpc</b>.NotifyError(bad.BadMsgID, &amp;badMessageError{Code: bad.ErrorCode})
-		<a href="../../../../src/github.com/gotd/td/mtproto/handle_bad_msg.go.html#line-88" class="path-duplicate">handle_bad_msg.go</a><a href="../../../../src/github.com/gotd/td/mtproto/handle_bad_msg.go.html#line-88">#L88</a>: 		c.<b>rpc</b>.NotifyError(bad.BadMsgID, &amp;badMessageError{Code: bad.ErrorCode, NewSalt: bad.NewServerSalt})
+		<a href="../../../../src/github.com/gotd/td/mtproto/handle_bad_msg.go.html#line-88" class="path-duplicate">handle_bad_msg.go</a><a href="../../../../src/github.com/gotd/td/mtproto/handle_bad_msg.go.html#line-88">#L88</a>: 		if !c.<b>rpc</b>.TryNotifyError(bad.BadMsgID, &amp;badMessageError{Code: bad.ErrorCode, NewSalt: bad.NewServerSalt}) {
 		<a href="../../../../src/github.com/gotd/td/mtproto/handle_result.go.html#line-67">handle_result.go#L67</a>: 			c.<b>rpc</b>.NotifyError(res.RequestMessageID,
 		<a href="../../../../src/github.com/gotd/td/mtproto/handle_result.go.html#line-72" class="path-duplicate">handle_result.go</a><a href="../../../../src/github.com/gotd/td/mtproto/handle_result.go.html#line-72">#L72</a>: 		c.<b>rpc</b>.NotifyError(res.RequestMessageID, tgerr.New(rpcErr.ErrorCode, rpcErr.ErrorMessage))
 		<a href="../../../../src/github.com/gotd/td/mtproto/handle_result.go.html#line-80" class="path-duplicate">handle_result.go</a><a href="../../../../src/github.com/gotd/td/mtproto/handle_result.go.html#line-80">#L80</a>: 	return c.<b>rpc</b>.NotifyResult(res.RequestMessageID, b)
 		<a href="../../../../src/github.com/gotd/td/mtproto/handle_session_created.go.html#line-44">handle_session_created.go#L44</a>: 	if c.<b>rpc</b> != nil {
 		<a href="../../../../src/github.com/gotd/td/mtproto/handle_session_created.go.html#line-45" class="path-duplicate">handle_session_created.go</a><a href="../../../../src/github.com/gotd/td/mtproto/handle_session_created.go.html#line-45">#L45</a>: 		c.<b>rpc</b>.NotifyErrorBefore(s.FirstMsgID, errSessionReset)
-		<a href="../../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-104">rpc.go#L104</a>: 	if err := c.<b>rpc</b>.Do(ctx, req); err != nil {
-		<a href="../../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-115" class="path-duplicate">rpc.go</a><a href="../../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-115">#L115</a>: 			return c.<b>rpc</b>.Do(ctx, req)
+		<a href="../../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-107">rpc.go#L107</a>: 	if err := c.<b>rpc</b>.Do(ctx, req); err != nil {
+		<a href="../../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-118" class="path-duplicate">rpc.go</a><a href="../../../../src/github.com/gotd/td/mtproto/rpc.go.html#line-118">#L118</a>: 			return c.<b>rpc</b>.Do(ctx, req)
 		<a href="../../../../src/github.com/gotd/td/mtproto/session.go.html#line-150">session.go#L150</a>: 	if c.<b>rpc</b> != nil {
 		<a href="../../../../src/github.com/gotd/td/mtproto/session.go.html#line-151" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/mtproto/session.go.html#line-151">#L151</a>: 		c.<b>rpc</b>.NotifyErrorAll(errSessionReset)
 </code></pre><pre id="footer">

@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../pkg/time.html">time</a>.<a href="../src/time/time.go.html#line-140">Time</a>.<a href="../src/time/time.go.html#line-1170">Add</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">35 uses</span>
+<span class="title">36 uses</span>
 
 	time (current package)
 		<a href="../src/time/sleep.go.html#line-187">sleep.go#L187</a>: 	case c.(chan Time) &lt;- Now().<b>Add</b>(Duration(-delta)):
@@ -37,6 +37,9 @@
 	<a href="../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
 		<a href="../src/github.com/gotd/td/mtproto/salt.go.html#line-31">salt.go#L31</a>: 	salt, ok := c.salts.Get(c.clock.Now().<b>Add</b>(time.Minute * 5))
 		<a href="../src/github.com/gotd/td/mtproto/server_time.go.html#line-48">server_time.go#L48</a>: 	return t.base.Now().<b>Add</b>(time.Duration(t.offset.Load()))
+
+	<a href="../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
+		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-49">update_timing.go#L49</a>: 		receive = t.received.<b>Add</b>(t.offset).Sub(t.created)
 
 	<a href="../pkg/github.com/refraction-networking/utls.html">github.com/refraction-networking/utls</a>
 		<a href="../src/github.com/refraction-networking/utls/conn.go.html#line-1479">conn.go#L1479</a>: 		c.SetWriteDeadline(time.Now().<b>Add</b>(time.Second * 5))

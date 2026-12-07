@@ -11,19 +11,21 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../../pkg/github.com/gotd/td/tg.html">github.com/gotd/td/tg</a>.<a href="../../../../src/github.com/gotd/td/tg/tl_client_gen.go.html#line-50">NewClient</a></b></span>
 
-<span class="title">8 uses</span>
+<span class="title">10 uses</span>
 
 	github.com/gotd/td/tg (current package)
 		<a href="../../../../src/github.com/gotd/td/tg/tl_client_gen.go.html#line-50">tl_client_gen.go#L50</a>: func <b>NewClient</b>(invoker Invoker) *Client {
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../../../../src/github.com/gotd/td/telegram/client.go.html#line-392">client.go#L392</a>: 	c.tg = tg.<b>NewClient</b>(c.invoker)
+		<a href="../../../../src/github.com/gotd/td/telegram/client.go.html#line-403">client.go#L403</a>: 	c.tg = tg.<b>NewClient</b>(c.invoker)
 		<a href="../../../../src/github.com/gotd/td/telegram/dc_transfer.go.html#line-14">dc_transfer.go#L14</a>: 		_, err := c.transfer(ctx, tg.<b>NewClient</b>(invoker), dcID)
-		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-96">download.go#L96</a>: 	cdnClient := tg.<b>NewClient</b>(invoker)
-		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-247" class="path-duplicate">download.go</a><a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-247">#L247</a>: 	return c.Downloader().Download(downloadClient{client: c, raw: tg.<b>NewClient</b>(invoker)}, location)
-		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-257" class="path-duplicate">download.go</a><a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-257">#L257</a>: 	return c.Downloader().Web(downloadClient{client: c, raw: tg.<b>NewClient</b>(invoker)}, location)
+		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-56">download.go#L56</a>: 	return tg.<b>NewClient</b>(inv)
+		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-122" class="path-duplicate">download.go</a><a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-122">#L122</a>: 	cdnClient := tg.<b>NewClient</b>(invoker)
+		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-287" class="path-duplicate">download.go</a><a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-287">#L287</a>: 	return c.Downloader().Download(downloadClient{client: c, raw: tg.<b>NewClient</b>(invoker)}, location)
+		<a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-297" class="path-duplicate">download.go</a><a href="../../../../src/github.com/gotd/td/telegram/download.go.html#line-297">#L297</a>: 	return c.Downloader().Web(downloadClient{client: c, raw: tg.<b>NewClient</b>(invoker)}, location)
 		<a href="../../../../src/github.com/gotd/td/telegram/logout.go.html#line-87">logout.go#L87</a>: 				if _, err := tg.<b>NewClient</b>(conn).AuthLogOut(lctx); err != nil {
-		<a href="../../../../src/github.com/gotd/td/telegram/pool.go.html#line-225">pool.go#L225</a>: 	_, err = c.transfer(ctx, tg.<b>NewClient</b>(p), dcID)
+		<a href="../../../../src/github.com/gotd/td/telegram/pool.go.html#line-226">pool.go#L226</a>: 	_, err = c.transfer(ctx, tg.<b>NewClient</b>(p), dcID)
+		<a href="../../../../src/github.com/gotd/td/telegram/upload.go.html#line-31">upload.go#L31</a>: 	return uploader.NewUploader(tg.<b>NewClient</b>(inv)).WithThreads(int(c.uploadPoolSize))
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)
