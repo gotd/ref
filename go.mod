@@ -3,7 +3,7 @@ module ref
 go 1.26.0
 
 require (
-	github.com/gotd/td v0.177.0
+	github.com/gotd/td v0.179.0
 	go101.org/golds v0.8.7
 )
 
