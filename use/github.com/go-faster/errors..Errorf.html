@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../pkg/github.com/go-faster/errors.html">github.com/go-faster/errors</a>.<a href="../../../src/github.com/go-faster/errors/format.go.html#line-45">Errorf</a></b></span>
 
-<span class="title">135 uses</span>
+<span class="title">149 uses</span>
 
 	github.com/go-faster/errors (current package)
 		<a href="../../../src/github.com/go-faster/errors/format.go.html#line-45">format.go#L45</a>: func <b>Errorf</b>(format string, a ...interface{}) error {
@@ -62,6 +62,13 @@
 		<a href="../../../src/github.com/gotd/td/proto/unencrypted_message.go.html#line-26">unencrypted_message.go#L26</a>: 			return errors.<b>Errorf</b>("unexpected auth_key_id %d of plaintext message", id)
 
 	<a href="../../../pkg/github.com/gotd/td/session.html">github.com/gotd/td/session</a>
+		<a href="../../../src/github.com/gotd/td/session/strings.go.html#line-39">strings.go#L39</a>: 		return nil, errors.<b>Errorf</b>("auth key of %d bytes, expected 256", len(rawKey))
+		<a href="../../../src/github.com/gotd/td/session/strings.go.html#line-59" class="path-duplicate">strings.go</a><a href="../../../src/github.com/gotd/td/session/strings.go.html#line-59">#L59</a>: 	return "", errors.<b>Errorf</b>("unknown DC %d", dc)
+		<a href="../../../src/github.com/gotd/td/session/strings.go.html#line-114" class="path-duplicate">strings.go</a><a href="../../../src/github.com/gotd/td/session/strings.go.html#line-114">#L114</a>: 		return nil, errors.<b>Errorf</b>("pyrogram session of %d bytes", len(raw))
+		<a href="../../../src/github.com/gotd/td/session/strings.go.html#line-143" class="path-duplicate">strings.go</a><a href="../../../src/github.com/gotd/td/session/strings.go.html#line-143">#L143</a>: 		return nil, errors.<b>Errorf</b>("gramjs session of %d bytes", len(raw))
+		<a href="../../../src/github.com/gotd/td/session/strings.go.html#line-151" class="path-duplicate">strings.go</a><a href="../../../src/github.com/gotd/td/session/strings.go.html#line-151">#L151</a>: 		return nil, errors.<b>Errorf</b>("not a GramJS session: address %q", host)
+		<a href="../../../src/github.com/gotd/td/session/strings.go.html#line-198" class="path-duplicate">strings.go</a><a href="../../../src/github.com/gotd/td/session/strings.go.html#line-198">#L198</a>: 		return nil, errors.<b>Errorf</b>("gogram session address %q", v.Addr)
+		<a href="../../../src/github.com/gotd/td/session/strings.go.html#line-204" class="path-duplicate">strings.go</a><a href="../../../src/github.com/gotd/td/session/strings.go.html#line-204">#L204</a>: 			return nil, errors.<b>Errorf</b>("unknown DC of %s", host)
 		<a href="../../../src/github.com/gotd/td/session/tdesktop.go.html#line-61">tdesktop.go#L61</a>: 		return nil, errors.<b>Errorf</b>("key for main DC (%d) not found", dc)
 		<a href="../../../src/github.com/gotd/td/session/tdesktop.go.html#line-77" class="path-duplicate">tdesktop.go</a><a href="../../../src/github.com/gotd/td/session/tdesktop.go.html#line-77">#L77</a>: 			return nil, errors.<b>Errorf</b>("can't find address for DC %d", dc)
 		<a href="../../../src/github.com/gotd/td/session/telethon.go.html#line-25">telethon.go#L25</a>: 		return nil, errors.<b>Errorf</b>("given string too small: %d", len(hx))
@@ -81,6 +88,8 @@
 		<a href="../../../src/github.com/gotd/td/session/tdesktop/mtp_config.go.html#line-114" class="path-duplicate">mtp_config.go</a><a href="../../../src/github.com/gotd/td/session/tdesktop/mtp_config.go.html#line-114">#L114</a>: 		return errors.<b>Errorf</b>("invalid environment %d", environment)
 		<a href="../../../src/github.com/gotd/td/session/tdesktop/mtp_dcoptions.go.html#line-70">mtp_dcoptions.go#L70</a>: 		return errors.<b>Errorf</b>("too big IP string (%d &gt; %d)", l, maxIPSize)
 		<a href="../../../src/github.com/gotd/td/session/tdesktop/mtp_dcoptions.go.html#line-81" class="path-duplicate">mtp_dcoptions.go</a><a href="../../../src/github.com/gotd/td/session/tdesktop/mtp_dcoptions.go.html#line-81">#L81</a>: 			return errors.<b>Errorf</b>("too big DC secret (%d &gt; %d)", l, maxSecretSize)
+		<a href="../../../src/github.com/gotd/td/session/tdesktop/version.go.html#line-119">version.go#L119</a>: 		return 0, errors.<b>Errorf</b>("app version %q is not like 7.4.7", s)
+		<a href="../../../src/github.com/gotd/td/session/tdesktop/version.go.html#line-128" class="path-duplicate">version.go</a><a href="../../../src/github.com/gotd/td/session/tdesktop/version.go.html#line-128">#L128</a>: 			return 0, errors.<b>Errorf</b>("app version %q is not like 7.4.7", s)
 
 	<a href="../../../pkg/github.com/gotd/td/syncio.html">github.com/gotd/td/syncio</a>
 		<a href="../../../src/github.com/gotd/td/syncio/writer_at.go.html#line-55">writer_at.go#L55</a>: 		return 0, errors.<b>Errorf</b>("invalid offset %d", off)
@@ -91,12 +100,12 @@
 		<a href="../../../src/github.com/gotd/td/telegram/cdn.go.html#line-183">cdn.go#L183</a>: 			return fetchedCDNKeys{}, errors.<b>Errorf</b>("unexpected CDN keys type %T", result.Val)
 		<a href="../../../src/github.com/gotd/td/telegram/cdn.go.html#line-290" class="path-duplicate">cdn.go</a><a href="../../../src/github.com/gotd/td/telegram/cdn.go.html#line-290">#L290</a>: 	return nil, errors.<b>Errorf</b>("no CDN public keys for CDN DC %d after %d refresh attempts", dcID, maxRefreshAttempts)
 		<a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-154">invoke.go#L154</a>: 				return errors.<b>Errorf</b>("no response in %s: %w", timeout, context.DeadlineExceeded)
-		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-44">pool.go#L44</a>: 		return nil, errors.<b>Errorf</b>("invalid max value %d", max)
-		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-81" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-81">#L81</a>: 		return nil, errors.<b>Errorf</b>("invalid max value %d", max)
-		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-102" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-102">#L102</a>: 			return nil, errors.<b>Errorf</b>("unknown DC %d", dcID)
-		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-132" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-132">#L132</a>: 			return nil, errors.<b>Errorf</b>("no CDN public keys available for CDN DC %d", dcID)
-		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-262" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-262">#L262</a>: 		return nil, errors.<b>Errorf</b>("invalid max value %d", max)
-		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-295" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-295">#L295</a>: 		return nil, errors.<b>Errorf</b>("invalid max value %d", max)
+		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-45">pool.go#L45</a>: 		return nil, errors.<b>Errorf</b>("invalid max value %d", max)
+		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-83" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-83">#L83</a>: 		return nil, errors.<b>Errorf</b>("invalid max value %d", max)
+		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-104" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-104">#L104</a>: 			return nil, errors.<b>Errorf</b>("unknown DC %d", dcID)
+		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-134" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-134">#L134</a>: 			return nil, errors.<b>Errorf</b>("no CDN public keys available for CDN DC %d", dcID)
+		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-264" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-264">#L264</a>: 		return nil, errors.<b>Errorf</b>("invalid max value %d", max)
+		<a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-297" class="path-duplicate">pool.go</a><a href="../../../src/github.com/gotd/td/telegram/pool.go.html#line-297">#L297</a>: 		return nil, errors.<b>Errorf</b>("invalid max value %d", max)
 		<a href="../../../src/github.com/gotd/td/telegram/self.go.html#line-22">self.go#L22</a>: 		return nil, errors.<b>Errorf</b>("users response count: %v", users)
 		<a href="../../../src/github.com/gotd/td/telegram/tdlib_json.go.html#line-90">tdlib_json.go#L90</a>: 			return "", errors.<b>Errorf</b>("unknown method: %q", typeID)
 		<a href="../../../src/github.com/gotd/td/telegram/tdlib_json.go.html#line-98" class="path-duplicate">tdlib_json.go</a><a href="../../../src/github.com/gotd/td/telegram/tdlib_json.go.html#line-98">#L98</a>: 		return "", errors.<b>Errorf</b>("type not found: %q", telegramName)
@@ -110,15 +119,20 @@
 		<a href="../../../src/github.com/gotd/td/telegram/tdlib_json.go.html#line-190" class="path-duplicate">tdlib_json.go</a><a href="../../../src/github.com/gotd/td/telegram/tdlib_json.go.html#line-190">#L190</a>: 		return errors.<b>Errorf</b>("response type does not implement bin.Decoder")
 
 	<a href="../../../pkg/github.com/gotd/td/telegram/auth.html">github.com/gotd/td/telegram/auth</a>
-		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-101">flow.go#L101</a>: 			return errors.<b>Errorf</b>("unexpected authorization type: %T", a)
-		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-104" class="path-duplicate">flow.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-104">#L104</a>: 		return errors.<b>Errorf</b>("unexpected sent code type: %T", sentCode)
-		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-219" class="path-duplicate">flow.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-219">#L219</a>: 		return "", errors.<b>Errorf</b>("environment variable %q not set", env)
-		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-287" class="path-duplicate">flow.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-287">#L287</a>: 			return "", errors.<b>Errorf</b>("unexpected type: %T", sentCode.Type)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-108">flow.go#L108</a>: 			return errors.<b>Errorf</b>("unexpected authorization type: %T", a)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-111" class="path-duplicate">flow.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-111">#L111</a>: 		return errors.<b>Errorf</b>("unexpected sent code type: %T", sentCode)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-149" class="path-duplicate">flow.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-149">#L149</a>: 		return errors.<b>Errorf</b>("client %T cannot request firebase sms", client)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-264" class="path-duplicate">flow.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-264">#L264</a>: 		return "", errors.<b>Errorf</b>("environment variable %q not set", env)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-332" class="path-duplicate">flow.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-332">#L332</a>: 			return "", errors.<b>Errorf</b>("unexpected type: %T", sentCode.Type)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/flow_session.go.html#line-105">flow_session.go#L105</a>: 			return errors.<b>Errorf</b>("unexpected state %T", st)
 		<a href="../../../src/github.com/gotd/td/telegram/auth/password.go.html#line-28">password.go#L28</a>: 		return nil, errors.<b>Errorf</b>("unsupported algo: %T", alg)
 		<a href="../../../src/github.com/gotd/td/telegram/auth/password.go.html#line-92" class="path-duplicate">password.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/password.go.html#line-92">#L92</a>: 		return errors.<b>Errorf</b>("unsupported algo: %T", p.NewAlgo)
 		<a href="../../../src/github.com/gotd/td/telegram/auth/password.go.html#line-167" class="path-duplicate">password.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/password.go.html#line-167">#L167</a>: 		return time.Time{}, errors.<b>Errorf</b>("unexpected type %T", v)
 		<a href="../../../src/github.com/gotd/td/telegram/auth/password.go.html#line-243" class="path-duplicate">password.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/password.go.html#line-243">#L243</a>: 			return nil, errors.<b>Errorf</b>("unsupported algo: %T", p.NewAlgo)
 		<a href="../../../src/github.com/gotd/td/telegram/auth/self.go.html#line-22">self.go#L22</a>: 		return nil, errors.<b>Errorf</b>("users response count: %v", users)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-218">session.go#L218</a>: 		return s.state, errors.<b>Errorf</b>("unexpected sent code %T", sc)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-231" class="path-duplicate">session.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-231">#L231</a>: 		return s.state, errors.<b>Errorf</b>("unexpected authorization %T", a)
+		<a href="../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-370" class="path-duplicate">session.go</a><a href="../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-370">#L370</a>: 			return s.state, errors.<b>Errorf</b>("unexpected email verification result %T", res)
 		<a href="../../../src/github.com/gotd/td/telegram/auth/signup.go.html#line-35">signup.go#L35</a>: 		return nil, errors.<b>Errorf</b>("got unexpected response %T", a)
 
 	<a href="../../../pkg/github.com/gotd/td/telegram/auth/qrlogin.html">github.com/gotd/td/telegram/auth/qrlogin</a>

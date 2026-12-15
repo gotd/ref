@@ -9,15 +9,15 @@
 <script src="../../../../jvs/golds-v0.8.7.js"></script>
 <body onload="onPageLoad()"><div>
 
-<pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>.<a href="../../../../src/github.com/gotd/td/telegram/client.go.html#line-59">Client</a>.<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-28">processUpdates</a></b></span><span style="font-size: large;"><i> (method)</i></span>
+<pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>.<a href="../../../../src/github.com/gotd/td/telegram/client.go.html#line-59">Client</a>.<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-32">processUpdates</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
 <span class="title">4 uses</span>
 
 	github.com/gotd/td/telegram (current package)
-		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-28">handle_updates.go#L28</a>: func (c *Client) <b>processUpdates</b>(updates tg.UpdatesClass) error {
-		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-66" class="path-duplicate">handle_updates.go</a><a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-66">#L66</a>: 		return c.<b>processUpdates</b>(updates)
-		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-70" class="path-duplicate">handle_updates.go</a><a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-70">#L70</a>: 	err = c.<b>processUpdates</b>(updates)
-		<a href="../../../../src/github.com/gotd/td/telegram/send_message.go.html#line-24">send_message.go#L24</a>: 	return c.<b>processUpdates</b>(updates)
+		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-32">handle_updates.go#L32</a>: func (c *Client) <b>processUpdates</b>(ctx context.Context, updates tg.UpdatesClass) error {
+		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-70" class="path-duplicate">handle_updates.go</a><a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-70">#L70</a>: 		return c.<b>processUpdates</b>(c.ctx, updates)
+		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-75" class="path-duplicate">handle_updates.go</a><a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-75">#L75</a>: 	err = c.<b>processUpdates</b>(ctx, updates)
+		<a href="../../../../src/github.com/gotd/td/telegram/send_message.go.html#line-27">send_message.go#L27</a>: 	return c.<b>processUpdates</b>(trace.ContextWithSpanContext(c.ctx, trace.SpanContextFromContext(ctx)), updates)
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

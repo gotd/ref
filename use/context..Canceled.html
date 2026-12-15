@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">var <b><a href="../pkg/context.html">context</a>.<a href="../src/context/context.go.html#line-167">Canceled</a></b></span>
 
-<span class="title">18 uses</span>
+<span class="title">19 uses</span>
 
 	context (current package)
 		<a href="../src/context/context.go.html#line-167">context.go#L167</a>: var <b>Canceled</b> = errors.New("context canceled")
@@ -21,13 +21,16 @@
 		<a href="../src/context/context.go.html#line-647" class="path-duplicate">context.go</a><a href="../src/context/context.go.html#line-647">#L647</a>: 		return c, func() { c.cancel(false, <b>Canceled</b>, nil) }
 		<a href="../src/context/context.go.html#line-656" class="path-duplicate">context.go</a><a href="../src/context/context.go.html#line-656">#L656</a>: 	return c, func() { c.cancel(true, <b>Canceled</b>, nil) }
 
+	<a href="../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
+		<a href="../src/github.com/gotd/td/mtproto/conn.go.html#line-379">conn.go#L379</a>: 		if stopErr != nil &amp;&amp; (err == nil || errors.Is(err, context.<b>Canceled</b>)) {
+
 	<a href="../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-286">engine.go#L286</a>: 					if errors.Is(err, context.<b>Canceled</b>) {
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-287">engine.go#L287</a>: 					if errors.Is(err, context.<b>Canceled</b>) {
 
 	<a href="../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-281">connect.go#L281</a>: 			if closeErr := conn.Close(); !errors.Is(closeErr, context.<b>Canceled</b>) {
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-286" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-286">#L286</a>: 			if closeErr := conn.Close(); !errors.Is(closeErr, context.<b>Canceled</b>) {
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-343" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-343">#L343</a>: 	if err := g.Wait(); !errors.Is(err, context.<b>Canceled</b>) {
+		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-278">connect.go#L278</a>: 			if closeErr := conn.Close(); !errors.Is(closeErr, context.<b>Canceled</b>) {
+		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-283" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-283">#L283</a>: 			if closeErr := conn.Close(); !errors.Is(closeErr, context.<b>Canceled</b>) {
+		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-341" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-341">#L341</a>: 	if !errors.Is(err, context.<b>Canceled</b>) {
 		<a href="../src/github.com/gotd/td/telegram/metrics.go.html#line-220">metrics.go#L220</a>: 	if ctx.Err() != nil || errors.Is(err, context.<b>Canceled</b>) || errors.Is(err, context.DeadlineExceeded) {
 
 	<a href="../pkg/github.com/gotd/td/telegram/downloader.html">github.com/gotd/td/telegram/downloader</a>

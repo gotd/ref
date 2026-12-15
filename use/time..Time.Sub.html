@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../pkg/time.html">time</a>.<a href="../src/time/time.go.html#line-140">Time</a>.<a href="../src/time/time.go.html#line-1198">Sub</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">63 uses</span>
+<span class="title">65 uses</span>
 
 	time (current package)
 		<a href="../src/time/time.go.html#line-1198">time.go#L1198</a>: func (t Time) <b>Sub</b>(u Time) Duration {
@@ -59,7 +59,7 @@
 		<a href="../src/github.com/gotd/td/mtproto/write.go.html#line-90" class="path-duplicate">write.go</a><a href="../src/github.com/gotd/td/mtproto/write.go.html#line-90">#L90</a>: 	if elapsed := c.clock.Now().<b>Sub</b>(locked); elapsed &gt; slowWriteThreshold {
 
 	<a href="../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-278">engine.go#L278</a>: 				if left := e.retryInterval + e.backlog() - e.clock.Now().<b>Sub</b>(sentAt); left &gt; 0 {
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-279">engine.go#L279</a>: 				if left := e.retryInterval + e.backlog() - e.clock.Now().<b>Sub</b>(sentAt); left &gt; 0 {
 
 	<a href="../pkg/github.com/gotd/td/tdsync.html">github.com/gotd/td/tdsync</a>
 		<a href="../src/github.com/gotd/td/tdsync/log_group.go.html#line-46">log_group.go#L46</a>: 			elapsed := g.clock.Now().<b>Sub</b>(start)
@@ -67,12 +67,16 @@
 
 	<a href="../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
 		<a href="../src/github.com/gotd/td/telegram/account_status.go.html#line-249">account_status.go#L249</a>: 	if !c.freezeChecked.IsZero() &amp;&amp; now.<b>Sub</b>(c.freezeChecked) &lt; freezeCheckInterval {
+		<a href="../src/github.com/gotd/td/telegram/handle_updates.go.html#line-103">handle_updates.go#L103</a>: 	delay := info.Received.Add(info.ServerTimeOffset).<b>Sub</b>(proto.MessageID(info.ID).Time())
 		<a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-72">invoke.go#L72</a>: 	m.invokeDuration.Record(ctx, c.now().<b>Sub</b>(start).Seconds(), m.invokeResult(ctx, err)...)
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-223">sub_conns.go#L223</a>: 	elapsed := c.now().<b>Sub</b>(start)
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-374">sub_conns.go#L374</a>: 	elapsed := c.now().<b>Sub</b>(start)
 		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-49">update_timing.go#L49</a>: 		receive = t.received.Add(t.offset).<b>Sub</b>(t.created)
 		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-50" class="path-duplicate">update_timing.go</a><a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-50">#L50</a>: 		process = t.start.<b>Sub</b>(t.received)
 		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-51" class="path-duplicate">update_timing.go</a><a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-51">#L51</a>: 		handle  = t.done.<b>Sub</b>(t.start)
 		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-67" class="path-duplicate">update_timing.go</a><a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-67">#L67</a>: 		delay := t.created.<b>Sub</b>(time.Unix(int64(date), 0))
+
+	<a href="../pkg/github.com/gotd/td/telegram/auth.html">github.com/gotd/td/telegram/auth</a>
+		<a href="../src/github.com/gotd/td/telegram/auth/session.go.html#line-403">session.go#L403</a>: 		period := st.ResetAvailableAfter.<b>Sub</b>(s.opts.Now())
 
 	<a href="../pkg/github.com/gotd/td/telegram/auth/qrlogin.html">github.com/gotd/td/telegram/auth/qrlogin</a>
 		<a href="../src/github.com/gotd/td/telegram/auth/qrlogin/qrlogin.go.html#line-295">qrlogin.go#L295</a>: 		return max(token.Expires().<b>Sub</b>(q.clock.Now()).Truncate(time.Second), minTokenWait)

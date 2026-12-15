@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References: github.com/gotd/td/telegram/auth.Session</title>
+<link href="../../../../../css/auto-v0.8.7.css" rel="stylesheet">
+<script src="../../../../../jvs/golds-v0.8.7.js"></script>
+<body onload="onPageLoad()"><div>
+
+<pre><code><span style="font-size:x-large;">type <b><a href="../../../../../pkg/github.com/gotd/td/telegram/auth.html">github.com/gotd/td/telegram/auth</a>.<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-130">Session</a></b></span>
+
+<span class="title">20 uses</span>
+
+	github.com/gotd/td/telegram/auth (current package)
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-130">session.go#L130</a>: type <b>Session</b> struct {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-140" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-140">#L140</a>: func NewSession(c *Client, phone string, opts SessionOptions) *<b>Session</b> {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-144" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-144">#L144</a>: 	return &amp;<b>Session</b>{c: c, phone: phone, opts: opts}
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-148" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-148">#L148</a>: func (s *<b>Session</b>) State() State { return s.state }
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-151" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-151">#L151</a>: func (s *<b>Session</b>) PhoneCodeHash() string { return s.hash }
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-154" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-154">#L154</a>: func (s *<b>Session</b>) Start(ctx context.Context) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-167" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-167">#L167</a>: func (s *<b>Session</b>) HandleSentCode(ctx context.Context, sc tg.AuthSentCodeClass) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-222" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-222">#L222</a>: func (s *<b>Session</b>) onAuthorization(ctx context.Context, a tg.AuthAuthorizationClass) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-237" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-237">#L237</a>: func (s *<b>Session</b>) onError(ctx context.Context, err error) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-254" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-254">#L254</a>: func (s *<b>Session</b>) Code(ctx context.Context, code string) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-274" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-274">#L274</a>: func (s *<b>Session</b>) Resend(ctx context.Context, reason string) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-295" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-295">#L295</a>: func (s *<b>Session</b>) ReportMissing(ctx context.Context, mnc string) error {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-307" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-307">#L307</a>: func (s *<b>Session</b>) loginSetup() *tg.EmailVerifyPurposeLoginSetup {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-314" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-314">#L314</a>: func (s *<b>Session</b>) SetEmail(ctx context.Context, email string) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-348" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-348">#L348</a>: func (s *<b>Session</b>) EmailCode(ctx context.Context, code string) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-355" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-355">#L355</a>: func (s *<b>Session</b>) Email(ctx context.Context, v tg.EmailVerificationClass) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-384" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-384">#L384</a>: func (s *<b>Session</b>) ResendEmail(ctx context.Context, email string) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-392" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-392">#L392</a>: func (s *<b>Session</b>) ResetEmail(ctx context.Context) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-420" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-420">#L420</a>: func (s *<b>Session</b>) Password(ctx context.Context, hash PasswordHashFunc) (State, error) {
+		<a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-439" class="path-duplicate">session.go</a><a href="../../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-439">#L439</a>: func (s *<b>Session</b>) SignUp(ctx context.Context, firstName, lastName string) (State, error) {
+</code></pre><pre id="footer">
+<table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
+<td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)
+<b>Golds</b> is a <a href="https://go101.org">Go 101</a> project developed by <a href="https://tapirgames.com">Tapir Liu</a>.
+PR and bug reports are welcome and can be submitted to <a href="https://github.com/go101/golds">the issue list</a>.
+Please follow <a href="https://twitter.com/zigo_101">@zigo_101</a> (reachable from the left QR code) to get the latest news of <b>Golds</b>.</td></tr></table></pre>

@@ -9,16 +9,16 @@
 <script src="../../../../jvs/golds-v0.8.7.js"></script>
 <body onload="onPageLoad()"><div>
 
-<pre><code><span style="font-size:x-large;">var <b><a href="../../../../pkg/github.com/klauspost/compress/flate.html">github.com/klauspost/compress/flate</a>.<a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-44">lengthExtraBits</a></b></span>
+<pre><code><span style="font-size:x-large;">var <b><a href="../../../../pkg/github.com/klauspost/compress/flate.html">github.com/klauspost/compress/flate</a>.<a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-42">lengthExtraBits</a></b></span>
 
 <span class="title">5 uses</span>
 
 	github.com/klauspost/compress/flate (current package)
-		<a href="../../../../src/github.com/klauspost/compress/flate/deflate.go.html#line-326">deflate.go#L326</a>: 				newGain := d.h.bitLengthRaw(wPos[:n]) - int(offsetExtraBits[offsetCode(uint32(pos-i))]) - baseCost - int(<b>lengthExtraBits</b>[lengthCodes[(n-3)&amp;255]])
-		<a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-44">huffman_bit_writer.go#L44</a>: var <b>lengthExtraBits</b> = [32]uint8{
-		<a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-392" class="path-duplicate">huffman_bit_writer.go</a><a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-392">#L392</a>: 		total += int(n) * int(<b>lengthExtraBits</b>[i&amp;31])
-		<a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-898" class="path-duplicate">huffman_bit_writer.go</a><a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-898">#L898</a>: 			extraLengthBits := <b>lengthExtraBits</b>[lengthCode]
-		<a href="../../../../src/github.com/klauspost/compress/flate/token.go.html#line-244">token.go#L244</a>: 				bits += int(<b>lengthExtraBits</b>[i&amp;31]) * int(v)
+		<a href="../../../../src/github.com/klauspost/compress/flate/deflate.go.html#line-339">deflate.go#L339</a>: 				newGain := litBits[n] - litBits[0] - int32(offsetExtraBits[offsetCode(uint32(pos-i))]) - baseCost - int32(<b>lengthExtraBits</b>[lengthCodes[(n-3)&amp;255]])
+		<a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-42">huffman_bit_writer.go#L42</a>: var <b>lengthExtraBits</b> = [32]uint8{
+		<a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-78" class="path-duplicate">huffman_bit_writer.go</a><a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-78">#L78</a>: 		t[i] = uint32(code) | uint32(<b>lengthExtraBits</b>[code])&lt;&lt;5 | uint32(uint8(i)-lengthBase[code])&lt;&lt;8
+		<a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-407" class="path-duplicate">huffman_bit_writer.go</a><a href="../../../../src/github.com/klauspost/compress/flate/huffman_bit_writer.go.html#line-407">#L407</a>: 		total += int(n) * int(<b>lengthExtraBits</b>[i&amp;31])
+		<a href="../../../../src/github.com/klauspost/compress/flate/token.go.html#line-250">token.go#L250</a>: 				bits += int(<b>lengthExtraBits</b>[i&amp;31]) * int(v)
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

@@ -194,39 +194,43 @@
 <span class="codeline" id="line-175"><code>	RET</code></span>
 <span class="codeline" id="line-176"><code></code></span>
 <span class="codeline" id="line-177"><code>// func writeBlocks(d *Digest, b []byte) int</code></span>
-<span class="codeline" id="line-178"><code>TEXT ·writeBlocks(SB), NOSPLIT|NOFRAME, $0-40</code></span>
-<span class="codeline" id="line-179"><code>	// Load fixed primes needed for round.</code></span>
-<span class="codeline" id="line-180"><code>	MOVQ ·primes+0(SB), prime1</code></span>
-<span class="codeline" id="line-181"><code>	MOVQ ·primes+8(SB), prime2</code></span>
-<span class="codeline" id="line-182"><code></code></span>
-<span class="codeline" id="line-183"><code>	// Load slice.</code></span>
-<span class="codeline" id="line-184"><code>	MOVQ b_base+8(FP), p</code></span>
-<span class="codeline" id="line-185"><code>	MOVQ b_len+16(FP), n</code></span>
-<span class="codeline" id="line-186"><code>	LEAQ (p)(n*1), end</code></span>
-<span class="codeline" id="line-187"><code>	SUBQ $32, end</code></span>
-<span class="codeline" id="line-188"><code></code></span>
-<span class="codeline" id="line-189"><code>	// Load vN from d.</code></span>
-<span class="codeline" id="line-190"><code>	MOVQ s+0(FP), d</code></span>
-<span class="codeline" id="line-191"><code>	MOVQ 0(d), v1</code></span>
-<span class="codeline" id="line-192"><code>	MOVQ 8(d), v2</code></span>
-<span class="codeline" id="line-193"><code>	MOVQ 16(d), v3</code></span>
-<span class="codeline" id="line-194"><code>	MOVQ 24(d), v4</code></span>
-<span class="codeline" id="line-195"><code></code></span>
-<span class="codeline" id="line-196"><code>	// We don't need to check the loop condition here; this function is</code></span>
-<span class="codeline" id="line-197"><code>	// always called with at least one block of data to process.</code></span>
-<span class="codeline" id="line-198"><code>	blockLoop()</code></span>
+<span class="codeline" id="line-178"><code>//</code></span>
+<span class="codeline" id="line-179"><code>// Deliberately not NOSPLIT: the stack check is the preemption point that lets a</code></span>
+<span class="codeline" id="line-180"><code>// stop-the-world proceed between chunks. The frame must be &gt;= abi.StackSmall</code></span>
+<span class="codeline" id="line-181"><code>// (128), or the assembler marks this leaf NOSPLIT anyway and drops that check.</code></span>
+<span class="codeline" id="line-182"><code>TEXT ·writeBlocks(SB), $128-40</code></span>
+<span class="codeline" id="line-183"><code>	// Load fixed primes needed for round.</code></span>
+<span class="codeline" id="line-184"><code>	MOVQ ·primes+0(SB), prime1</code></span>
+<span class="codeline" id="line-185"><code>	MOVQ ·primes+8(SB), prime2</code></span>
+<span class="codeline" id="line-186"><code></code></span>
+<span class="codeline" id="line-187"><code>	// Load slice.</code></span>
+<span class="codeline" id="line-188"><code>	MOVQ b_base+8(FP), p</code></span>
+<span class="codeline" id="line-189"><code>	MOVQ b_len+16(FP), n</code></span>
+<span class="codeline" id="line-190"><code>	LEAQ (p)(n*1), end</code></span>
+<span class="codeline" id="line-191"><code>	SUBQ $32, end</code></span>
+<span class="codeline" id="line-192"><code></code></span>
+<span class="codeline" id="line-193"><code>	// Load vN from d.</code></span>
+<span class="codeline" id="line-194"><code>	MOVQ s+0(FP), d</code></span>
+<span class="codeline" id="line-195"><code>	MOVQ 0(d), v1</code></span>
+<span class="codeline" id="line-196"><code>	MOVQ 8(d), v2</code></span>
+<span class="codeline" id="line-197"><code>	MOVQ 16(d), v3</code></span>
+<span class="codeline" id="line-198"><code>	MOVQ 24(d), v4</code></span>
 <span class="codeline" id="line-199"><code></code></span>
-<span class="codeline" id="line-200"><code>	// Copy vN back to d.</code></span>
-<span class="codeline" id="line-201"><code>	MOVQ v1, 0(d)</code></span>
-<span class="codeline" id="line-202"><code>	MOVQ v2, 8(d)</code></span>
-<span class="codeline" id="line-203"><code>	MOVQ v3, 16(d)</code></span>
-<span class="codeline" id="line-204"><code>	MOVQ v4, 24(d)</code></span>
-<span class="codeline" id="line-205"><code></code></span>
-<span class="codeline" id="line-206"><code>	// The number of bytes written is p minus the old base pointer.</code></span>
-<span class="codeline" id="line-207"><code>	SUBQ b_base+8(FP), p</code></span>
-<span class="codeline" id="line-208"><code>	MOVQ p, ret+32(FP)</code></span>
+<span class="codeline" id="line-200"><code>	// We don't need to check the loop condition here; this function is</code></span>
+<span class="codeline" id="line-201"><code>	// always called with at least one block of data to process.</code></span>
+<span class="codeline" id="line-202"><code>	blockLoop()</code></span>
+<span class="codeline" id="line-203"><code></code></span>
+<span class="codeline" id="line-204"><code>	// Copy vN back to d.</code></span>
+<span class="codeline" id="line-205"><code>	MOVQ v1, 0(d)</code></span>
+<span class="codeline" id="line-206"><code>	MOVQ v2, 8(d)</code></span>
+<span class="codeline" id="line-207"><code>	MOVQ v3, 16(d)</code></span>
+<span class="codeline" id="line-208"><code>	MOVQ v4, 24(d)</code></span>
 <span class="codeline" id="line-209"><code></code></span>
-<span class="codeline" id="line-210"><code>	RET</code></span>
+<span class="codeline" id="line-210"><code>	// The number of bytes written is p minus the old base pointer.</code></span>
+<span class="codeline" id="line-211"><code>	SUBQ b_base+8(FP), p</code></span>
+<span class="codeline" id="line-212"><code>	MOVQ p, ret+32(FP)</code></span>
+<span class="codeline" id="line-213"><code></code></span>
+<span class="codeline" id="line-214"><code>	RET</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

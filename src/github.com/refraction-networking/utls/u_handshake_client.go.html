@@ -343,12 +343,12 @@ input[id=i10]:checked ~pre .i10
 <span class="codeline" id="line-81"><code>		<label for="r12" class="ident">decompressed</label> = <label for="r18" class="ident">rc</label></code></span>
 <span class="codeline" id="line-82"><code></code></span>
 <span class="codeline" id="line-83"><code>	<span class="keyword">case</span> <a href="u_common.go.html#line-132" class="ident">CertCompressionZstd</a>:</code></span>
-<span class="codeline" id="line-84"><code>		<label for="r20" class="ident">rc</label>, <label for="r21" class="ident">err</label> := <a href="../../../../pkg/github.com/klauspost/compress/zstd.html" class="ident i7">zstd</a>.<a href="../../klauspost/compress/zstd/decoder.go.html#line-84" class="ident">NewReader</a>(<label for="r13" class="ident">compressed</label>)</code></span>
+<span class="codeline" id="line-84"><code>		<label for="r20" class="ident">rc</label>, <label for="r21" class="ident">err</label> := <a href="../../../../pkg/github.com/klauspost/compress/zstd.html" class="ident i7">zstd</a>.<a href="../../klauspost/compress/zstd/decoder.go.html#line-88" class="ident">NewReader</a>(<label for="r13" class="ident">compressed</label>)</code></span>
 <span class="codeline" id="line-85"><code>		<span class="keyword">if</span> <label for="r21" class="ident">err</label> != <a href="../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
 <span class="codeline" id="line-86"><code>			<label for="r14" class="ident">c</label>.<a href="conn.go.html#line-860" class="ident">sendAlert</a>(<a href="alert.go.html#line-35" class="ident">alertBadCertificate</a>)</code></span>
 <span class="codeline" id="line-87"><code>			<span class="keyword">return</span> <a href="../../../../pkg/builtin.html#name-nil" class="ident">nil</a>, <a href="../../../../pkg/fmt.html" class="ident i4">fmt</a>.<a href="../../../fmt/errors.go.html#line-23" class="ident">Errorf</a>(<span class="lit-string">"failed to open zstd reader: %w"</span>, <label for="r21" class="ident">err</label>)</code></span>
 <span class="codeline" id="line-88"><code>		}</code></span>
-<span class="codeline" id="line-89"><code>		<span class="keyword">defer</span> <label for="r20" class="ident">rc</label>.<a href="../../klauspost/compress/zstd/decoder.go.html#line-581" class="ident">Close</a>()</code></span>
+<span class="codeline" id="line-89"><code>		<span class="keyword">defer</span> <label for="r20" class="ident">rc</label>.<a href="../../klauspost/compress/zstd/decoder.go.html#line-618" class="ident">Close</a>()</code></span>
 <span class="codeline" id="line-90"><code>		<label for="r12" class="ident">decompressed</label> = <label for="r20" class="ident">rc</label></code></span>
 <span class="codeline" id="line-91"><code></code></span>
 <span class="codeline" id="line-92"><code>	<span class="keyword">default</span>:</code></span>

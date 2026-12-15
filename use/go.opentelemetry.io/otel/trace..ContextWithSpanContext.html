@@ -11,11 +11,14 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../pkg/go.opentelemetry.io/otel/trace.html">go.opentelemetry.io/otel/trace</a>.<a href="../../../src/go.opentelemetry.io/otel/trace/context.go.html#line-21">ContextWithSpanContext</a></b></span>
 
-<span class="title">2 uses</span>
+<span class="title">3 uses</span>
 
 	go.opentelemetry.io/otel/trace (current package)
 		<a href="../../../src/go.opentelemetry.io/otel/trace/context.go.html#line-21">context.go#L21</a>: func <b>ContextWithSpanContext</b>(parent context.Context, sc SpanContext) context.Context {
 		<a href="../../../src/go.opentelemetry.io/otel/trace/context.go.html#line-30" class="path-duplicate">context.go</a><a href="../../../src/go.opentelemetry.io/otel/trace/context.go.html#line-30">#L30</a>: 	return <b>ContextWithSpanContext</b>(parent, rsc.WithRemote(true))
+
+	<a href="../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
+		<a href="../../../src/github.com/gotd/td/telegram/send_message.go.html#line-27">send_message.go#L27</a>: 	return c.processUpdates(trace.<b>ContextWithSpanContext</b>(c.ctx, trace.SpanContextFromContext(ctx)), updates)
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

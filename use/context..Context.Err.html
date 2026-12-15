@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../pkg/context.html">context</a>.<a href="../src/context/context.go.html#line-71">Context</a>.<a href="../src/context/context.go.html#line-115">Err</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">138 uses</span>
+<span class="title">140 uses</span>
 
 	context (current package)
 		<a href="../src/context/context.go.html#line-115">context.go#L115</a>: 	<b>Err</b>() error
@@ -40,7 +40,6 @@
 		<a href="../src/github.com/gotd/td/mtproto/ack.go.html#line-30">ack.go#L30</a>: 			if ctx.<b>Err</b>() != nil {
 		<a href="../src/github.com/gotd/td/mtproto/ack.go.html#line-54" class="path-duplicate">ack.go</a><a href="../src/github.com/gotd/td/mtproto/ack.go.html#line-54">#L54</a>: 			return errors.Wrap(ctx.<b>Err</b>(), "acl")
 		<a href="../src/github.com/gotd/td/mtproto/bind.go.html#line-47">bind.go#L47</a>: 					return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/mtproto/conn.go.html#line-353">conn.go#L353</a>: 					return ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/mtproto/http_wait.go.html#line-50">http_wait.go#L50</a>: 	if err := ctx.<b>Err</b>(); err != nil {
 		<a href="../src/github.com/gotd/td/mtproto/pfs.go.html#line-23">pfs.go#L23</a>: 		return ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/mtproto/pfs.go.html#line-47" class="path-duplicate">pfs.go</a><a href="../src/github.com/gotd/td/mtproto/pfs.go.html#line-47">#L47</a>: 			return ctx.<b>Err</b>()
@@ -56,20 +55,20 @@
 		<a href="../src/github.com/gotd/td/mtproto/write.go.html#line-46">write.go#L46</a>: 	if err := ctx.<b>Err</b>(); err != nil {
 
 	<a href="../pkg/github.com/gotd/td/pool.html">github.com/gotd/td/pool</a>
-		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-185">pool.go#L185</a>: 			return nil, ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-187" class="path-duplicate">pool.go</a><a href="../src/github.com/gotd/td/pool/pool.go.html#line-187">#L187</a>: 			return nil, errors.Wrap(c.ctx.<b>Err</b>(), "DC closed")
-		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-222" class="path-duplicate">pool.go</a><a href="../src/github.com/gotd/td/pool/pool.go.html#line-222">#L222</a>: 		err = ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-224" class="path-duplicate">pool.go</a><a href="../src/github.com/gotd/td/pool/pool.go.html#line-224">#L224</a>: 		err = errors.Wrap(c.ctx.<b>Err</b>(), "DC closed")
-		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-257" class="path-duplicate">pool.go</a><a href="../src/github.com/gotd/td/pool/pool.go.html#line-257">#L257</a>: 		if err != nil &amp;&amp; errRetryableOnNewConn(err) &amp;&amp; ctx.<b>Err</b>() == nil {
+		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-199">pool.go#L199</a>: 			return nil, ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-201" class="path-duplicate">pool.go</a><a href="../src/github.com/gotd/td/pool/pool.go.html#line-201">#L201</a>: 			return nil, errors.Wrap(c.ctx.<b>Err</b>(), "DC closed")
+		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-245" class="path-duplicate">pool.go</a><a href="../src/github.com/gotd/td/pool/pool.go.html#line-245">#L245</a>: 		err = ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-247" class="path-duplicate">pool.go</a><a href="../src/github.com/gotd/td/pool/pool.go.html#line-247">#L247</a>: 		err = errors.Wrap(c.ctx.<b>Err</b>(), "DC closed")
+		<a href="../src/github.com/gotd/td/pool/pool.go.html#line-280" class="path-duplicate">pool.go</a><a href="../src/github.com/gotd/td/pool/pool.go.html#line-280">#L280</a>: 		if err != nil &amp;&amp; errRetryableOnNewConn(err) &amp;&amp; ctx.<b>Err</b>() == nil {
 
 	<a href="../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-173">engine.go#L173</a>: 	case err != nil &amp;&amp; !errors.Is(err, retryCtx.<b>Err</b>()):
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-187" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-187">#L187</a>: 		logger.Debug(ctx, "Context done before result", log.Bool("sent", sent), log.Error(ctx.<b>Err</b>()))
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-189" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-189">#L189</a>: 			return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-204" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-204">#L204</a>: 			return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-208" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-208">#L208</a>: 		return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-221" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-221">#L221</a>: 		return errors.Wrap(e.reqCtx.<b>Err</b>(), "engine forcibly closed")
-		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-257" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-257">#L257</a>: 				return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-174">engine.go#L174</a>: 	case err != nil &amp;&amp; !errors.Is(err, retryCtx.<b>Err</b>()):
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-188" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-188">#L188</a>: 		logger.Debug(ctx, "Context done before result", log.Bool("sent", sent), log.Error(ctx.<b>Err</b>()))
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-190" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-190">#L190</a>: 			return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-205" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-205">#L205</a>: 			return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-209" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-209">#L209</a>: 		return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-222" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-222">#L222</a>: 		return fmt.Errorf("engine forcibly closed: %w: %w", ErrResultLost, e.reqCtx.<b>Err</b>())
+		<a href="../src/github.com/gotd/td/rpc/engine.go.html#line-258" class="path-duplicate">engine.go</a><a href="../src/github.com/gotd/td/rpc/engine.go.html#line-258">#L258</a>: 				return ctx.<b>Err</b>()
 
 	<a href="../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
 		<a href="../src/github.com/gotd/td/telegram/account_status.go.html#line-257">account_status.go#L257</a>: 	if runCtx == nil || runCtx.<b>Err</b>() != nil {
@@ -81,18 +80,15 @@
 		<a href="../src/github.com/gotd/td/telegram/cdn.go.html#line-175">cdn.go#L175</a>: 		return fetchedCDNKeys{}, ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/telegram/cdn.go.html#line-271" class="path-duplicate">cdn.go</a><a href="../src/github.com/gotd/td/telegram/cdn.go.html#line-271">#L271</a>: 		if err := ctx.<b>Err</b>(); err != nil {
 		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-46">connect.go#L46</a>: 				return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-97" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-97">#L97</a>: 			return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-239" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-239">#L239</a>: 			return errors.Wrap(c.ctx.<b>Err</b>(), "client already closed")
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-305" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-305">#L305</a>: 			return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-307" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-307">#L307</a>: 			if ctx.<b>Err</b>() != nil {
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-314" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-314">#L314</a>: 				return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-323" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-323">#L323</a>: 			return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-325" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-325">#L325</a>: 			return c.ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-331" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-331">#L331</a>: 			return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-234" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-234">#L234</a>: 			return errors.Wrap(c.ctx.<b>Err</b>(), "client already closed")
+		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-302" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-302">#L302</a>: 			return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-304" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-304">#L304</a>: 			if ctx.<b>Err</b>() != nil {
+		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-311" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-311">#L311</a>: 				return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/telegram/connect.go.html#line-328" class="path-duplicate">connect.go</a><a href="../src/github.com/gotd/td/telegram/connect.go.html#line-328">#L328</a>: 		if err := f(gctx); err != nil &amp;&amp; gctx.<b>Err</b>() == nil {
 		<a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-139">invoke.go#L139</a>: 		timedOut := err != nil &amp;&amp; ctx.<b>Err</b>() == nil &amp;&amp; errors.Is(context.Cause(reqCtx), errNoResponse)
 		<a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-185" class="path-duplicate">invoke.go</a><a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-185">#L185</a>: 			return errors.Wrap(ctx.<b>Err</b>(), "wait for reconnect")
 		<a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-188" class="path-duplicate">invoke.go</a><a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-188">#L188</a>: 			return errors.Wrap(c.ctx.<b>Err</b>(), "client closed")
-		<a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-219" class="path-duplicate">invoke.go</a><a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-219">#L219</a>: 		return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-224" class="path-duplicate">invoke.go</a><a href="../src/github.com/gotd/td/telegram/invoke.go.html#line-224">#L224</a>: 		return ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/telegram/lifecycle.go.html#line-137">lifecycle.go#L137</a>: 	if err := ctx.<b>Err</b>(); err != nil {
 		<a href="../src/github.com/gotd/td/telegram/lifecycle.go.html#line-168" class="path-duplicate">lifecycle.go</a><a href="../src/github.com/gotd/td/telegram/lifecycle.go.html#line-168">#L168</a>: 		if lifeErr := o.lifetime.<b>Err</b>(); lifeErr != nil &amp;&amp; errors.Is(err, lifeErr) {
 		<a href="../src/github.com/gotd/td/telegram/lifecycle.go.html#line-199" class="path-duplicate">lifecycle.go</a><a href="../src/github.com/gotd/td/telegram/lifecycle.go.html#line-199">#L199</a>: 			switch lifeErr := o.lifetime.<b>Err</b>(); {
@@ -105,13 +101,16 @@
 		<a href="../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-44" class="path-duplicate">migrate_to_dc.go</a><a href="../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-44">#L44</a>: 		return ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-84" class="path-duplicate">migrate_to_dc.go</a><a href="../src/github.com/gotd/td/telegram/migrate_to_dc.go.html#line-84">#L84</a>: 		return ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/telegram/pool.go.html#line-29">pool.go#L29</a>: 		return nil, errors.Wrap(c.ctx.<b>Err</b>(), "client already closed")
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-156">sub_conns.go#L156</a>: 		return nil, ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-181" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-181">#L181</a>: 	if err != nil &amp;&amp; media &amp;&amp; clientCtx.<b>Err</b>() == nil {
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-190" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-190">#L190</a>: 	if err != nil &amp;&amp; clientCtx.<b>Err</b>() != nil {
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-191" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-191">#L191</a>: 		err = errors.Wrap(clientCtx.<b>Err</b>(), "client closed")
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-197" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-197">#L197</a>: 		if clientCtx.<b>Err</b>() != nil {
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-199" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-199">#L199</a>: 			err = errors.Wrap(clientCtx.<b>Err</b>(), "client closed")
-		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-215" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-215">#L215</a>: 	canceled := err != nil &amp;&amp; clientCtx.<b>Err</b>() != nil
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-180">sub_conns.go#L180</a>: 		return nil, ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-218" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-218">#L218</a>: 	replaced := err == nil &amp;&amp; c.ctx.<b>Err</b>() == nil &amp;&amp; cache.conns[dc] == old
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-242" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-242">#L242</a>: 		if c.ctx.<b>Err</b>() == nil {
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-283" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-283">#L283</a>: 	if ctx.<b>Err</b>() != nil {
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-323" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-323">#L323</a>: 	if err != nil &amp;&amp; media &amp;&amp; clientCtx.<b>Err</b>() == nil {
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-341" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-341">#L341</a>: 	if err != nil &amp;&amp; clientCtx.<b>Err</b>() != nil {
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-342" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-342">#L342</a>: 		err = errors.Wrap(clientCtx.<b>Err</b>(), "client closed")
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-348" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-348">#L348</a>: 		if clientCtx.<b>Err</b>() != nil {
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-350" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-350">#L350</a>: 			err = errors.Wrap(clientCtx.<b>Err</b>(), "client closed")
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-366" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-366">#L366</a>: 	canceled := err != nil &amp;&amp; clientCtx.<b>Err</b>() != nil
 
 	<a href="../pkg/github.com/gotd/td/telegram/auth/qrlogin.html">github.com/gotd/td/telegram/auth/qrlogin</a>
 		<a href="../src/github.com/gotd/td/telegram/auth/qrlogin/qrlogin.go.html#line-333">qrlogin.go#L333</a>: 			return nil, errors.Wrap(ctx.<b>Err</b>(), "wait for login")
@@ -126,13 +125,16 @@
 		<a href="../src/github.com/gotd/td/telegram/downloader/cdn_state_machine.go.html#line-148">cdn_state_machine.go#L148</a>: 		if err := ctx.<b>Err</b>(); err != nil {
 		<a href="../src/github.com/gotd/td/telegram/downloader/cdn_state_machine.go.html#line-312" class="path-duplicate">cdn_state_machine.go</a><a href="../src/github.com/gotd/td/telegram/downloader/cdn_state_machine.go.html#line-312">#L312</a>: 		if err := ctx.<b>Err</b>(); err != nil {
 		<a href="../src/github.com/gotd/td/telegram/downloader/cdn_verify.go.html#line-148">cdn_verify.go#L148</a>: 		if err := ctx.<b>Err</b>(); err != nil {
-		<a href="../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-188">metrics.go#L188</a>: 	case ctx.<b>Err</b>() != nil:
-		<a href="../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-221" class="path-duplicate">metrics.go</a><a href="../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-221">#L221</a>: 		if ctx.<b>Err</b>() != nil {
+		<a href="../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-189">metrics.go#L189</a>: 	case ctx.<b>Err</b>() != nil:
+		<a href="../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-225" class="path-duplicate">metrics.go</a><a href="../src/github.com/gotd/td/telegram/downloader/metrics.go.html#line-225">#L225</a>: 		if ctx.<b>Err</b>() != nil {
 		<a href="../src/github.com/gotd/td/telegram/downloader/parallel.go.html#line-52">parallel.go#L52</a>: 						return ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/telegram/downloader/parallel.go.html#line-72" class="path-duplicate">parallel.go</a><a href="../src/github.com/gotd/td/telegram/downloader/parallel.go.html#line-72">#L72</a>: 						return ctx.<b>Err</b>()
-		<a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-40">retry.go#L40</a>: 	if ctx.<b>Err</b>() != nil {
-		<a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-61" class="path-duplicate">retry.go</a><a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-61">#L61</a>: 		if err := ctx.<b>Err</b>(); err != nil {
-		<a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-74" class="path-duplicate">retry.go</a><a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-74">#L74</a>: 				if ctxErr := ctx.<b>Err</b>(); ctxErr != nil {
+		<a href="../src/github.com/gotd/td/telegram/downloader/reader.go.html#line-130">reader.go#L130</a>: 			if !flood &amp;&amp; ctx.<b>Err</b>() == nil &amp;&amp; isConnError(err) {
+		<a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-45">retry.go#L45</a>: 	if ctx.<b>Err</b>() != nil {
+		<a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-80" class="path-duplicate">retry.go</a><a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-80">#L80</a>: 	return isRetryableTimeout(ctx, err) || (ctx.<b>Err</b>() == nil &amp;&amp; isConnError(err))
+		<a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-106" class="path-duplicate">retry.go</a><a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-106">#L106</a>: 		return ctx.<b>Err</b>()
+		<a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-122" class="path-duplicate">retry.go</a><a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-122">#L122</a>: 		if err := ctx.<b>Err</b>(); err != nil {
+		<a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-135" class="path-duplicate">retry.go</a><a href="../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-135">#L135</a>: 				if ctxErr := ctx.<b>Err</b>(); ctxErr != nil {
 		<a href="../src/github.com/gotd/td/telegram/downloader/scheduler.go.html#line-126">scheduler.go#L126</a>: 			return 0, ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/telegram/downloader/sink.go.html#line-29">sink.go#L29</a>: 				return ctx.<b>Err</b>()
 		<a href="../src/github.com/gotd/td/telegram/downloader/sink.go.html#line-50" class="path-duplicate">sink.go</a><a href="../src/github.com/gotd/td/telegram/downloader/sink.go.html#line-50">#L50</a>: 				return ctx.<b>Err</b>()

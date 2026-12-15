@@ -11,11 +11,11 @@
 
 <pre><code><span style="font-size:x-large;">var <b><a href="../../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>.<a href="../../../../src/github.com/gotd/td/rpc/errors.go.html#line-30">ErrEngineClosed</a></b></span>
 
-<span class="title">7 uses</span>
+<span class="title">8 uses</span>
 
 	github.com/gotd/td/rpc (current package)
-		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-94">engine.go#L94</a>: 		return <b>ErrEngineClosed</b>
-		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-416" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-416">#L416</a>: 	e.reqCancel(<b>ErrEngineClosed</b>)
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-95">engine.go#L95</a>: 		return <b>ErrEngineClosed</b>
+		<a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-417" class="path-duplicate">engine.go</a><a href="../../../../src/github.com/gotd/td/rpc/engine.go.html#line-417">#L417</a>: 	e.reqCancel(<b>ErrEngineClosed</b>)
 		<a href="../../../../src/github.com/gotd/td/rpc/errors.go.html#line-30">errors.go#L30</a>: var <b>ErrEngineClosed</b> = errors.New("engine was closed")
 
 	<a href="../../../../pkg/github.com/gotd/td/mtproto.html">github.com/gotd/td/mtproto</a>
@@ -26,7 +26,10 @@
 		<a href="../../../../src/github.com/gotd/td/pool/pool_conn.go.html#line-22">pool_conn.go#L22</a>: 	return errors.Is(err, ErrConnDead) || errors.Is(err, rpc.<b>ErrEngineClosed</b>)
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../../../../src/github.com/gotd/td/telegram/invoke.go.html#line-208">invoke.go#L208</a>: 	return errors.Is(err, pool.ErrConnDead) || errors.Is(err, rpc.<b>ErrEngineClosed</b>)
+		<a href="../../../../src/github.com/gotd/td/telegram/invoke.go.html#line-213">invoke.go#L213</a>: 	return errors.Is(err, pool.ErrConnDead) || errors.Is(err, rpc.<b>ErrEngineClosed</b>)
+
+	<a href="../../../../pkg/github.com/gotd/td/telegram/downloader.html">github.com/gotd/td/telegram/downloader</a>
+		<a href="../../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-73">retry.go#L73</a>: 		errors.Is(err, rpc.<b>ErrEngineClosed</b>) ||
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)
