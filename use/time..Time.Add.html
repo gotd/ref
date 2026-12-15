@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../pkg/time.html">time</a>.<a href="../src/time/time.go.html#line-140">Time</a>.<a href="../src/time/time.go.html#line-1170">Add</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">36 uses</span>
+<span class="title">42 uses</span>
 
 	time (current package)
 		<a href="../src/time/sleep.go.html#line-187">sleep.go#L187</a>: 	case c.(chan Time) &lt;- Now().<b>Add</b>(Duration(-delta)):
@@ -39,7 +39,15 @@
 		<a href="../src/github.com/gotd/td/mtproto/server_time.go.html#line-48">server_time.go#L48</a>: 	return t.base.Now().<b>Add</b>(time.Duration(t.offset.Load()))
 
 	<a href="../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
+		<a href="../src/github.com/gotd/td/telegram/handle_updates.go.html#line-103">handle_updates.go#L103</a>: 	delay := info.Received.<b>Add</b>(info.ServerTimeOffset).Sub(proto.MessageID(info.ID).Time())
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-224">sub_conns.go#L224</a>: 		cache.fallback[dc] = c.now().<b>Add</b>(mediaOnlyRetry)
+		<a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-331" class="path-duplicate">sub_conns.go</a><a href="../src/github.com/gotd/td/telegram/sub_conns.go.html#line-331">#L331</a>: 		cache.fallback[dc] = c.now().<b>Add</b>(mediaOnlyRetry)
 		<a href="../src/github.com/gotd/td/telegram/update_timing.go.html#line-49">update_timing.go#L49</a>: 		receive = t.received.<b>Add</b>(t.offset).Sub(t.created)
+
+	<a href="../pkg/github.com/gotd/td/telegram/auth.html">github.com/gotd/td/telegram/auth</a>
+		<a href="../src/github.com/gotd/td/telegram/auth/session.go.html#line-192">session.go#L192</a>: 				st.ResetAvailableAfter = now.<b>Add</b>(time.Duration(p) * time.Second)
+		<a href="../src/github.com/gotd/td/telegram/auth/session.go.html#line-202" class="path-duplicate">session.go</a><a href="../src/github.com/gotd/td/telegram/auth/session.go.html#line-202">#L202</a>: 			st.ResendAfter = s.opts.Now().<b>Add</b>(time.Duration(timeout) * time.Second)
+		<a href="../src/github.com/gotd/td/telegram/auth/session.go.html#line-407" class="path-duplicate">session.go</a><a href="../src/github.com/gotd/td/telegram/auth/session.go.html#line-407">#L407</a>: 		st.ResetPendingUntil = s.opts.Now().<b>Add</b>(period)
 
 	<a href="../pkg/github.com/refraction-networking/utls.html">github.com/refraction-networking/utls</a>
 		<a href="../src/github.com/refraction-networking/utls/conn.go.html#line-1479">conn.go#L1479</a>: 		c.SetWriteDeadline(time.Now().<b>Add</b>(time.Second * 5))

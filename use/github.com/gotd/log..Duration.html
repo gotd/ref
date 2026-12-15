@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../pkg/github.com/gotd/log.html">github.com/gotd/log</a>.<a href="../../../src/github.com/gotd/log/attr.go.html#line-172">Duration</a></b></span>
 
-<span class="title">35 uses</span>
+<span class="title">37 uses</span>
 
 	github.com/gotd/log (current package)
 		<a href="../../../src/github.com/gotd/log/attr.go.html#line-172">attr.go#L172</a>: func <b>Duration</b>(key string, value time.Duration) Attr {
@@ -38,18 +38,20 @@
 		<a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-91" class="path-duplicate">write.go</a><a href="../../../src/github.com/gotd/td/mtproto/write.go.html#line-91">#L91</a>: 		logger.Warn(ctx, "Slow write: transport send took too long", log.<b>Duration</b>("elapsed", elapsed))
 
 	<a href="../../../pkg/github.com/gotd/td/rpc.html">github.com/gotd/td/rpc</a>
-		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-55">engine.go#L55</a>: 		log.<b>Duration</b>("retry_interval", cfg.RetryInterval),
+		<a href="../../../src/github.com/gotd/td/rpc/engine.go.html#line-56">engine.go#L56</a>: 		log.<b>Duration</b>("retry_interval", cfg.RetryInterval),
 
 	<a href="../../../pkg/github.com/gotd/td/tdsync.html">github.com/gotd/td/tdsync</a>
 		<a href="../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-47">log_group.go#L47</a>: 			l.Debug(ctx, "Task stopped", log.Error(err), log.<b>Duration</b>("elapsed", elapsed))
 		<a href="../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-52" class="path-duplicate">log_group.go</a><a href="../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-52">#L52</a>: 		l.Debug(ctx, "Task complete", log.<b>Duration</b>("elapsed", elapsed))
 
 	<a href="../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-178">connect.go#L178</a>: 			log.<b>Duration</b>("backoff", timeout),
+		<a href="../../../src/github.com/gotd/td/telegram/connect.go.html#line-173">connect.go#L173</a>: 			log.<b>Duration</b>("backoff", timeout),
 		<a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-151">invoke.go#L151</a>: 					log.<b>Duration</b>("timeout", timeout),
 		<a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-162" class="path-duplicate">invoke.go</a><a href="../../../src/github.com/gotd/td/telegram/invoke.go.html#line-162">#L162</a>: 				log.<b>Duration</b>("timeout", timeout),
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-247">sub_conns.go#L247</a>: 			log.<b>Duration</b>("duration", elapsed),
-		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-257" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-257">#L257</a>: 		log.<b>Duration</b>("duration", elapsed),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-246">sub_conns.go#L246</a>: 				log.<b>Duration</b>("retry_in", mediaOnlyRetry),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-327" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-327">#L327</a>: 			log.<b>Duration</b>("retry_in", mediaOnlyRetry),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-398" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-398">#L398</a>: 			log.<b>Duration</b>("duration", elapsed),
+		<a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-408" class="path-duplicate">sub_conns.go</a><a href="../../../src/github.com/gotd/td/telegram/sub_conns.go.html#line-408">#L408</a>: 		log.<b>Duration</b>("duration", elapsed),
 		<a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-101">update_timing.go#L101</a>: 		log.<b>Duration</b>("receive_delay", receive),
 		<a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-102" class="path-duplicate">update_timing.go</a><a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-102">#L102</a>: 		log.<b>Duration</b>("process", process),
 		<a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-103" class="path-duplicate">update_timing.go</a><a href="../../../src/github.com/gotd/td/telegram/update_timing.go.html#line-103">#L103</a>: 		log.<b>Duration</b>("handle", handle),

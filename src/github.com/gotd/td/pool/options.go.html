@@ -37,14 +37,20 @@ input[id=i0]:checked ~pre .i0
 <span class="codeline" id="line-9"><code>	<span class="comment">// MTProto options for connections.</span></code></span>
 <span class="codeline" id="line-10"><code><span class="comment">	// Opened connection limit to the DC.</span></code></span>
 <span class="codeline" id="line-11"><code>	<a href="../../../../../use/github.com/gotd/td/pool..DCOptions.MaxOpenConnections.html" class="ident">MaxOpenConnections</a> <a href="../../../../../pkg/builtin.html#name-int64" class="ident">int64</a></code></span>
-<span class="codeline" id="line-12"><code>}</code></span>
-<span class="codeline" id="line-13"><code></code></span>
-<span class="codeline" id="line-14"><code><span class="keyword">func</span> (<label for="r0" class="ident">d</label> *<a href="#line-6" class="ident">DCOptions</a>) <label for="r1" class="ident"><a href="../../../../../use/github.com/gotd/td/pool..DCOptions.setDefaults^984b0.html" class="ident">setDefaults</a></label>() {</code></span>
-<span class="codeline" id="line-15"><code>	<span class="keyword">if</span> <label for="r0" class="ident">d</label>.<a href="#line-8" class="ident">Logger</a> == <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-16"><code>		<label for="r0" class="ident">d</label>.<a href="#line-8" class="ident">Logger</a> = <a href="../../../../../pkg/github.com/gotd/log.html" class="ident i0">log</a>.<a href="../../log/log.go.html#line-58" class="ident">Nop</a></code></span>
-<span class="codeline" id="line-17"><code>	}</code></span>
-<span class="codeline" id="line-18"><code>	<span class="comment">// It's okay to use zero value for MaxOpenConnections.</span></code></span>
-<span class="codeline" id="line-19"><code>}</code></span>
+<span class="codeline" id="line-12"><code>	<span class="comment">// MaxConnRequests is the most requests in flight on one connection;</span></code></span>
+<span class="codeline" id="line-13"><code><span class="comment">	// 1 if zero.</span></code></span>
+<span class="codeline" id="line-14"><code>	<a href="../../../../../use/github.com/gotd/td/pool..DCOptions.MaxConnRequests.html" class="ident">MaxConnRequests</a> <a href="../../../../../pkg/builtin.html#name-int" class="ident">int</a></code></span>
+<span class="codeline" id="line-15"><code>}</code></span>
+<span class="codeline" id="line-16"><code></code></span>
+<span class="codeline" id="line-17"><code><span class="keyword">func</span> (<label for="r0" class="ident">d</label> *<a href="#line-6" class="ident">DCOptions</a>) <label for="r1" class="ident"><a href="../../../../../use/github.com/gotd/td/pool..DCOptions.setDefaults^984b0.html" class="ident">setDefaults</a></label>() {</code></span>
+<span class="codeline" id="line-18"><code>	<span class="keyword">if</span> <label for="r0" class="ident">d</label>.<a href="#line-8" class="ident">Logger</a> == <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-19"><code>		<label for="r0" class="ident">d</label>.<a href="#line-8" class="ident">Logger</a> = <a href="../../../../../pkg/github.com/gotd/log.html" class="ident i0">log</a>.<a href="../../log/log.go.html#line-58" class="ident">Nop</a></code></span>
+<span class="codeline" id="line-20"><code>	}</code></span>
+<span class="codeline" id="line-21"><code>	<span class="comment">// It's okay to use zero value for MaxOpenConnections.</span></code></span>
+<span class="codeline" id="line-22"><code>	<span class="keyword">if</span> <label for="r0" class="ident">d</label>.<a href="#line-14" class="ident">MaxConnRequests</a> &lt; <span class="lit-number">1</span> {</code></span>
+<span class="codeline" id="line-23"><code>		<label for="r0" class="ident">d</label>.<a href="#line-14" class="ident">MaxConnRequests</a> = <span class="lit-number">1</span></code></span>
+<span class="codeline" id="line-24"><code>	}</code></span>
+<span class="codeline" id="line-25"><code>}</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

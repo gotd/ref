@@ -11,15 +11,17 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/klauspost/compress/zstd.html">github.com/klauspost/compress/zstd</a>.<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-165">BuildDictOptions</a>.<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-186">Level</a></b></span><span style="font-size: large;"><i> (field)</i></span>
 
-<span class="title">6 uses</span>
+<span class="title">9 uses</span>
 
 	github.com/klauspost/compress/zstd (current package)
 		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-186">dict.go#L186</a>: 	<b>Level</b> EncoderLevel
-		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-234" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-234">#L234</a>: 	if o.<b>Level</b> != 0 {
-		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-236" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-236">#L236</a>: 			level:      o.<b>Level</b>,
-		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-244" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-244">#L244</a>: 		o.<b>Level</b> = SpeedBestCompression
-		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-595" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-595">#L595</a>: 		plain := encWith(WithEncoderLevel(o.<b>Level</b>))
-		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-596" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-596">#L596</a>: 		withDict := encWith(WithEncoderLevel(o.<b>Level</b>), WithEncoderDict(out.Bytes()))
+		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-222" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-222">#L222</a>: 	if o.<b>Level</b> &lt; speedNotSet || o.<b>Level</b> &gt;= speedLast {
+		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-223" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-223">#L223</a>: 		return nil, fmt.Errorf("unknown encoder level %d", o.<b>Level</b>)
+		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-237" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-237">#L237</a>: 	if o.<b>Level</b> != 0 {
+		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-239" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-239">#L239</a>: 			level:      o.<b>Level</b>,
+		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-247" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-247">#L247</a>: 		o.<b>Level</b> = SpeedBestCompression
+		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-598" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-598">#L598</a>: 		plain := encWith(WithEncoderLevel(o.<b>Level</b>))
+		<a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-599" class="path-duplicate">dict.go</a><a href="../../../../src/github.com/klauspost/compress/zstd/dict.go.html#line-599">#L599</a>: 		withDict := encWith(WithEncoderLevel(o.<b>Level</b>), WithEncoderDict(out.Bytes()))
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

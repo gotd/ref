@@ -40,7 +40,9 @@ input[id=r20]:checked ~pre label[for=r20],
 input[id=r21]:checked ~pre label[for=r21],
 input[id=r22]:checked ~pre label[for=r22],
 input[id=r23]:checked ~pre label[for=r23],
-input[id=r24]:checked ~pre label[for=r24]
+input[id=r24]:checked ~pre label[for=r24],
+input[id=r25]:checked ~pre label[for=r25],
+input[id=r26]:checked ~pre label[for=r26]
 {background: #226; color: #ff8;}
 input[id=i0]:checked ~pre .i0,
 input[id=i1]:checked ~pre .i1,
@@ -85,6 +87,8 @@ input[id=i16]:checked ~pre .i16
 <input id="r22" type="radio" name="g"/>
 <input id="r23" type="radio" name="g"/>
 <input id="r24" type="radio" name="g"/>
+<input id="r25" type="radio" name="g"/>
+<input id="r26" type="radio" name="g"/>
 <input id="i0" type="radio" name="i"/>
 <input id="i1" type="radio" name="i"/>
 <input id="i2" type="radio" name="i"/>
@@ -182,7 +186,7 @@ input[id=i16]:checked ~pre .i16
 <span class="codeline" id="line-76"><code>	<a href="../../../../../use/github.com/gotd/td/mtproto..Conn.conn^08041.html" class="ident">conn</a>          <a href="../../../../../pkg/github.com/gotd/td/transport.html" class="ident i16">transport</a>.<a href="../transport/connection.go.html#line-15" class="ident">Conn</a></code></span>
 <span class="codeline" id="line-77"><code>	<a href="../../../../../use/github.com/gotd/td/mtproto..Conn.handler^31283.html" class="ident">handler</a>       <a href="#line-26" class="ident">Handler</a></code></span>
 <span class="codeline" id="line-78"><code>	<a href="../../../../../use/github.com/gotd/td/mtproto..Conn.infoHandler^78d3f.html" class="ident">infoHandler</a>   <a href="#line-48" class="ident">MessageInfoHandler</a> <span class="comment">// nil if handler does not implement it</span></code></span>
-<span class="codeline" id="line-79"><code>	<a href="../../../../../use/github.com/gotd/td/mtproto..Conn.rpc^8e194.html" class="ident">rpc</a>           *<a href="../../../../../pkg/github.com/gotd/td/rpc.html" class="ident i13">rpc</a>.<a href="../rpc/engine.go.html#line-17" class="ident">Engine</a></code></span>
+<span class="codeline" id="line-79"><code>	<a href="../../../../../use/github.com/gotd/td/mtproto..Conn.rpc^8e194.html" class="ident">rpc</a>           *<a href="../../../../../pkg/github.com/gotd/td/rpc.html" class="ident i13">rpc</a>.<a href="../rpc/engine.go.html#line-18" class="ident">Engine</a></code></span>
 <span class="codeline" id="line-80"><code>	<a href="../../../../../use/github.com/gotd/td/mtproto..Conn.rsaPublicKeys^5b4f9.html" class="ident">rsaPublicKeys</a> []<a href="../../../../../pkg/github.com/gotd/td/exchange.html" class="ident i10">exchange</a>.<a href="../exchange/key.go.html#line-10" class="ident">PublicKey</a></code></span>
 <span class="codeline" id="line-81"><code>	<a href="../../../../../use/github.com/gotd/td/mtproto..Conn.types^8d846.html" class="ident">types</a>         *<a href="../../../../../pkg/github.com/gotd/td/tmap.html" class="ident i15">tmap</a>.<a href="../tmap/tmap.go.html#line-5" class="ident">Map</a></code></span>
 <span class="codeline" id="line-82"><code></code></span>
@@ -346,7 +350,7 @@ input[id=i16]:checked ~pre .i16
 <span class="codeline" id="line-240"><code>		}</code></span>
 <span class="codeline" id="line-241"><code>	}</code></span>
 <span class="codeline" id="line-242"><code>	<span class="keyword">if</span> <label for="r3" class="ident">conn</label>.<a href="#line-79" class="ident">rpc</a> == <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-243"><code>		<label for="r3" class="ident">conn</label>.<a href="#line-79" class="ident">rpc</a> = <a href="../../../../../pkg/github.com/gotd/td/rpc.html" class="ident i13">rpc</a>.<a href="../rpc/engine.go.html#line-50" class="ident">New</a>(<label for="r3" class="ident">conn</label>.<a href="write.go.html#line-12" class="ident">writeContentMessage</a>, <a href="../../../../../pkg/github.com/gotd/td/rpc.html" class="ident i13">rpc</a>.<a href="../rpc/options.go.html#line-12" class="ident">Options</a>{</code></span>
+<span class="codeline" id="line-243"><code>		<label for="r3" class="ident">conn</label>.<a href="#line-79" class="ident">rpc</a> = <a href="../../../../../pkg/github.com/gotd/td/rpc.html" class="ident i13">rpc</a>.<a href="../rpc/engine.go.html#line-51" class="ident">New</a>(<label for="r3" class="ident">conn</label>.<a href="write.go.html#line-12" class="ident">writeContentMessage</a>, <a href="../../../../../pkg/github.com/gotd/td/rpc.html" class="ident i13">rpc</a>.<a href="../rpc/options.go.html#line-12" class="ident">Options</a>{</code></span>
 <span class="codeline" id="line-244"><code>			<a href="../rpc/options.go.html#line-15" class="ident">Logger</a>:        <a href="../../../../../pkg/github.com/gotd/log.html" class="ident i6">log</a>.<a href="../../log/with.go.html#line-64" class="ident">Named</a>(<label for="r2" class="ident">opt</label>.<a href="options.go.html#line-34" class="ident">Logger</a>, <span class="lit-string">"rpc"</span>),</code></span>
 <span class="codeline" id="line-245"><code>			<a href="../rpc/options.go.html#line-13" class="ident">RetryInterval</a>: <label for="r2" class="ident">opt</label>.<a href="options.go.html#line-44" class="ident">RetryInterval</a>,</code></span>
 <span class="codeline" id="line-246"><code>			<a href="../rpc/options.go.html#line-14" class="ident">MaxRetries</a>:    <label for="r2" class="ident">opt</label>.<a href="options.go.html#line-46" class="ident">MaxRetries</a>,</code></span>
@@ -363,18 +367,18 @@ input[id=i16]:checked ~pre .i16
 <span class="codeline" id="line-257"><code>	<span class="keyword">return</span> <label for="r3" class="ident">conn</label></code></span>
 <span class="codeline" id="line-258"><code>}</code></span>
 <span class="codeline" id="line-259"><code></code></span>
-<span class="codeline" id="line-260"><code><span class="comment">// handleClose closes rpc engine and underlying connection on context done.</span></code></span>
-<span class="codeline" id="line-261"><code><span class="keyword">func</span> (<label for="r4" class="ident">c</label> *<a href="#line-72" class="ident">Conn</a>) <label for="r5" class="ident"><a href="../../../../../use/github.com/gotd/td/mtproto..Conn.handleClose^a2827.html" class="ident">handleClose</a></label>(<label for="r6" class="ident">ctx</label> <a href="../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../context/context.go.html#line-71" class="ident">Context</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
-<span class="codeline" id="line-262"><code>	&lt;-<label for="r6" class="ident">ctx</label>.<a href="../../../../context/context.go.html#line-108" class="ident">Done</a>()</code></span>
-<span class="codeline" id="line-263"><code>	<label for="r4" class="ident">c</label>.<a href="#line-89" class="ident">log</a>.<a href="../../log/helper.go.html#line-60" class="ident">Debug</a>(<label for="r6" class="ident">ctx</label>, <span class="lit-string">"Closing"</span>)</code></span>
-<span class="codeline" id="line-264"><code></code></span>
-<span class="codeline" id="line-265"><code>	<span class="comment">// Close RPC Engine.</span></code></span>
-<span class="codeline" id="line-266"><code>	<label for="r4" class="ident">c</label>.<a href="#line-79" class="ident">rpc</a>.<a href="../rpc/engine.go.html#line-415" class="ident">ForceClose</a>()</code></span>
-<span class="codeline" id="line-267"><code>	<span class="comment">// Close connection.</span></code></span>
-<span class="codeline" id="line-268"><code>	<span class="keyword">if</span> <label for="r7" class="ident">err</label> := <label for="r4" class="ident">c</label>.<a href="#line-76" class="ident">conn</a>.<a href="../transport/connection.go.html#line-18" class="ident">Close</a>(); <label for="r7" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-269"><code>		<label for="r4" class="ident">c</label>.<a href="#line-89" class="ident">log</a>.<a href="../../log/helper.go.html#line-60" class="ident">Debug</a>(<label for="r6" class="ident">ctx</label>, <span class="lit-string">"Failed to cleanup connection"</span>, <a href="../../../../../pkg/github.com/gotd/log.html" class="ident i6">log</a>.<a href="../../log/attr.go.html#line-183" class="ident">Error</a>(<label for="r7" class="ident">err</label>))</code></span>
-<span class="codeline" id="line-270"><code>	}</code></span>
-<span class="codeline" id="line-271"><code>	<span class="keyword">return</span> <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
+<span class="codeline" id="line-260"><code><span class="comment">// closeConn closes rpc engine and underlying connection when the goroutines</span></code></span>
+<span class="codeline" id="line-261"><code><span class="comment">// of Run stop.</span></code></span>
+<span class="codeline" id="line-262"><code><span class="keyword">func</span> (<label for="r4" class="ident">c</label> *<a href="#line-72" class="ident">Conn</a>) <label for="r5" class="ident"><a href="../../../../../use/github.com/gotd/td/mtproto..Conn.closeConn^b1796.html" class="ident">closeConn</a></label>() {</code></span>
+<span class="codeline" id="line-263"><code>	<label for="r6" class="ident">ctx</label> := <a href="../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../context/context.go.html#line-215" class="ident">Background</a>()</code></span>
+<span class="codeline" id="line-264"><code>	<label for="r4" class="ident">c</label>.<a href="#line-89" class="ident">log</a>.<a href="../../log/helper.go.html#line-60" class="ident">Debug</a>(<label for="r6" class="ident">ctx</label>, <span class="lit-string">"Closing"</span>)</code></span>
+<span class="codeline" id="line-265"><code></code></span>
+<span class="codeline" id="line-266"><code>	<span class="comment">// Close RPC Engine.</span></code></span>
+<span class="codeline" id="line-267"><code>	<label for="r4" class="ident">c</label>.<a href="#line-79" class="ident">rpc</a>.<a href="../rpc/engine.go.html#line-416" class="ident">ForceClose</a>()</code></span>
+<span class="codeline" id="line-268"><code>	<span class="comment">// Close connection.</span></code></span>
+<span class="codeline" id="line-269"><code>	<span class="keyword">if</span> <label for="r7" class="ident">err</label> := <label for="r4" class="ident">c</label>.<a href="#line-76" class="ident">conn</a>.<a href="../transport/connection.go.html#line-18" class="ident">Close</a>(); <label for="r7" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-270"><code>		<label for="r4" class="ident">c</label>.<a href="#line-89" class="ident">log</a>.<a href="../../log/helper.go.html#line-60" class="ident">Debug</a>(<label for="r6" class="ident">ctx</label>, <span class="lit-string">"Failed to cleanup connection"</span>, <a href="../../../../../pkg/github.com/gotd/log.html" class="ident i6">log</a>.<a href="../../log/attr.go.html#line-183" class="ident">Error</a>(<label for="r7" class="ident">err</label>))</code></span>
+<span class="codeline" id="line-271"><code>	}</code></span>
 <span class="codeline" id="line-272"><code>}</code></span>
 <span class="codeline" id="line-273"><code></code></span>
 <span class="codeline" id="line-274"><code><span class="comment">// Run initializes MTProto connection to server and blocks until disconnection.</span></code></span>
@@ -412,64 +416,85 @@ input[id=i16]:checked ~pre .i16
 <span class="codeline" id="line-306"><code>	{</code></span>
 <span class="codeline" id="line-307"><code>		<span class="comment">// All goroutines are bound to current call.</span></code></span>
 <span class="codeline" id="line-308"><code>		<label for="r17" class="ident">g</label> := <a href="../../../../../pkg/github.com/gotd/td/tdsync.html" class="ident i14">tdsync</a>.<a href="../tdsync/log_group.go.html#line-22" class="ident">NewLogGroup</a>(<label for="r10" class="ident">ctx</label>, <label for="r8" class="ident">c</label>.<a href="#line-89" class="ident">log</a>.<a href="../../log/helper.go.html#line-50" class="ident">Named</a>(<span class="lit-string">"group"</span>).<a href="../../log/helper.go.html#line-40" class="ident">Logger</a>())</code></span>
-<span class="codeline" id="line-309"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"handleClose"</span>, <label for="r8" class="ident">c</label>.<a href="#line-261" class="ident">handleClose</a>)</code></span>
-<span class="codeline" id="line-310"><code>		<label for="r18" class="ident">readStarted</label> := <a href="../../../../runtime/chan.go.html#line-75">make</a>(<span class="keyword">chan</span> <span class="keyword">struct</span>{})</code></span>
-<span class="codeline" id="line-311"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"readLoop"</span>, <span class="keyword">func</span>(<label for="r19" class="ident">ctx</label> <a href="../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../context/context.go.html#line-71" class="ident">Context</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
-<span class="codeline" id="line-312"><code>			<a href="../../../../../pkg/builtin.html#name-close" class="ident">close</a>(<label for="r18" class="ident">readStarted</label>)</code></span>
-<span class="codeline" id="line-313"><code>			<span class="keyword">return</span> <label for="r8" class="ident">c</label>.<a href="read.go.html#line-213" class="ident">readLoop</a>(<label for="r19" class="ident">ctx</label>)</code></span>
-<span class="codeline" id="line-314"><code>		})</code></span>
-<span class="codeline" id="line-315"><code>		&lt;-<label for="r18" class="ident">readStarted</label></code></span>
-<span class="codeline" id="line-316"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-169" class="ident">pfs</a> {</code></span>
-<span class="codeline" id="line-317"><code>			<span class="comment">// Bind is sent through regular RPC engine and must happen after read</span></code></span>
-<span class="codeline" id="line-318"><code><span class="comment">			// loop starts, otherwise response cannot be consumed.</span></code></span>
-<span class="codeline" id="line-319"><code>			<span class="keyword">if</span> <label for="r20" class="ident">err</label> := <label for="r8" class="ident">c</label>.<a href="bind.go.html#line-26" class="ident">bindTempAuthKey</a>(<label for="r10" class="ident">ctx</label>); <label for="r20" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-320"><code>				<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<label for="r20" class="ident">err</label>, <span class="lit-string">"initial temp key bind"</span>)</code></span>
-<span class="codeline" id="line-321"><code>			}</code></span>
-<span class="codeline" id="line-322"><code>		}</code></span>
-<span class="codeline" id="line-323"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-109" class="ident">sessionContinued</a> {</code></span>
-<span class="codeline" id="line-324"><code>			<span class="comment">// No new_session_created for a continued session: report the</span></code></span>
-<span class="codeline" id="line-325"><code><span class="comment">			// session as handleSessionCreated would, so the handler sees</span></code></span>
-<span class="codeline" id="line-326"><code><span class="comment">			// the connection ready.</span></code></span>
-<span class="codeline" id="line-327"><code>			<label for="r8" class="ident">c</label>.<a href="#line-152" class="ident">gotSession</a>.<a href="../tdsync/ready.go.html#line-28" class="ident">Signal</a>()</code></span>
-<span class="codeline" id="line-328"><code>			<span class="keyword">if</span> <label for="r21" class="ident">err</label> := <label for="r8" class="ident">c</label>.<a href="#line-77" class="ident">handler</a>.<a href="#line-28" class="ident">OnSession</a>(<label for="r8" class="ident">c</label>.<a href="session.go.html#line-25" class="ident">session</a>()); <label for="r21" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-329"><code>				<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<label for="r21" class="ident">err</label>, <span class="lit-string">"handler.OnSession"</span>)</code></span>
-<span class="codeline" id="line-330"><code>			}</code></span>
-<span class="codeline" id="line-331"><code>		}</code></span>
-<span class="codeline" id="line-332"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"pingLoop"</span>, <label for="r8" class="ident">c</label>.<a href="ping.go.html#line-196" class="ident">pingLoop</a>)</code></span>
-<span class="codeline" id="line-333"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"ackLoop"</span>, <label for="r8" class="ident">c</label>.<a href="ack.go.html#line-12" class="ident">ackLoop</a>)</code></span>
-<span class="codeline" id="line-334"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"sessionFailed"</span>, <span class="keyword">func</span>(<label for="r22" class="ident">ctx</label> <a href="../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../context/context.go.html#line-71" class="ident">Context</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
-<span class="codeline" id="line-335"><code>			<a href="../../../../runtime/select.go.html#line-122"><span class="keyword">select</span></a> {</code></span>
-<span class="codeline" id="line-336"><code>			<span class="keyword">case</span> <a href="../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r8" class="ident">c</label>.<a href="#line-156" class="ident">sessionFailed</a>.<a href="../tdsync/ready.go.html#line-35" class="ident">Ready</a>():</code></span>
-<span class="codeline" id="line-337"><code>				<span class="keyword">return</span> <a href="session.go.html#line-100" class="ident">errSessionFailed</a></code></span>
-<span class="codeline" id="line-338"><code>			<span class="keyword">case</span> <a href="../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r22" class="ident">ctx</label>.<a href="../../../../context/context.go.html#line-108" class="ident">Done</a>():</code></span>
-<span class="codeline" id="line-339"><code>				<span class="keyword">return</span> <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
-<span class="codeline" id="line-340"><code>			}</code></span>
-<span class="codeline" id="line-341"><code>		})</code></span>
-<span class="codeline" id="line-342"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-166" class="ident">saltFetchInterval</a> &gt; <span class="lit-number">0</span> {</code></span>
-<span class="codeline" id="line-343"><code>			<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"saltsLoop"</span>, <label for="r8" class="ident">c</label>.<a href="salt.go.html#line-61" class="ident">saltLoop</a>)</code></span>
-<span class="codeline" id="line-344"><code>		}</code></span>
-<span class="codeline" id="line-345"><code>		<span class="comment">// Enable HTTP long-polling if the transport is HTTP; no-op otherwise.</span></code></span>
-<span class="codeline" id="line-346"><code>		<label for="r8" class="ident">c</label>.<a href="http_wait.go.html#line-35" class="ident">startHTTPWait</a>()</code></span>
-<span class="codeline" id="line-347"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-169" class="ident">pfs</a> {</code></span>
-<span class="codeline" id="line-348"><code>			<span class="comment">// Renewal loop requests reconnect before temp key expiry.</span></code></span>
-<span class="codeline" id="line-349"><code>			<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"tempKeyRenewal"</span>, <label for="r8" class="ident">c</label>.<a href="pfs.go.html#line-20" class="ident">tempKeyRenewalLoop</a>)</code></span>
-<span class="codeline" id="line-350"><code>			<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"bindingLost"</span>, <span class="keyword">func</span>(<label for="r23" class="ident">ctx</label> <a href="../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../context/context.go.html#line-71" class="ident">Context</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
-<span class="codeline" id="line-351"><code>				<a href="../../../../runtime/select.go.html#line-122"><span class="keyword">select</span></a> {</code></span>
-<span class="codeline" id="line-352"><code>				<span class="keyword">case</span> <a href="../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r23" class="ident">ctx</label>.<a href="../../../../context/context.go.html#line-108" class="ident">Done</a>():</code></span>
-<span class="codeline" id="line-353"><code>					<span class="keyword">return</span> <label for="r23" class="ident">ctx</label>.<a href="../../../../context/context.go.html#line-115" class="ident">Err</a>()</code></span>
-<span class="codeline" id="line-354"><code>				<span class="keyword">case</span> <a href="../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r8" class="ident">c</label>.<a href="#line-104" class="ident">pfsBindingLost</a>.<a href="../tdsync/ready.go.html#line-35" class="ident">Ready</a>():</code></span>
-<span class="codeline" id="line-355"><code>					<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<a href="pfs.go.html#line-14" class="ident">ErrPFSReconnectRequired</a>, <span class="lit-string">"temporary key binding lost"</span>)</code></span>
-<span class="codeline" id="line-356"><code>				}</code></span>
-<span class="codeline" id="line-357"><code>			})</code></span>
+<span class="codeline" id="line-309"><code>		<span class="comment">// Closes the connection when the group stops, with no goroutine</span></code></span>
+<span class="codeline" id="line-310"><code><span class="comment">		// waiting for it.</span></code></span>
+<span class="codeline" id="line-311"><code>		<label for="r18" class="ident">closed</label> := <a href="../../../../runtime/chan.go.html#line-75">make</a>(<span class="keyword">chan</span> <span class="keyword">struct</span>{})</code></span>
+<span class="codeline" id="line-312"><code>		<label for="r19" class="ident">stopClose</label> := <a href="../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../context/context.go.html#line-325" class="ident">AfterFunc</a>(<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-58" class="ident">Context</a>(), <span class="keyword">func</span>() {</code></span>
+<span class="codeline" id="line-313"><code>			<span class="keyword">defer</span> <a href="../../../../../pkg/builtin.html#name-close" class="ident">close</a>(<label for="r18" class="ident">closed</label>)</code></span>
+<span class="codeline" id="line-314"><code>			<label for="r8" class="ident">c</label>.<a href="#line-262" class="ident">closeConn</a>()</code></span>
+<span class="codeline" id="line-315"><code>		})</code></span>
+<span class="codeline" id="line-316"><code>		<span class="keyword">defer</span> <span class="keyword">func</span>() {</code></span>
+<span class="codeline" id="line-317"><code>			<span class="keyword">if</span> <label for="r19" class="ident">stopClose</label>() {</code></span>
+<span class="codeline" id="line-318"><code>				<span class="comment">// The group did not stop: a return before Wait.</span></code></span>
+<span class="codeline" id="line-319"><code>				<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-65" class="ident">Cancel</a>()</code></span>
+<span class="codeline" id="line-320"><code>				<label for="r8" class="ident">c</label>.<a href="#line-262" class="ident">closeConn</a>()</code></span>
+<span class="codeline" id="line-321"><code>				<span class="keyword">return</span></code></span>
+<span class="codeline" id="line-322"><code>			}</code></span>
+<span class="codeline" id="line-323"><code>			<span class="comment">// Closed by now, as when it was a goroutine of the group.</span></code></span>
+<span class="codeline" id="line-324"><code>			&lt;-<label for="r18" class="ident">closed</label></code></span>
+<span class="codeline" id="line-325"><code>		}()</code></span>
+<span class="codeline" id="line-326"><code>		<label for="r20" class="ident">readStarted</label> := <a href="../../../../runtime/chan.go.html#line-75">make</a>(<span class="keyword">chan</span> <span class="keyword">struct</span>{})</code></span>
+<span class="codeline" id="line-327"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"readLoop"</span>, <span class="keyword">func</span>(<label for="r21" class="ident">ctx</label> <a href="../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../context/context.go.html#line-71" class="ident">Context</a>) <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
+<span class="codeline" id="line-328"><code>			<a href="../../../../../pkg/builtin.html#name-close" class="ident">close</a>(<label for="r20" class="ident">readStarted</label>)</code></span>
+<span class="codeline" id="line-329"><code>			<span class="keyword">return</span> <label for="r8" class="ident">c</label>.<a href="read.go.html#line-213" class="ident">readLoop</a>(<label for="r21" class="ident">ctx</label>)</code></span>
+<span class="codeline" id="line-330"><code>		})</code></span>
+<span class="codeline" id="line-331"><code>		&lt;-<label for="r20" class="ident">readStarted</label></code></span>
+<span class="codeline" id="line-332"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-169" class="ident">pfs</a> {</code></span>
+<span class="codeline" id="line-333"><code>			<span class="comment">// Bind is sent through regular RPC engine and must happen after read</span></code></span>
+<span class="codeline" id="line-334"><code><span class="comment">			// loop starts, otherwise response cannot be consumed.</span></code></span>
+<span class="codeline" id="line-335"><code>			<span class="keyword">if</span> <label for="r22" class="ident">err</label> := <label for="r8" class="ident">c</label>.<a href="bind.go.html#line-26" class="ident">bindTempAuthKey</a>(<label for="r10" class="ident">ctx</label>); <label for="r22" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-336"><code>				<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<label for="r22" class="ident">err</label>, <span class="lit-string">"initial temp key bind"</span>)</code></span>
+<span class="codeline" id="line-337"><code>			}</code></span>
+<span class="codeline" id="line-338"><code>		}</code></span>
+<span class="codeline" id="line-339"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-109" class="ident">sessionContinued</a> {</code></span>
+<span class="codeline" id="line-340"><code>			<span class="comment">// No new_session_created for a continued session: report the</span></code></span>
+<span class="codeline" id="line-341"><code><span class="comment">			// session as handleSessionCreated would, so the handler sees</span></code></span>
+<span class="codeline" id="line-342"><code><span class="comment">			// the connection ready.</span></code></span>
+<span class="codeline" id="line-343"><code>			<label for="r8" class="ident">c</label>.<a href="#line-152" class="ident">gotSession</a>.<a href="../tdsync/ready.go.html#line-28" class="ident">Signal</a>()</code></span>
+<span class="codeline" id="line-344"><code>			<span class="keyword">if</span> <label for="r23" class="ident">err</label> := <label for="r8" class="ident">c</label>.<a href="#line-77" class="ident">handler</a>.<a href="#line-28" class="ident">OnSession</a>(<label for="r8" class="ident">c</label>.<a href="session.go.html#line-25" class="ident">session</a>()); <label for="r23" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-345"><code>				<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<label for="r23" class="ident">err</label>, <span class="lit-string">"handler.OnSession"</span>)</code></span>
+<span class="codeline" id="line-346"><code>			}</code></span>
+<span class="codeline" id="line-347"><code>		}</code></span>
+<span class="codeline" id="line-348"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"pingLoop"</span>, <label for="r8" class="ident">c</label>.<a href="ping.go.html#line-196" class="ident">pingLoop</a>)</code></span>
+<span class="codeline" id="line-349"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"ackLoop"</span>, <label for="r8" class="ident">c</label>.<a href="ack.go.html#line-12" class="ident">ackLoop</a>)</code></span>
+<span class="codeline" id="line-350"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-166" class="ident">saltFetchInterval</a> &gt; <span class="lit-number">0</span> {</code></span>
+<span class="codeline" id="line-351"><code>			<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"saltsLoop"</span>, <label for="r8" class="ident">c</label>.<a href="salt.go.html#line-61" class="ident">saltLoop</a>)</code></span>
+<span class="codeline" id="line-352"><code>		}</code></span>
+<span class="codeline" id="line-353"><code>		<span class="comment">// Enable HTTP long-polling if the transport is HTTP; no-op otherwise.</span></code></span>
+<span class="codeline" id="line-354"><code>		<label for="r8" class="ident">c</label>.<a href="http_wait.go.html#line-35" class="ident">startHTTPWait</a>()</code></span>
+<span class="codeline" id="line-355"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-169" class="ident">pfs</a> {</code></span>
+<span class="codeline" id="line-356"><code>			<span class="comment">// Renewal loop requests reconnect before temp key expiry.</span></code></span>
+<span class="codeline" id="line-357"><code>			<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"tempKeyRenewal"</span>, <label for="r8" class="ident">c</label>.<a href="pfs.go.html#line-20" class="ident">tempKeyRenewalLoop</a>)</code></span>
 <span class="codeline" id="line-358"><code>		}</code></span>
 <span class="codeline" id="line-359"><code>		<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-39" class="ident">Go</a>(<span class="lit-string">"userCallback"</span>, <label for="r11" class="ident">f</label>)</code></span>
 <span class="codeline" id="line-360"><code></code></span>
-<span class="codeline" id="line-361"><code>		<span class="keyword">if</span> <label for="r24" class="ident">err</label> := <label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-66" class="ident">Wait</a>(); <label for="r24" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-362"><code>			<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<label for="r24" class="ident">err</label>, <span class="lit-string">"group"</span>)</code></span>
-<span class="codeline" id="line-363"><code>		}</code></span>
-<span class="codeline" id="line-364"><code>	}</code></span>
-<span class="codeline" id="line-365"><code>	<span class="keyword">return</span> <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
-<span class="codeline" id="line-366"><code>}</code></span>
+<span class="codeline" id="line-361"><code>		<span class="comment">// This goroutine watches what stops the connection from outside</span></code></span>
+<span class="codeline" id="line-362"><code><span class="comment">		// the group, instead of a goroutine for each.</span></code></span>
+<span class="codeline" id="line-363"><code>		<span class="keyword">var</span> <label for="r24" class="ident">bindingLost</label> &lt;-<span class="keyword">chan</span> <span class="keyword">struct</span>{}</code></span>
+<span class="codeline" id="line-364"><code>		<span class="keyword">if</span> <label for="r8" class="ident">c</label>.<a href="#line-169" class="ident">pfs</a> {</code></span>
+<span class="codeline" id="line-365"><code>			<label for="r24" class="ident">bindingLost</label> = <label for="r8" class="ident">c</label>.<a href="#line-104" class="ident">pfsBindingLost</a>.<a href="../tdsync/ready.go.html#line-35" class="ident">Ready</a>()</code></span>
+<span class="codeline" id="line-366"><code>		}</code></span>
+<span class="codeline" id="line-367"><code>		<span class="keyword">var</span> <label for="r25" class="ident">stopErr</label> <a href="../../../../../pkg/builtin.html#name-error" class="ident">error</a></code></span>
+<span class="codeline" id="line-368"><code>		<a href="../../../../runtime/select.go.html#line-122"><span class="keyword">select</span></a> {</code></span>
+<span class="codeline" id="line-369"><code>		<span class="keyword">case</span> <a href="../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-58" class="ident">Context</a>().<a href="../../../../context/context.go.html#line-108" class="ident">Done</a>():</code></span>
+<span class="codeline" id="line-370"><code>		<span class="keyword">case</span> <a href="../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r8" class="ident">c</label>.<a href="#line-156" class="ident">sessionFailed</a>.<a href="../tdsync/ready.go.html#line-35" class="ident">Ready</a>():</code></span>
+<span class="codeline" id="line-371"><code>			<label for="r25" class="ident">stopErr</label> = <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<a href="session.go.html#line-100" class="ident">errSessionFailed</a>, <span class="lit-string">"task sessionFailed"</span>)</code></span>
+<span class="codeline" id="line-372"><code>		<span class="keyword">case</span> <a href="../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r24" class="ident">bindingLost</label>:</code></span>
+<span class="codeline" id="line-373"><code>			<label for="r25" class="ident">stopErr</label> = <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<a href="pfs.go.html#line-14" class="ident">ErrPFSReconnectRequired</a>, <span class="lit-string">"task bindingLost: temporary key binding lost"</span>)</code></span>
+<span class="codeline" id="line-374"><code>		}</code></span>
+<span class="codeline" id="line-375"><code>		<span class="keyword">if</span> <label for="r25" class="ident">stopErr</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-376"><code>			<label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-65" class="ident">Cancel</a>()</code></span>
+<span class="codeline" id="line-377"><code>		}</code></span>
+<span class="codeline" id="line-378"><code>		<label for="r26" class="ident">err</label> := <label for="r17" class="ident">g</label>.<a href="../tdsync/log_group.go.html#line-71" class="ident">Wait</a>()</code></span>
+<span class="codeline" id="line-379"><code>		<span class="keyword">if</span> <label for="r25" class="ident">stopErr</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> &amp;&amp; (<label for="r26" class="ident">err</label> == <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> || <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r26" class="ident">err</label>, <a href="../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../context/context.go.html#line-167" class="ident">Canceled</a>)) {</code></span>
+<span class="codeline" id="line-380"><code>			<label for="r26" class="ident">err</label> = <label for="r25" class="ident">stopErr</label></code></span>
+<span class="codeline" id="line-381"><code>		}</code></span>
+<span class="codeline" id="line-382"><code>		<span class="keyword">if</span> <label for="r26" class="ident">err</label> != <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-383"><code>			<span class="keyword">return</span> <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../go-faster/errors/wrap.go.html#line-85" class="ident">Wrap</a>(<label for="r26" class="ident">err</label>, <span class="lit-string">"group"</span>)</code></span>
+<span class="codeline" id="line-384"><code>		}</code></span>
+<span class="codeline" id="line-385"><code>	}</code></span>
+<span class="codeline" id="line-386"><code>	<span class="keyword">return</span> <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
+<span class="codeline" id="line-387"><code>}</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

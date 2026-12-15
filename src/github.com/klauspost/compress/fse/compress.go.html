@@ -1035,28 +1035,29 @@ input[id=i1]:checked ~pre .i1
 <span class="codeline" id="line-659"><code>		<span class="keyword">if</span> <label for="r170" class="ident">v</label> &gt;= <span class="lit-number">0</span> {</code></span>
 <span class="codeline" id="line-660"><code>			<label for="r168" class="ident">total</label> += <a href="../../../../../pkg/builtin.html#name-int" class="ident">int</a>(<label for="r170" class="ident">v</label>)</code></span>
 <span class="codeline" id="line-661"><code>		} <span class="keyword">else</span> {</code></span>
-<span class="codeline" id="line-662"><code>			<label for="r168" class="ident">total</label> -= <a href="../../../../../pkg/builtin.html#name-int" class="ident">int</a>(<label for="r170" class="ident">v</label>)</code></span>
-<span class="codeline" id="line-663"><code>		}</code></span>
-<span class="codeline" id="line-664"><code>	}</code></span>
-<span class="codeline" id="line-665"><code>	<span class="keyword">defer</span> <span class="keyword">func</span>() {</code></span>
-<span class="codeline" id="line-666"><code>		<span class="keyword">if</span> <label for="r167" class="ident">err</label> == <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-667"><code>			<span class="keyword">return</span></code></span>
-<span class="codeline" id="line-668"><code>		}</code></span>
-<span class="codeline" id="line-669"><code>		<a href="../../../../../pkg/fmt.html" class="ident i1">fmt</a>.<a href="../../../../fmt/print.go.html#line-232" class="ident">Printf</a>(<span class="lit-string">"selected TableLog: %d, Symbol length: %d\n"</span>, <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-74" class="ident">actualTableLog</a>, <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-73" class="ident">symbolLen</a>)</code></span>
-<span class="codeline" id="line-670"><code>		<span class="keyword">for</span> <label for="r171" class="ident">i</label>, <label for="r172" class="ident">v</label> := <span class="keyword">range</span> <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-48" class="ident">norm</a>[:<label for="r165" class="ident">s</label>.<a href="fse.go.html#line-73" class="ident">symbolLen</a>] {</code></span>
-<span class="codeline" id="line-671"><code>			<a href="../../../../../pkg/fmt.html" class="ident i1">fmt</a>.<a href="../../../../fmt/print.go.html#line-232" class="ident">Printf</a>(<span class="lit-string">"%3d: %5d -&gt; %4d \n"</span>, <label for="r171" class="ident">i</label>, <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-47" class="ident">count</a>[<label for="r171" class="ident">i</label>], <label for="r172" class="ident">v</label>)</code></span>
-<span class="codeline" id="line-672"><code>		}</code></span>
-<span class="codeline" id="line-673"><code>	}()</code></span>
-<span class="codeline" id="line-674"><code>	<span class="keyword">if</span> <label for="r168" class="ident">total</label> != (<span class="lit-number">1</span> &lt;&lt; <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-74" class="ident">actualTableLog</a>) {</code></span>
-<span class="codeline" id="line-675"><code>		<span class="keyword">return</span> <a href="../../../../../pkg/fmt.html" class="ident i1">fmt</a>.<a href="../../../../fmt/errors.go.html#line-23" class="ident">Errorf</a>(<span class="lit-string">"warning: Total == %d != %d"</span>, <label for="r168" class="ident">total</label>, <span class="lit-number">1</span>&lt;&lt;<label for="r165" class="ident">s</label>.<a href="fse.go.html#line-74" class="ident">actualTableLog</a>)</code></span>
-<span class="codeline" id="line-676"><code>	}</code></span>
-<span class="codeline" id="line-677"><code>	<span class="keyword">for</span> <label for="r173" class="ident">i</label>, <label for="r174" class="ident">v</label> := <span class="keyword">range</span> <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-47" class="ident">count</a>[<label for="r165" class="ident">s</label>.<a href="fse.go.html#line-73" class="ident">symbolLen</a>:] {</code></span>
-<span class="codeline" id="line-678"><code>		<span class="keyword">if</span> <label for="r174" class="ident">v</label> != <span class="lit-number">0</span> {</code></span>
-<span class="codeline" id="line-679"><code>			<span class="keyword">return</span> <a href="../../../../../pkg/fmt.html" class="ident i1">fmt</a>.<a href="../../../../fmt/errors.go.html#line-23" class="ident">Errorf</a>(<span class="lit-string">"warning: Found symbol out of range, %d after cut"</span>, <label for="r173" class="ident">i</label>)</code></span>
-<span class="codeline" id="line-680"><code>		}</code></span>
-<span class="codeline" id="line-681"><code>	}</code></span>
-<span class="codeline" id="line-682"><code>	<span class="keyword">return</span> <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
-<span class="codeline" id="line-683"><code>}</code></span>
+<span class="codeline" id="line-662"><code>			<span class="comment">// -1 takes one cell. Adding -v would let a wrapped -32768 pass.</span></code></span>
+<span class="codeline" id="line-663"><code>			<label for="r168" class="ident">total</label>++</code></span>
+<span class="codeline" id="line-664"><code>		}</code></span>
+<span class="codeline" id="line-665"><code>	}</code></span>
+<span class="codeline" id="line-666"><code>	<span class="keyword">defer</span> <span class="keyword">func</span>() {</code></span>
+<span class="codeline" id="line-667"><code>		<span class="keyword">if</span> <label for="r167" class="ident">err</label> == <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-668"><code>			<span class="keyword">return</span></code></span>
+<span class="codeline" id="line-669"><code>		}</code></span>
+<span class="codeline" id="line-670"><code>		<a href="../../../../../pkg/fmt.html" class="ident i1">fmt</a>.<a href="../../../../fmt/print.go.html#line-232" class="ident">Printf</a>(<span class="lit-string">"selected TableLog: %d, Symbol length: %d\n"</span>, <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-74" class="ident">actualTableLog</a>, <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-73" class="ident">symbolLen</a>)</code></span>
+<span class="codeline" id="line-671"><code>		<span class="keyword">for</span> <label for="r171" class="ident">i</label>, <label for="r172" class="ident">v</label> := <span class="keyword">range</span> <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-48" class="ident">norm</a>[:<label for="r165" class="ident">s</label>.<a href="fse.go.html#line-73" class="ident">symbolLen</a>] {</code></span>
+<span class="codeline" id="line-672"><code>			<a href="../../../../../pkg/fmt.html" class="ident i1">fmt</a>.<a href="../../../../fmt/print.go.html#line-232" class="ident">Printf</a>(<span class="lit-string">"%3d: %5d -&gt; %4d \n"</span>, <label for="r171" class="ident">i</label>, <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-47" class="ident">count</a>[<label for="r171" class="ident">i</label>], <label for="r172" class="ident">v</label>)</code></span>
+<span class="codeline" id="line-673"><code>		}</code></span>
+<span class="codeline" id="line-674"><code>	}()</code></span>
+<span class="codeline" id="line-675"><code>	<span class="keyword">if</span> <label for="r168" class="ident">total</label> != (<span class="lit-number">1</span> &lt;&lt; <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-74" class="ident">actualTableLog</a>) {</code></span>
+<span class="codeline" id="line-676"><code>		<span class="keyword">return</span> <a href="../../../../../pkg/fmt.html" class="ident i1">fmt</a>.<a href="../../../../fmt/errors.go.html#line-23" class="ident">Errorf</a>(<span class="lit-string">"warning: Total == %d != %d"</span>, <label for="r168" class="ident">total</label>, <span class="lit-number">1</span>&lt;&lt;<label for="r165" class="ident">s</label>.<a href="fse.go.html#line-74" class="ident">actualTableLog</a>)</code></span>
+<span class="codeline" id="line-677"><code>	}</code></span>
+<span class="codeline" id="line-678"><code>	<span class="keyword">for</span> <label for="r173" class="ident">i</label>, <label for="r174" class="ident">v</label> := <span class="keyword">range</span> <label for="r165" class="ident">s</label>.<a href="fse.go.html#line-47" class="ident">count</a>[<label for="r165" class="ident">s</label>.<a href="fse.go.html#line-73" class="ident">symbolLen</a>:] {</code></span>
+<span class="codeline" id="line-679"><code>		<span class="keyword">if</span> <label for="r174" class="ident">v</label> != <span class="lit-number">0</span> {</code></span>
+<span class="codeline" id="line-680"><code>			<span class="keyword">return</span> <a href="../../../../../pkg/fmt.html" class="ident i1">fmt</a>.<a href="../../../../fmt/errors.go.html#line-23" class="ident">Errorf</a>(<span class="lit-string">"warning: Found symbol out of range, %d after cut"</span>, <label for="r173" class="ident">i</label>)</code></span>
+<span class="codeline" id="line-681"><code>		}</code></span>
+<span class="codeline" id="line-682"><code>	}</code></span>
+<span class="codeline" id="line-683"><code>	<span class="keyword">return</span> <a href="../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
+<span class="codeline" id="line-684"><code>}</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

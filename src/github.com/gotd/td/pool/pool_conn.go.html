@@ -77,12 +77,16 @@ input[id=i5]:checked ~pre .i5
 <span class="codeline" id="line-35"><code>	<a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.id^a5614.html" class="ident">id</a>      <a href="../../../../../pkg/builtin.html#name-int64" class="ident">int64</a> <span class="comment">// immutable</span></code></span>
 <span class="codeline" id="line-36"><code>	<a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.dc^abecd.html" class="ident">dc</a>      *<a href="pool.go.html#line-17" class="ident">DC</a>   <span class="comment">// immutable</span></code></span>
 <span class="codeline" id="line-37"><code>	<a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.deleted^1185f.html" class="ident">deleted</a> <a href="../../../../../pkg/sync/atomic.html" class="ident i1">atomic</a>.<a href="../../../../sync/atomic/type.go.html#line-13" class="ident">Bool</a></code></span>
-<span class="codeline" id="line-38"><code>	<a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.dead^28a3a.html" class="ident">dead</a>    *<a href="../../../../../pkg/github.com/gotd/td/tdsync.html" class="ident i5">tdsync</a>.<a href="../tdsync/ready.go.html#line-9" class="ident">Ready</a></code></span>
-<span class="codeline" id="line-39"><code>}</code></span>
-<span class="codeline" id="line-40"><code></code></span>
-<span class="codeline" id="line-41"><code><span class="keyword">func</span> (<label for="r2" class="ident">p</label> *<a href="#line-33" class="ident">poolConn</a>) <label for="r3" class="ident"><a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.Dead.html" class="ident">Dead</a></label>() &lt;-<span class="keyword">chan</span> <span class="keyword">struct</span>{} {</code></span>
-<span class="codeline" id="line-42"><code>	<span class="keyword">return</span> <label for="r2" class="ident">p</label>.<a href="#line-38" class="ident">dead</a>.<a href="../tdsync/ready.go.html#line-35" class="ident">Ready</a>()</code></span>
+<span class="codeline" id="line-38"><code>	<span class="comment">// inflight is the number of requests on the connection, inFree whether</span></code></span>
+<span class="codeline" id="line-39"><code><span class="comment">	// it is in the free list; guarded by dc.mu.</span></code></span>
+<span class="codeline" id="line-40"><code>	<a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.inflight^6e00e.html" class="ident">inflight</a> <a href="../../../../../pkg/builtin.html#name-int" class="ident">int</a></code></span>
+<span class="codeline" id="line-41"><code>	<a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.inFree^baf0d.html" class="ident">inFree</a>   <a href="../../../../../pkg/builtin.html#name-bool" class="ident">bool</a></code></span>
+<span class="codeline" id="line-42"><code>	<a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.dead^28a3a.html" class="ident">dead</a>     *<a href="../../../../../pkg/github.com/gotd/td/tdsync.html" class="ident i5">tdsync</a>.<a href="../tdsync/ready.go.html#line-9" class="ident">Ready</a></code></span>
 <span class="codeline" id="line-43"><code>}</code></span>
+<span class="codeline" id="line-44"><code></code></span>
+<span class="codeline" id="line-45"><code><span class="keyword">func</span> (<label for="r2" class="ident">p</label> *<a href="#line-33" class="ident">poolConn</a>) <label for="r3" class="ident"><a href="../../../../../use/github.com/gotd/td/pool..poolConn^870b5.Dead.html" class="ident">Dead</a></label>() &lt;-<span class="keyword">chan</span> <span class="keyword">struct</span>{} {</code></span>
+<span class="codeline" id="line-46"><code>	<span class="keyword">return</span> <label for="r2" class="ident">p</label>.<a href="#line-42" class="ident">dead</a>.<a href="../tdsync/ready.go.html#line-35" class="ident">Ready</a>()</code></span>
+<span class="codeline" id="line-47"><code>}</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

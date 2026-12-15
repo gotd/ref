@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">func <b><a href="../../../../pkg/github.com/gotd/td/tgerr.html">github.com/gotd/td/tgerr</a>.<a href="../../../../src/github.com/gotd/td/tgerr/error.go.html#line-139">Is</a></b></span>
 
-<span class="title">746 uses</span>
+<span class="title">748 uses</span>
 
 	github.com/gotd/td/tgerr (current package)
 		<a href="../../../../src/github.com/gotd/td/tgerr/error.go.html#line-139">error.go#L139</a>: func <b>Is</b>(err error, tt ...string) bool {
@@ -25,20 +25,22 @@
 		<a href="../../../../src/github.com/gotd/td/telegram/account_status.go.html#line-211" class="path-duplicate">account_status.go</a><a href="../../../../src/github.com/gotd/td/telegram/account_status.go.html#line-211">#L211</a>: 	return tgerr.<b>Is</b>(err, tg.ErrFrozenMethodInvalid, tg.ErrFrozenParticipantMissing)
 		<a href="../../../../src/github.com/gotd/td/telegram/auth_lost.go.html#line-55">auth_lost.go#L55</a>: 	if tgerr.<b>Is</b>(err,
 		<a href="../../../../src/github.com/gotd/td/telegram/builder.go.html#line-118">builder.go#L118</a>: 			if tgerr.<b>Is</b>(err, retryableErrors...) {
-		<a href="../../../../src/github.com/gotd/td/telegram/connect.go.html#line-135">connect.go#L135</a>: 	if tgerr.<b>Is</b>(err, "AUTH_KEY_UNREGISTERED", "SESSION_EXPIRED", "AUTH_KEY_DUPLICATED") {
-		<a href="../../../../src/github.com/gotd/td/telegram/connect.go.html#line-138" class="path-duplicate">connect.go</a><a href="../../../../src/github.com/gotd/td/telegram/connect.go.html#line-138">#L138</a>: 	if tgerr.<b>Is</b>(err, "AUTH_KEY_PERM_EMPTY") {
+		<a href="../../../../src/github.com/gotd/td/telegram/connect.go.html#line-130">connect.go#L130</a>: 	if tgerr.<b>Is</b>(err, "AUTH_KEY_UNREGISTERED", "SESSION_EXPIRED", "AUTH_KEY_DUPLICATED") {
+		<a href="../../../../src/github.com/gotd/td/telegram/connect.go.html#line-133" class="path-duplicate">connect.go</a><a href="../../../../src/github.com/gotd/td/telegram/connect.go.html#line-133">#L133</a>: 	if tgerr.<b>Is</b>(err, "AUTH_KEY_PERM_EMPTY") {
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram/auth.html">github.com/gotd/td/telegram/auth</a>
 		<a href="../../../../src/github.com/gotd/td/telegram/auth/auth.go.html#line-12">auth.go#L12</a>: 	return tgerr.<b>Is</b>(err, "AUTH_KEY_UNREGISTERED")
-		<a href="../../../../src/github.com/gotd/td/telegram/auth/user.go.html#line-151">user.go#L151</a>: 	if tgerr.<b>Is</b>(err, "SESSION_PASSWORD_NEEDED") {
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-238">session.go#L238</a>: 	if !tgerr.<b>Is</b>(err, "SESSION_PASSWORD_NEEDED") &amp;&amp; !errors.Is(err, ErrPasswordAuthNeeded) {
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-401" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-401">#L401</a>: 	if tgerr.<b>Is</b>(err, "TASK_ALREADY_EXISTS") &amp;&amp; !st.ResetAvailableAfter.IsZero() {
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/user.go.html#line-193">user.go#L193</a>: 	if tgerr.<b>Is</b>(err, "SESSION_PASSWORD_NEEDED") {
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram/auth/qrlogin.html">github.com/gotd/td/telegram/auth/qrlogin</a>
 		<a href="../../../../src/github.com/gotd/td/telegram/auth/qrlogin/qrlogin.go.html#line-146">qrlogin.go#L146</a>: 	return err != nil &amp;&amp; q.password != nil &amp;&amp; tgerr.<b>Is</b>(err, "SESSION_PASSWORD_NEEDED")
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram/downloader.html">github.com/gotd/td/telegram/downloader</a>
-		<a href="../../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-29">retry.go#L29</a>: 	return tgerr.<b>Is</b>(
-		<a href="../../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-43" class="path-duplicate">retry.go</a><a href="../../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-43">#L43</a>: 	if tgerr.<b>Is</b>(err, tg.ErrTimeout) || errors.Is(err, context.DeadlineExceeded) {
-		<a href="../../../../src/github.com/gotd/td/telegram/downloader/verifier.go.html#line-138">verifier.go#L138</a>: 			if v.fetched &amp;&amp; tgerr.<b>Is</b>(err, "VOLUME_LOC_NOT_FOUND") {
+		<a href="../../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-34">retry.go#L34</a>: 	return tgerr.<b>Is</b>(
+		<a href="../../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-48" class="path-duplicate">retry.go</a><a href="../../../../src/github.com/gotd/td/telegram/downloader/retry.go.html#line-48">#L48</a>: 	if tgerr.<b>Is</b>(err, tg.ErrTimeout) || errors.Is(err, context.DeadlineExceeded) {
+		<a href="../../../../src/github.com/gotd/td/telegram/downloader/verifier.go.html#line-139">verifier.go#L139</a>: 			if v.fetched &amp;&amp; tgerr.<b>Is</b>(err, "VOLUME_LOC_NOT_FOUND") {
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram/internal/manager.html">github.com/gotd/td/telegram/internal/manager</a>
 		<a href="../../../../src/github.com/gotd/td/telegram/internal/manager/conn.go.html#line-461">conn.go#L461</a>: 			if tgerr.<b>Is</b>(err, tgerr.ErrFloodWait) {

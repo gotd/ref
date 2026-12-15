@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/proto.html">github.com/gotd/td/proto</a>.<a href="../../../../src/github.com/gotd/td/proto/message_id.go.html#line-49">MessageID</a>.<a href="../../../../src/github.com/gotd/td/proto/message_id.go.html#line-92">Time</a></b></span><span style="font-size: large;"><i> (method)</i></span>
 
-<span class="title">7 uses</span>
+<span class="title">8 uses</span>
 
 	github.com/gotd/td/proto (current package)
 		<a href="../../../../src/github.com/gotd/td/proto/message_id.go.html#line-53">message_id.go#L53</a>: 		int64(id), id.Type(), id.<b>Time</b>().Format(time.RFC3339),
@@ -24,7 +24,8 @@
 		<a href="../../../../src/github.com/gotd/td/mtproto/read.go.html#line-71" class="path-duplicate">read.go</a><a href="../../../../src/github.com/gotd/td/mtproto/read.go.html#line-71">#L71</a>: 	if c.serverTime.observe(proto.MessageID(rawID).<b>Time</b>()) {
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram.html">github.com/gotd/td/telegram</a>
-		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-72">handle_updates.go#L72</a>: 		created:  proto.MessageID(info.ID).<b>Time</b>(),
+		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-84">handle_updates.go#L84</a>: 		created:  proto.MessageID(info.ID).<b>Time</b>(),
+		<a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-103" class="path-duplicate">handle_updates.go</a><a href="../../../../src/github.com/gotd/td/telegram/handle_updates.go.html#line-103">#L103</a>: 	delay := info.Received.Add(info.ServerTimeOffset).Sub(proto.MessageID(info.ID).<b>Time</b>())
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

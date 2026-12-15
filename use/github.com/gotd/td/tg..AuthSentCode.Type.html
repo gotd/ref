@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;"><b><a href="../../../../pkg/github.com/gotd/td/tg.html">github.com/gotd/td/tg</a>.<a href="../../../../src/github.com/gotd/td/tg/tl_auth_sent_code_gen.go.html#line-38">AuthSentCode</a>.<a href="../../../../src/github.com/gotd/td/tg/tl_auth_sent_code_gen.go.html#line-45">Type</a></b></span><span style="font-size: large;"><i> (field)</i></span>
 
-<span class="title">9 uses</span>
+<span class="title">13 uses</span>
 
 	github.com/gotd/td/tg (current package)
 		<a href="../../../../src/github.com/gotd/td/tg/tl_auth_sent_code_gen.go.html#line-45">tl_auth_sent_code_gen.go#L45</a>: 	<b>Type</b> AuthSentCodeTypeClass
@@ -23,8 +23,12 @@
 		<a href="../../../../src/github.com/gotd/td/tg/tl_auth_sent_code_gen.go.html#line-283" class="path-duplicate">tl_auth_sent_code_gen.go</a><a href="../../../../src/github.com/gotd/td/tg/tl_auth_sent_code_gen.go.html#line-283">#L283</a>: 	return s.<b>Type</b>
 
 	<a href="../../../../pkg/github.com/gotd/td/telegram/auth.html">github.com/gotd/td/telegram/auth</a>
-		<a href="../../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-285">flow.go#L285</a>: 		typ, ok := sentCode.<b>Type</b>.(notFlashing)
-		<a href="../../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-287" class="path-duplicate">flow.go</a><a href="../../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-287">#L287</a>: 			return "", errors.Errorf("unexpected type: %T", sentCode.<b>Type</b>)
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-139">flow.go#L139</a>: 	t, ok := s.<b>Type</b>.(*tg.AuthSentCodeTypeFirebaseSMS)
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-330" class="path-duplicate">flow.go</a><a href="../../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-330">#L330</a>: 		typ, ok := sentCode.<b>Type</b>.(notFlashing)
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-332" class="path-duplicate">flow.go</a><a href="../../../../src/github.com/gotd/td/telegram/auth/flow.go.html#line-332">#L332</a>: 			return "", errors.Errorf("unexpected type: %T", sentCode.<b>Type</b>)
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-177">session.go#L177</a>: 		switch t := sc.<b>Type</b>.(type) {
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-197" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-197">#L197</a>: 		st := WaitCode{Type: sc.<b>Type</b>, SentCode: sc}
+		<a href="../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-204" class="path-duplicate">session.go</a><a href="../../../../src/github.com/gotd/td/telegram/auth/session.go.html#line-204">#L204</a>: 		if t, ok := sc.<b>Type</b>.(*tg.AuthSentCodeTypeFirebaseSMS); ok &amp;&amp; s.opts.Firebase != nil {
 </code></pre><pre id="footer">
 <table><tr><td><img src="../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

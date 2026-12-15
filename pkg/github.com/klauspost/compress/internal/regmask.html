@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package: github.com/klauspost/compress/internal/regmask</title>
+<link href="../../../../../css/auto-v0.8.7.css" rel="stylesheet">
+<script src="../../../../../jvs/golds-v0.8.7.js"></script>
+<body onload="onPageLoad()"><div>
+
+<pre id="package-details"><code><span style="font-size:xx-large;">package <b>regmask</b></span>
+
+<span class="title">Import Path</span>
+	<a href="../../../../../index.html#pkg-github.com/klauspost/compress/internal/regmask">github.com/klauspost/compress/internal/regmask</a><i> (on <a href="https://pkg.go.dev/github.com/klauspost/compress/internal/regmask" target="_blank">go.dev</a>)</i>
+
+<span class="title">Dependency Relation</span>
+	imports 0 packages, and imported by <a href="../../../../../dep/github.com/klauspost/compress/internal/regmask.html#imported-by">one package</a>
+
+<div id="files"><span class="title">Involved Source Files</span>
+
+	<input type='checkbox' checked class="fold" id="file-0-fold-content"><label for="file-0-fold-content">  <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#doc">d</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html">regmask.go</a></label><span id='file-0-fold-content-items' class="fold-items">
+<span class="md-text">		Package regmask provides masks for variable shift counts.
+		
+		Go defines a shift by more than the width of the shifted value as producing
+		zero, so the compiler has to guard every variable shift against that: on
+		amd64 with a CMP and an SBB, on arm64 with a CMP and a CSEL, and so on. When
+		the count is known to be smaller than the width anyway, masking it with the
+		width minus one lets the compiler drop the guard. The mask itself costs
+		nothing on the architectures whose shift instructions already use only the
+		low bits of the count, which the compiler knows about.
+		
+		Each constant is named for the width of the value being shifted and the type
+		of the shift count, and may only be used where the count is always smaller
+		than that width:
+		
+			x := y &gt;&gt; (n &amp; regmask.Shift64ByUint) // y is 64 bits, n is a uint below 64</span></span></div>
+<div id="exported-constants"><span class="title">Package-Level Constants<span class="title-stat"><i> (total 20, all are exported)</i></span></span>
+
+<div class="anchor value-res" id="name-Shift16ByUint">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift16ByUint.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-47">Shift16ByUint</a> = 15</span></div><div class="anchor value-res" id="name-Shift16ByUint16">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift16ByUint16.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-29">Shift16ByUint16</a> = 15</span></div><div class="anchor value-res" id="name-Shift16ByUint32">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift16ByUint32.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-35">Shift16ByUint32</a> = 15</span></div><div class="anchor value-res" id="name-Shift16ByUint64">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift16ByUint64.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-41">Shift16ByUint64</a> = 15</span></div><div class="anchor value-res" id="name-Shift16ByUint8">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift16ByUint8.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-23">Shift16ByUint8</a> = 15</span></div><div class="anchor value-res" id="name-Shift32ByUint">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift32ByUint.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-48">Shift32ByUint</a> = 31</span></div><div class="anchor value-res" id="name-Shift32ByUint16">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift32ByUint16.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-30">Shift32ByUint16</a> = 31</span></div><div class="anchor value-res" id="name-Shift32ByUint32">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift32ByUint32.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-36">Shift32ByUint32</a> = 31</span></div><div class="anchor value-res" id="name-Shift32ByUint64">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift32ByUint64.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-42">Shift32ByUint64</a> = 31</span></div><div class="anchor value-res" id="name-Shift32ByUint8">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift32ByUint8.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-24">Shift32ByUint8</a> = 31</span></div><div class="anchor value-res" id="name-Shift64ByUint">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift64ByUint.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-49">Shift64ByUint</a> = 63</span></div><div class="anchor value-res" id="name-Shift64ByUint16">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift64ByUint16.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-31">Shift64ByUint16</a> = 63</span></div><div class="anchor value-res" id="name-Shift64ByUint32">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift64ByUint32.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-37">Shift64ByUint32</a> = 63</span></div><div class="anchor value-res" id="name-Shift64ByUint64">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift64ByUint64.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-43">Shift64ByUint64</a> = 63</span></div><div class="anchor value-res" id="name-Shift64ByUint8">	<span class="nodocs"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift64ByUint8.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-25">Shift64ByUint8</a> = 63</span></div><div class="anchor value-res" id="name-Shift8ByUint">	<input type='checkbox' class="fold" id="Shift8ByUint-fold-content"><label for="Shift8ByUint-fold-content"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift8ByUint.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-46">Shift8ByUint</a> = 7</label><span id='Shift8ByUint-fold-content-docs' class="fold-docs">
+<span class="md-text">		ShiftNByUint - shifting an N bit value by a uint</span>
+
+</span></div><div class="anchor value-res" id="name-Shift8ByUint16">	<input type='checkbox' class="fold" id="Shift8ByUint16-fold-content"><label for="Shift8ByUint16-fold-content"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift8ByUint16.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-28">Shift8ByUint16</a> = 7</label><span id='Shift8ByUint16-fold-content-docs' class="fold-docs">
+<span class="md-text">		ShiftNByUint16 - shifting an N bit value by a uint16</span>
+
+</span></div><div class="anchor value-res" id="name-Shift8ByUint32">	<input type='checkbox' class="fold" id="Shift8ByUint32-fold-content"><label for="Shift8ByUint32-fold-content"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift8ByUint32.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-34">Shift8ByUint32</a> = 7</label><span id='Shift8ByUint32-fold-content-docs' class="fold-docs">
+<span class="md-text">		ShiftNByUint32 - shifting an N bit value by a uint32</span>
+
+</span></div><div class="anchor value-res" id="name-Shift8ByUint64">	<input type='checkbox' class="fold" id="Shift8ByUint64-fold-content"><label for="Shift8ByUint64-fold-content"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift8ByUint64.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-40">Shift8ByUint64</a> = 7</label><span id='Shift8ByUint64-fold-content-docs' class="fold-docs">
+<span class="md-text">		ShiftNByUint64 - shifting an N bit value by a uint64</span>
+
+</span></div><div class="anchor value-res" id="name-Shift8ByUint8">	<input type='checkbox' class="fold" id="Shift8ByUint8-fold-content"><label for="Shift8ByUint8-fold-content"><a href="../../../../../use/github.com/klauspost/compress/internal/regmask..Shift8ByUint8.html">const</a> <a href="../../../../../src/github.com/klauspost/compress/internal/regmask/regmask.go.html#line-22">Shift8ByUint8</a> = 7</label><span id='Shift8ByUint8-fold-content-docs' class="fold-docs">
+<span class="md-text">		ShiftNByUint8 - shifting an N bit value by a uint8</span>
+
+</span></div></div></code></pre><pre id="footer">
+<table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
+<td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)
+<b>Golds</b> is a <a href="https://go101.org">Go 101</a> project developed by <a href="https://tapirgames.com">Tapir Liu</a>.
+PR and bug reports are welcome and can be submitted to <a href="https://github.com/go101/golds">the issue list</a>.
+Please follow <a href="https://twitter.com/zigo_101">@zigo_101</a> (reachable from the left QR code) to get the latest news of <b>Golds</b>.</td></tr></table></pre>

@@ -11,7 +11,7 @@
 
 <pre><code><span style="font-size:x-large;">var <b><a href="../../pkg/encoding/binary.html">encoding/binary</a>.<a href="../../src/encoding/binary/binary.go.html#line-61">LittleEndian</a></b></span>
 
-<span class="title">351 uses</span>
+<span class="title">352 uses</span>
 
 	encoding/binary (current package)
 		<a href="../../src/encoding/binary/binary.go.html#line-61">binary.go#L61</a>: var <b>LittleEndian</b> littleEndian
@@ -243,6 +243,7 @@
 		<a href="../../src/github.com/gotd/td/session/tdesktop/file.go.html#line-105">file.go#L105</a>: 	v := binary.<b>LittleEndian</b>.Uint32(version[:])
 		<a href="../../src/github.com/gotd/td/session/tdesktop/file.go.html#line-133" class="path-duplicate">file.go</a><a href="../../src/github.com/gotd/td/session/tdesktop/file.go.html#line-133">#L133</a>: 	binary.<b>LittleEndian</b>.PutUint32(packedLength[:], uint32(len(data)))
 		<a href="../../src/github.com/gotd/td/session/tdesktop/key_data.go.html#line-35">key_data.go#L35</a>: 	key, _, err := readArray(keyInnerData, binary.<b>LittleEndian</b>)
+		<a href="../../src/github.com/gotd/td/session/tdesktop/version.go.html#line-53">version.go#L53</a>: 	return AppVersion(binary.<b>LittleEndian</b>.Uint32(header[4:])), true, nil
 
 	<a href="../../pkg/github.com/gotd/td/telegram/dcs.html">github.com/gotd/td/telegram/dcs</a>
 		<a href="../../src/github.com/gotd/td/telegram/dcs/http.go.html#line-180">http.go#L180</a>: 		code := int32(binary.<b>LittleEndian</b>.Uint32(body))
@@ -255,14 +256,14 @@
 
 	<a href="../../pkg/github.com/klauspost/compress/zstd.html">github.com/klauspost/compress/zstd</a>
 		<a href="../../src/github.com/klauspost/compress/zstd/decodeheader.go.html#line-126">decodeheader.go#L126</a>: 		h.SkippableSize = binary.<b>LittleEndian</b>.Uint32(in)
-		<a href="../../src/github.com/klauspost/compress/zstd/decoder.go.html#line-458">decoder.go#L458</a>: 		binary.<b>LittleEndian</b>.PutUint32(tmp[:], uint32(xxhash.Sum64(next.b)))
-		<a href="../../src/github.com/klauspost/compress/zstd/decoder.go.html#line-918" class="path-duplicate">decoder.go</a><a href="../../src/github.com/klauspost/compress/zstd/decoder.go.html#line-918">#L918</a>: 					dec.checkCRC = binary.<b>LittleEndian</b>.Uint32(crc)
+		<a href="../../src/github.com/klauspost/compress/zstd/decoder.go.html#line-495">decoder.go#L495</a>: 		binary.<b>LittleEndian</b>.PutUint32(tmp[:], uint32(xxhash.Sum64(next.b)))
+		<a href="../../src/github.com/klauspost/compress/zstd/decoder.go.html#line-955" class="path-duplicate">decoder.go</a><a href="../../src/github.com/klauspost/compress/zstd/decoder.go.html#line-955">#L955</a>: 					dec.checkCRC = binary.<b>LittleEndian</b>.Uint32(crc)
 		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-84">dict.go#L84</a>: 	d.id = binary.<b>LittleEndian</b>.Uint32(b[4:8])
-		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-549" class="path-duplicate">dict.go</a><a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-549">#L549</a>: 	out.Write(binary.<b>LittleEndian</b>.AppendUint32(nil, o.ID))
-		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-560" class="path-duplicate">dict.go</a><a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-560">#L560</a>: 	out.Write(binary.<b>LittleEndian</b>.AppendUint32(nil, uint32(o.Offsets[0])))
-		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-561" class="path-duplicate">dict.go</a><a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-561">#L561</a>: 	out.Write(binary.<b>LittleEndian</b>.AppendUint32(nil, uint32(o.Offsets[1])))
-		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-562" class="path-duplicate">dict.go</a><a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-562">#L562</a>: 	out.Write(binary.<b>LittleEndian</b>.AppendUint32(nil, uint32(o.Offsets[2])))
-		<a href="../../src/github.com/klauspost/compress/zstd/framedec.go.html#line-305">framedec.go#L305</a>: 	want := binary.<b>LittleEndian</b>.Uint32(buf[:4])
+		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-552" class="path-duplicate">dict.go</a><a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-552">#L552</a>: 	out.Write(binary.<b>LittleEndian</b>.AppendUint32(nil, o.ID))
+		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-563" class="path-duplicate">dict.go</a><a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-563">#L563</a>: 	out.Write(binary.<b>LittleEndian</b>.AppendUint32(nil, uint32(o.Offsets[0])))
+		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-564" class="path-duplicate">dict.go</a><a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-564">#L564</a>: 	out.Write(binary.<b>LittleEndian</b>.AppendUint32(nil, uint32(o.Offsets[1])))
+		<a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-565" class="path-duplicate">dict.go</a><a href="../../src/github.com/klauspost/compress/zstd/dict.go.html#line-565">#L565</a>: 	out.Write(binary.<b>LittleEndian</b>.AppendUint32(nil, uint32(o.Offsets[2])))
+		<a href="../../src/github.com/klauspost/compress/zstd/framedec.go.html#line-308">framedec.go#L308</a>: 	want := binary.<b>LittleEndian</b>.Uint32(buf[:4])
 		<a href="../../src/github.com/klauspost/compress/zstd/frameenc.go.html#line-44">frameenc.go#L44</a>: 			binary.<b>LittleEndian</b>.PutUint16(tmp[:2], uint16(f.DictID))
 		<a href="../../src/github.com/klauspost/compress/zstd/frameenc.go.html#line-48" class="path-duplicate">frameenc.go</a><a href="../../src/github.com/klauspost/compress/zstd/frameenc.go.html#line-48">#L48</a>: 			binary.<b>LittleEndian</b>.PutUint32(tmp[:4], f.DictID)
 		<a href="../../src/github.com/klauspost/compress/zstd/fse_decoder.go.html#line-200">fse_decoder.go#L200</a>: 	fatalErr(binary.Read(r, binary.<b>LittleEndian</b>, &amp;s.dt))
@@ -274,9 +275,9 @@
 		<a href="../../src/github.com/klauspost/compress/zstd/fse_decoder.go.html#line-206" class="path-duplicate">fse_decoder.go</a><a href="../../src/github.com/klauspost/compress/zstd/fse_decoder.go.html#line-206">#L206</a>: 	fatalErr(binary.Read(r, binary.<b>LittleEndian</b>, &amp;s.preDefined))
 
 	<a href="../../pkg/github.com/klauspost/compress/zstd/internal/xxhash.html">github.com/klauspost/compress/zstd/internal/xxhash</a>
-		<a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-197">xxhash.go#L197</a>: 	binary.<b>LittleEndian</b>.PutUint64(a[:], x)
-		<a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-206" class="path-duplicate">xxhash.go</a><a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-206">#L206</a>: func u64(b []byte) uint64 { return binary.<b>LittleEndian</b>.Uint64(b) }
-		<a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-207" class="path-duplicate">xxhash.go</a><a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-207">#L207</a>: func u32(b []byte) uint32 { return binary.<b>LittleEndian</b>.Uint32(b) }
+		<a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-209">xxhash.go#L209</a>: 	binary.<b>LittleEndian</b>.PutUint64(a[:], x)
+		<a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-218" class="path-duplicate">xxhash.go</a><a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-218">#L218</a>: func u64(b []byte) uint64 { return binary.<b>LittleEndian</b>.Uint64(b) }
+		<a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-219" class="path-duplicate">xxhash.go</a><a href="../../src/github.com/klauspost/compress/zstd/internal/xxhash/xxhash.go.html#line-219">#L219</a>: func u32(b []byte) uint32 { return binary.<b>LittleEndian</b>.Uint32(b) }
 
 	<a href="../../pkg/github.com/refraction-networking/utls.html">github.com/refraction-networking/utls</a>
 		<a href="../../src/github.com/refraction-networking/utls/u_parrots.go.html#line-2814">u_parrots.go#L2814</a>: 		uconn.greaseSeed[i] = binary.<b>LittleEndian</b>.Uint16(grease_bytes[2*i : 2*i+2])

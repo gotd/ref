@@ -49,14 +49,35 @@ input[id=r29]:checked ~pre label[for=r29],
 input[id=r30]:checked ~pre label[for=r30],
 input[id=r31]:checked ~pre label[for=r31],
 input[id=r32]:checked ~pre label[for=r32],
-input[id=r33]:checked ~pre label[for=r33]
+input[id=r33]:checked ~pre label[for=r33],
+input[id=r34]:checked ~pre label[for=r34],
+input[id=r35]:checked ~pre label[for=r35],
+input[id=r36]:checked ~pre label[for=r36],
+input[id=r37]:checked ~pre label[for=r37],
+input[id=r38]:checked ~pre label[for=r38],
+input[id=r39]:checked ~pre label[for=r39],
+input[id=r40]:checked ~pre label[for=r40],
+input[id=r41]:checked ~pre label[for=r41],
+input[id=r42]:checked ~pre label[for=r42],
+input[id=r43]:checked ~pre label[for=r43],
+input[id=r44]:checked ~pre label[for=r44],
+input[id=r45]:checked ~pre label[for=r45],
+input[id=r46]:checked ~pre label[for=r46],
+input[id=r47]:checked ~pre label[for=r47],
+input[id=r48]:checked ~pre label[for=r48],
+input[id=r49]:checked ~pre label[for=r49]
 {background: #226; color: #ff8;}
 input[id=i0]:checked ~pre .i0,
 input[id=i1]:checked ~pre .i1,
 input[id=i2]:checked ~pre .i2,
 input[id=i3]:checked ~pre .i3,
 input[id=i4]:checked ~pre .i4,
-input[id=i5]:checked ~pre .i5
+input[id=i5]:checked ~pre .i5,
+input[id=i6]:checked ~pre .i6,
+input[id=i7]:checked ~pre .i7,
+input[id=i8]:checked ~pre .i8,
+input[id=i9]:checked ~pre .i9,
+input[id=i10]:checked ~pre .i10
 {background: brown; color: #eed;}
 </style><input id="r0" type="radio" name="g"/>
 <input id="r1" type="radio" name="g"/>
@@ -92,118 +113,206 @@ input[id=i5]:checked ~pre .i5
 <input id="r31" type="radio" name="g"/>
 <input id="r32" type="radio" name="g"/>
 <input id="r33" type="radio" name="g"/>
+<input id="r34" type="radio" name="g"/>
+<input id="r35" type="radio" name="g"/>
+<input id="r36" type="radio" name="g"/>
+<input id="r37" type="radio" name="g"/>
+<input id="r38" type="radio" name="g"/>
+<input id="r39" type="radio" name="g"/>
+<input id="r40" type="radio" name="g"/>
+<input id="r41" type="radio" name="g"/>
+<input id="r42" type="radio" name="g"/>
+<input id="r43" type="radio" name="g"/>
+<input id="r44" type="radio" name="g"/>
+<input id="r45" type="radio" name="g"/>
+<input id="r46" type="radio" name="g"/>
+<input id="r47" type="radio" name="g"/>
+<input id="r48" type="radio" name="g"/>
+<input id="r49" type="radio" name="g"/>
 <input id="i0" type="radio" name="i"/>
 <input id="i1" type="radio" name="i"/>
 <input id="i2" type="radio" name="i"/>
 <input id="i3" type="radio" name="i"/>
 <input id="i4" type="radio" name="i"/>
 <input id="i5" type="radio" name="i"/>
+<input id="i6" type="radio" name="i"/>
+<input id="i7" type="radio" name="i"/>
+<input id="i8" type="radio" name="i"/>
+<input id="i9" type="radio" name="i"/>
+<input id="i10" type="radio" name="i"/>
 
 <pre class="line-numbers">
 <span class="codeline" id="line-1"><code><span class="keyword">package</span> downloader</code></span>
 <span class="codeline" id="line-2"><code></code></span>
 <span class="codeline" id="line-3"><code><span class="keyword">import</span> (</code></span>
 <span class="codeline" id="line-4"><code>	<label for="i0"><span class="lit-string i0">"context"</span></label></code></span>
-<span class="codeline" id="line-5"><code>	<label for="i1"><span class="lit-string i1">"net"</span></label></code></span>
-<span class="codeline" id="line-6"><code></code></span>
-<span class="codeline" id="line-7"><code>	<label for="i2"><span class="lit-string i2">"github.com/go-faster/errors"</span></label></code></span>
-<span class="codeline" id="line-8"><code></code></span>
-<span class="codeline" id="line-9"><code>	<label for="i3"><span class="lit-string i3">"github.com/gotd/td/exchange"</span></label></code></span>
-<span class="codeline" id="line-10"><code>	<label for="i4"><span class="lit-string i4">"github.com/gotd/td/tg"</span></label></code></span>
-<span class="codeline" id="line-11"><code>	<label for="i5"><span class="lit-string i5">"github.com/gotd/td/tgerr"</span></label></code></span>
-<span class="codeline" id="line-12"><code>)</code></span>
-<span class="codeline" id="line-13"><code></code></span>
-<span class="codeline" id="line-14"><code><span class="keyword">const</span> <a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-maxRetryAttempts" class="ident">maxRetryAttempts</a> = <span class="lit-number">20</span></code></span>
-<span class="codeline" id="line-15"><code></code></span>
-<span class="codeline" id="line-16"><code><span class="keyword">func</span> <label for="r0" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-retryLimitErr" class="ident">retryLimitErr</a></label>(<label for="r1" class="ident">ctx</label> <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-71" class="ident">Context</a>, <label for="r2" class="ident">op</label> <a href="../../../../../../pkg/builtin.html#name-string" class="ident">string</a>, <label for="r3" class="ident">attempts</label> <a href="../../../../../../pkg/builtin.html#name-int" class="ident">int</a>, <label for="r4" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
-<span class="codeline" id="line-17"><code>	<label for="r4" class="ident">err</label> = <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i2">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-96" class="ident">Wrapf</a>(<label for="r4" class="ident">err</label>, <span class="lit-string">"%s: retry limit reached (%d)"</span>, <label for="r2" class="ident">op</label>, <label for="r3" class="ident">attempts</label>)</code></span>
-<span class="codeline" id="line-18"><code>	<a href="metrics.go.html#line-170" class="ident">observerFrom</a>(<label for="r1" class="ident">ctx</label>).<a href="metrics.go.html#line-321" class="ident">exhausted</a>(<label for="r1" class="ident">ctx</label>, <label for="r2" class="ident">op</label>, <label for="r4" class="ident">err</label>)</code></span>
-<span class="codeline" id="line-19"><code>	<span class="keyword">return</span> <label for="r4" class="ident">err</label></code></span>
-<span class="codeline" id="line-20"><code>}</code></span>
-<span class="codeline" id="line-21"><code></code></span>
-<span class="codeline" id="line-22"><code><span class="keyword">func</span> <label for="r5" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-isCDNFingerprintErr" class="ident">isCDNFingerprintErr</a></label>(<label for="r6" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-bool" class="ident">bool</a> {</code></span>
-<span class="codeline" id="line-23"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i2">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r6" class="ident">err</label>, <a href="../../../../../../pkg/github.com/gotd/td/exchange.html" class="ident i3">exchange</a>.<a href="../../exchange/errors.go.html#line-9" class="ident">ErrKeyFingerprintNotFound</a>)</code></span>
-<span class="codeline" id="line-24"><code>}</code></span>
-<span class="codeline" id="line-25"><code></code></span>
-<span class="codeline" id="line-26"><code><span class="keyword">func</span> <label for="r7" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-isCDNMasterFallbackErr" class="ident">isCDNMasterFallbackErr</a></label>(<label for="r8" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-bool" class="ident">bool</a> {</code></span>
-<span class="codeline" id="line-27"><code>	<span class="comment">// Token invalidation requires fetching fresh redirect/token window from</span></code></span>
-<span class="codeline" id="line-28"><code><span class="comment">	// master DC.</span></code></span>
-<span class="codeline" id="line-29"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/gotd/td/tgerr.html" class="ident i5">tgerr</a>.<a href="../../tgerr/error.go.html#line-139" class="ident">Is</a>(</code></span>
-<span class="codeline" id="line-30"><code>		<label for="r8" class="ident">err</label>,</code></span>
-<span class="codeline" id="line-31"><code>		<span class="lit-string">"FILE_TOKEN_INVALID"</span>,</code></span>
-<span class="codeline" id="line-32"><code>		<span class="lit-string">"REQUEST_TOKEN_INVALID"</span>,</code></span>
-<span class="codeline" id="line-33"><code>	)</code></span>
-<span class="codeline" id="line-34"><code>}</code></span>
-<span class="codeline" id="line-35"><code></code></span>
-<span class="codeline" id="line-36"><code><span class="keyword">func</span> <label for="r9" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-isRetryableTimeout" class="ident">isRetryableTimeout</a></label>(<label for="r10" class="ident">ctx</label> <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-71" class="ident">Context</a>, <label for="r11" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-bool" class="ident">bool</a> {</code></span>
-<span class="codeline" id="line-37"><code>	<span class="keyword">if</span> <label for="r11" class="ident">err</label> == <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-38"><code>		<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-false" class="ident">false</a></code></span>
-<span class="codeline" id="line-39"><code>	}</code></span>
-<span class="codeline" id="line-40"><code>	<span class="keyword">if</span> <label for="r10" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>() != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-41"><code>		<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-false" class="ident">false</a></code></span>
-<span class="codeline" id="line-42"><code>	}</code></span>
-<span class="codeline" id="line-43"><code>	<span class="keyword">if</span> <a href="../../../../../../pkg/github.com/gotd/td/tgerr.html" class="ident i5">tgerr</a>.<a href="../../tgerr/error.go.html#line-139" class="ident">Is</a>(<label for="r11" class="ident">err</label>, <a href="../../../../../../pkg/github.com/gotd/td/tg.html" class="ident i4">tg</a>.<a href="../../tg/tl_errors_gen.go.html#line-693" class="ident">ErrTimeout</a>) || <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i2">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r11" class="ident">err</label>, <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-171" class="ident">DeadlineExceeded</a>) {</code></span>
-<span class="codeline" id="line-44"><code>		<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-true" class="ident">true</a></code></span>
-<span class="codeline" id="line-45"><code>	}</code></span>
-<span class="codeline" id="line-46"><code></code></span>
-<span class="codeline" id="line-47"><code>	<span class="keyword">var</span> <label for="r12" class="ident">netErr</label> <a href="../../../../../../pkg/net.html" class="ident i1">net</a>.<a href="../../../../../net/net.go.html#line-425" class="ident">Error</a></code></span>
-<span class="codeline" id="line-48"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i2">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-140" class="ident">As</a>(<label for="r11" class="ident">err</label>, &amp;<label for="r12" class="ident">netErr</label>) &amp;&amp; <label for="r12" class="ident">netErr</label>.<a href="../../../../../net/net.go.html#line-427" class="ident">Timeout</a>()</code></span>
-<span class="codeline" id="line-49"><code>}</code></span>
-<span class="codeline" id="line-50"><code></code></span>
-<span class="codeline" id="line-51"><code><span class="keyword">func</span> <label for="r13" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-retryRequest" class="ident">retryRequest</a></label>[<label for="r14" class="ident">T</label> <a href="../../../../../../pkg/builtin.html#name-any" class="ident">any</a>](</code></span>
-<span class="codeline" id="line-52"><code>	<label for="r15" class="ident">ctx</label> <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-71" class="ident">Context</a>,</code></span>
-<span class="codeline" id="line-53"><code>	<label for="r16" class="ident">op</label> <a href="../../../../../../pkg/builtin.html#name-string" class="ident">string</a>,</code></span>
-<span class="codeline" id="line-54"><code>	<label for="r17" class="ident">onRetry</label> <span class="keyword">func</span>(<label for="r18" class="ident">attempt</label> <a href="../../../../../../pkg/builtin.html#name-int" class="ident">int</a>, <label for="r19" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>),</code></span>
-<span class="codeline" id="line-55"><code>	<label for="r20" class="ident">fn</label> <span class="keyword">func</span>() (<label for="r14" class="ident">T</label>, <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>),</code></span>
-<span class="codeline" id="line-56"><code>) (<label for="r21" class="ident">_</label> <label for="r14" class="ident">T</label>, <label for="r22" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) {</code></span>
-<span class="codeline" id="line-57"><code>	<span class="keyword">var</span> <label for="r23" class="ident">zero</label> <label for="r14" class="ident">T</label></code></span>
-<span class="codeline" id="line-58"><code>	<label for="r24" class="ident">timeoutRetries</label> := <span class="lit-number">0</span></code></span>
-<span class="codeline" id="line-59"><code>	<label for="r25" class="ident">retryAttempt</label> := <span class="lit-number">0</span></code></span>
-<span class="codeline" id="line-60"><code>	<span class="keyword">for</span> {</code></span>
-<span class="codeline" id="line-61"><code>		<span class="keyword">if</span> <label for="r26" class="ident">err</label> := <label for="r15" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>(); <label for="r26" class="ident">err</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-62"><code>			<span class="keyword">return</span> <label for="r23" class="ident">zero</label>, <label for="r26" class="ident">err</label></code></span>
-<span class="codeline" id="line-63"><code>		}</code></span>
-<span class="codeline" id="line-64"><code></code></span>
-<span class="codeline" id="line-65"><code>		<label for="r27" class="ident">result</label>, <label for="r28" class="ident">err</label> := <label for="r20" class="ident">fn</label>()</code></span>
-<span class="codeline" id="line-66"><code>		<span class="keyword">if</span> <label for="r29" class="ident">_</label>, <label for="r30" class="ident">ok</label> := <a href="../../../../../../pkg/github.com/gotd/td/tgerr.html" class="ident i5">tgerr</a>.<a href="../../tgerr/flood_wait.go.html#line-24" class="ident">AsFloodWait</a>(<label for="r28" class="ident">err</label>); <label for="r30" class="ident">ok</label> {</code></span>
-<span class="codeline" id="line-67"><code>			<span class="comment">// Let Scheduler of the request shrink its window before sleeping,</span></code></span>
-<span class="codeline" id="line-68"><code><span class="comment">			// as the request is retried here while still holding its slot.</span></code></span>
-<span class="codeline" id="line-69"><code>			<a href="scheduler.go.html#line-224" class="ident">reportBackoff</a>(<label for="r15" class="ident">ctx</label>, <label for="r28" class="ident">err</label>)</code></span>
-<span class="codeline" id="line-70"><code>		}</code></span>
-<span class="codeline" id="line-71"><code>		<span class="keyword">if</span> <label for="r31" class="ident">flood</label>, <label for="r32" class="ident">waitErr</label> := <a href="../../../../../../pkg/github.com/gotd/td/tgerr.html" class="ident i5">tgerr</a>.<a href="../../tgerr/flood_wait.go.html#line-57" class="ident">FloodWait</a>(<label for="r15" class="ident">ctx</label>, <label for="r28" class="ident">err</label>); <label for="r32" class="ident">waitErr</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-72"><code>			<span class="keyword">if</span> <label for="r31" class="ident">flood</label> {</code></span>
-<span class="codeline" id="line-73"><code>				<span class="comment">// FloodWait helper already slept required amount.</span></code></span>
-<span class="codeline" id="line-74"><code>				<span class="keyword">if</span> <label for="r33" class="ident">ctxErr</label> := <label for="r15" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>(); <label for="r33" class="ident">ctxErr</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-75"><code>					<span class="keyword">return</span> <label for="r23" class="ident">zero</label>, <label for="r33" class="ident">ctxErr</label></code></span>
-<span class="codeline" id="line-76"><code>				}</code></span>
-<span class="codeline" id="line-77"><code>				<label for="r25" class="ident">retryAttempt</label>++</code></span>
-<span class="codeline" id="line-78"><code>				<span class="keyword">if</span> <label for="r17" class="ident">onRetry</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-79"><code>					<label for="r17" class="ident">onRetry</label>(<label for="r25" class="ident">retryAttempt</label>, <label for="r32" class="ident">waitErr</label>)</code></span>
-<span class="codeline" id="line-80"><code>				}</code></span>
-<span class="codeline" id="line-81"><code>				<span class="keyword">continue</span></code></span>
-<span class="codeline" id="line-82"><code>			}</code></span>
-<span class="codeline" id="line-83"><code>			<span class="keyword">if</span> <a href="#line-36" class="ident">isRetryableTimeout</a>(<label for="r15" class="ident">ctx</label>, <label for="r32" class="ident">waitErr</label>) {</code></span>
-<span class="codeline" id="line-84"><code>				<span class="comment">// Timeout can happen on unstable proxy links; retry with bounded</span></code></span>
-<span class="codeline" id="line-85"><code><span class="comment">				// attempts to avoid infinite tight loops.</span></code></span>
-<span class="codeline" id="line-86"><code>				<label for="r24" class="ident">timeoutRetries</label>++</code></span>
-<span class="codeline" id="line-87"><code>				<span class="keyword">if</span> <label for="r24" class="ident">timeoutRetries</label> &gt;= <a href="#line-14" class="ident">maxRetryAttempts</a> {</code></span>
-<span class="codeline" id="line-88"><code>					<span class="comment">// Not retried: the error is reported by release of the</span></code></span>
-<span class="codeline" id="line-89"><code><span class="comment">					// request, so it is not reported here.</span></code></span>
-<span class="codeline" id="line-90"><code>					<span class="keyword">return</span> <label for="r23" class="ident">zero</label>, <a href="#line-16" class="ident">retryLimitErr</a>(<label for="r15" class="ident">ctx</label>, <label for="r16" class="ident">op</label>, <label for="r24" class="ident">timeoutRetries</label>, <label for="r32" class="ident">waitErr</label>)</code></span>
-<span class="codeline" id="line-91"><code>				}</code></span>
-<span class="codeline" id="line-92"><code>				<a href="scheduler.go.html#line-224" class="ident">reportBackoff</a>(<label for="r15" class="ident">ctx</label>, <label for="r32" class="ident">waitErr</label>)</code></span>
-<span class="codeline" id="line-93"><code>				<label for="r25" class="ident">retryAttempt</label>++</code></span>
-<span class="codeline" id="line-94"><code>				<span class="keyword">if</span> <label for="r17" class="ident">onRetry</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
-<span class="codeline" id="line-95"><code>					<label for="r17" class="ident">onRetry</label>(<label for="r25" class="ident">retryAttempt</label>, <label for="r32" class="ident">waitErr</label>)</code></span>
-<span class="codeline" id="line-96"><code>				}</code></span>
-<span class="codeline" id="line-97"><code>				<span class="keyword">continue</span></code></span>
-<span class="codeline" id="line-98"><code>			}</code></span>
-<span class="codeline" id="line-99"><code>			<span class="keyword">return</span> <label for="r23" class="ident">zero</label>, <label for="r32" class="ident">waitErr</label></code></span>
-<span class="codeline" id="line-100"><code>		}</code></span>
-<span class="codeline" id="line-101"><code></code></span>
-<span class="codeline" id="line-102"><code>		<span class="keyword">return</span> <label for="r27" class="ident">result</label>, <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
-<span class="codeline" id="line-103"><code>	}</code></span>
-<span class="codeline" id="line-104"><code>}</code></span>
+<span class="codeline" id="line-5"><code>	<label for="i1"><span class="lit-string i1">"io"</span></label></code></span>
+<span class="codeline" id="line-6"><code>	<label for="i2"><span class="lit-string i2">"net"</span></label></code></span>
+<span class="codeline" id="line-7"><code>	<label for="i3"><span class="lit-string i3">"syscall"</span></label></code></span>
+<span class="codeline" id="line-8"><code>	<label for="i4"><span class="lit-string i4">"time"</span></label></code></span>
+<span class="codeline" id="line-9"><code></code></span>
+<span class="codeline" id="line-10"><code>	<label for="i5"><span class="lit-string i5">"github.com/go-faster/errors"</span></label></code></span>
+<span class="codeline" id="line-11"><code></code></span>
+<span class="codeline" id="line-12"><code>	<label for="i6"><span class="lit-string i6">"github.com/gotd/td/exchange"</span></label></code></span>
+<span class="codeline" id="line-13"><code>	<label for="i7"><span class="lit-string i7">"github.com/gotd/td/pool"</span></label></code></span>
+<span class="codeline" id="line-14"><code>	<label for="i8"><span class="lit-string i8">"github.com/gotd/td/rpc"</span></label></code></span>
+<span class="codeline" id="line-15"><code>	<label for="i9"><span class="lit-string i9">"github.com/gotd/td/tg"</span></label></code></span>
+<span class="codeline" id="line-16"><code>	<label for="i10"><span class="lit-string i10">"github.com/gotd/td/tgerr"</span></label></code></span>
+<span class="codeline" id="line-17"><code>)</code></span>
+<span class="codeline" id="line-18"><code></code></span>
+<span class="codeline" id="line-19"><code><span class="keyword">const</span> <a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-maxRetryAttempts" class="ident">maxRetryAttempts</a> = <span class="lit-number">20</span></code></span>
+<span class="codeline" id="line-20"><code></code></span>
+<span class="codeline" id="line-21"><code><span class="keyword">func</span> <label for="r0" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-retryLimitErr" class="ident">retryLimitErr</a></label>(<label for="r1" class="ident">ctx</label> <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-71" class="ident">Context</a>, <label for="r2" class="ident">op</label> <a href="../../../../../../pkg/builtin.html#name-string" class="ident">string</a>, <label for="r3" class="ident">attempts</label> <a href="../../../../../../pkg/builtin.html#name-int" class="ident">int</a>, <label for="r4" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
+<span class="codeline" id="line-22"><code>	<label for="r4" class="ident">err</label> = <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-96" class="ident">Wrapf</a>(<label for="r4" class="ident">err</label>, <span class="lit-string">"%s: retry limit reached (%d)"</span>, <label for="r2" class="ident">op</label>, <label for="r3" class="ident">attempts</label>)</code></span>
+<span class="codeline" id="line-23"><code>	<a href="metrics.go.html#line-171" class="ident">observerFrom</a>(<label for="r1" class="ident">ctx</label>).<a href="metrics.go.html#line-325" class="ident">exhausted</a>(<label for="r1" class="ident">ctx</label>, <label for="r2" class="ident">op</label>, <label for="r4" class="ident">err</label>)</code></span>
+<span class="codeline" id="line-24"><code>	<span class="keyword">return</span> <label for="r4" class="ident">err</label></code></span>
+<span class="codeline" id="line-25"><code>}</code></span>
+<span class="codeline" id="line-26"><code></code></span>
+<span class="codeline" id="line-27"><code><span class="keyword">func</span> <label for="r5" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-isCDNFingerprintErr" class="ident">isCDNFingerprintErr</a></label>(<label for="r6" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-bool" class="ident">bool</a> {</code></span>
+<span class="codeline" id="line-28"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r6" class="ident">err</label>, <a href="../../../../../../pkg/github.com/gotd/td/exchange.html" class="ident i6">exchange</a>.<a href="../../exchange/errors.go.html#line-9" class="ident">ErrKeyFingerprintNotFound</a>)</code></span>
+<span class="codeline" id="line-29"><code>}</code></span>
+<span class="codeline" id="line-30"><code></code></span>
+<span class="codeline" id="line-31"><code><span class="keyword">func</span> <label for="r7" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-isCDNMasterFallbackErr" class="ident">isCDNMasterFallbackErr</a></label>(<label for="r8" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-bool" class="ident">bool</a> {</code></span>
+<span class="codeline" id="line-32"><code>	<span class="comment">// Token invalidation requires fetching fresh redirect/token window from</span></code></span>
+<span class="codeline" id="line-33"><code><span class="comment">	// master DC.</span></code></span>
+<span class="codeline" id="line-34"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/gotd/td/tgerr.html" class="ident i10">tgerr</a>.<a href="../../tgerr/error.go.html#line-139" class="ident">Is</a>(</code></span>
+<span class="codeline" id="line-35"><code>		<label for="r8" class="ident">err</label>,</code></span>
+<span class="codeline" id="line-36"><code>		<span class="lit-string">"FILE_TOKEN_INVALID"</span>,</code></span>
+<span class="codeline" id="line-37"><code>		<span class="lit-string">"REQUEST_TOKEN_INVALID"</span>,</code></span>
+<span class="codeline" id="line-38"><code>	)</code></span>
+<span class="codeline" id="line-39"><code>}</code></span>
+<span class="codeline" id="line-40"><code></code></span>
+<span class="codeline" id="line-41"><code><span class="keyword">func</span> <label for="r9" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-isRetryableTimeout" class="ident">isRetryableTimeout</a></label>(<label for="r10" class="ident">ctx</label> <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-71" class="ident">Context</a>, <label for="r11" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-bool" class="ident">bool</a> {</code></span>
+<span class="codeline" id="line-42"><code>	<span class="keyword">if</span> <label for="r11" class="ident">err</label> == <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-43"><code>		<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-false" class="ident">false</a></code></span>
+<span class="codeline" id="line-44"><code>	}</code></span>
+<span class="codeline" id="line-45"><code>	<span class="keyword">if</span> <label for="r10" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>() != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-46"><code>		<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-false" class="ident">false</a></code></span>
+<span class="codeline" id="line-47"><code>	}</code></span>
+<span class="codeline" id="line-48"><code>	<span class="keyword">if</span> <a href="../../../../../../pkg/github.com/gotd/td/tgerr.html" class="ident i10">tgerr</a>.<a href="../../tgerr/error.go.html#line-139" class="ident">Is</a>(<label for="r11" class="ident">err</label>, <a href="../../../../../../pkg/github.com/gotd/td/tg.html" class="ident i9">tg</a>.<a href="../../tg/tl_errors_gen.go.html#line-693" class="ident">ErrTimeout</a>) || <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r11" class="ident">err</label>, <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-171" class="ident">DeadlineExceeded</a>) {</code></span>
+<span class="codeline" id="line-49"><code>		<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-true" class="ident">true</a></code></span>
+<span class="codeline" id="line-50"><code>	}</code></span>
+<span class="codeline" id="line-51"><code></code></span>
+<span class="codeline" id="line-52"><code>	<span class="keyword">var</span> <label for="r12" class="ident">netErr</label> <a href="../../../../../../pkg/net.html" class="ident i2">net</a>.<a href="../../../../../net/net.go.html#line-425" class="ident">Error</a></code></span>
+<span class="codeline" id="line-53"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-140" class="ident">As</a>(<label for="r11" class="ident">err</label>, &amp;<label for="r12" class="ident">netErr</label>) &amp;&amp; <label for="r12" class="ident">netErr</label>.<a href="../../../../../net/net.go.html#line-427" class="ident">Timeout</a>()</code></span>
+<span class="codeline" id="line-54"><code>}</code></span>
+<span class="codeline" id="line-55"><code></code></span>
+<span class="codeline" id="line-56"><code><span class="comment">// isConnError reports whether err is a connection closed under a request,</span></code></span>
+<span class="codeline" id="line-57"><code><span class="comment">// before or after the server acknowledged it (rpc.ErrResultLost):</span></code></span>
+<span class="codeline" id="line-58"><code><span class="comment">// by the server (media servers close connections of an account under</span></code></span>
+<span class="codeline" id="line-59"><code><span class="comment">// sustained load), by the network, or by the pool. The request got no</span></code></span>
+<span class="codeline" id="line-60"><code><span class="comment">// answer; part requests are idempotent, so it is sent again, on another</span></code></span>
+<span class="codeline" id="line-61"><code><span class="comment">// connection of the pool.</span></code></span>
+<span class="codeline" id="line-62"><code><span class="keyword">func</span> <label for="r13" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-isConnError" class="ident">isConnError</a></label>(<label for="r14" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-bool" class="ident">bool</a> {</code></span>
+<span class="codeline" id="line-63"><code>	<span class="keyword">if</span> <label for="r14" class="ident">err</label> == <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-64"><code>		<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-false" class="ident">false</a></code></span>
+<span class="codeline" id="line-65"><code>	}</code></span>
+<span class="codeline" id="line-66"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/syscall.html" class="ident i3">syscall</a>.<a href="../../../../../syscall/zerrors_linux_amd64.go.html#line-1287" class="ident">EPIPE</a>) ||</code></span>
+<span class="codeline" id="line-67"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/syscall.html" class="ident i3">syscall</a>.<a href="../../../../../syscall/zerrors_linux_amd64.go.html#line-1205" class="ident">ECONNRESET</a>) ||</code></span>
+<span class="codeline" id="line-68"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/syscall.html" class="ident i3">syscall</a>.<a href="../../../../../syscall/zerrors_linux_amd64.go.html#line-1203" class="ident">ECONNABORTED</a>) ||</code></span>
+<span class="codeline" id="line-69"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/io.html" class="ident i1">io</a>.<a href="../../../../../io/io.go.html#line-44" class="ident">EOF</a>) ||</code></span>
+<span class="codeline" id="line-70"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/io.html" class="ident i1">io</a>.<a href="../../../../../io/io.go.html#line-48" class="ident">ErrUnexpectedEOF</a>) ||</code></span>
+<span class="codeline" id="line-71"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/net.html" class="ident i2">net</a>.<a href="../../../../../net/net.go.html#line-748" class="ident">ErrClosed</a>) ||</code></span>
+<span class="codeline" id="line-72"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/github.com/gotd/td/pool.html" class="ident i7">pool</a>.<a href="../../pool/pool_conn.go.html#line-15" class="ident">ErrConnDead</a>) ||</code></span>
+<span class="codeline" id="line-73"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/github.com/gotd/td/rpc.html" class="ident i8">rpc</a>.<a href="../../rpc/errors.go.html#line-30" class="ident">ErrEngineClosed</a>) ||</code></span>
+<span class="codeline" id="line-74"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i5">errors</a>.<a href="../../../../go-faster/errors/wrap.go.html#line-120" class="ident">Is</a>(<label for="r14" class="ident">err</label>, <a href="../../../../../../pkg/github.com/gotd/td/rpc.html" class="ident i8">rpc</a>.<a href="../../rpc/errors.go.html#line-38" class="ident">ErrResultLost</a>)</code></span>
+<span class="codeline" id="line-75"><code>}</code></span>
+<span class="codeline" id="line-76"><code></code></span>
+<span class="codeline" id="line-77"><code><span class="comment">// isRetryable reports whether a part request that failed with err is sent</span></code></span>
+<span class="codeline" id="line-78"><code><span class="comment">// again: a timeout or a closed connection, while ctx is alive.</span></code></span>
+<span class="codeline" id="line-79"><code><span class="keyword">func</span> <label for="r15" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-isRetryable" class="ident">isRetryable</a></label>(<label for="r16" class="ident">ctx</label> <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-71" class="ident">Context</a>, <label for="r17" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-bool" class="ident">bool</a> {</code></span>
+<span class="codeline" id="line-80"><code>	<span class="keyword">return</span> <a href="#line-41" class="ident">isRetryableTimeout</a>(<label for="r16" class="ident">ctx</label>, <label for="r17" class="ident">err</label>) || (<label for="r16" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>() == <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> &amp;&amp; <a href="#line-62" class="ident">isConnError</a>(<label for="r17" class="ident">err</label>))</code></span>
+<span class="codeline" id="line-81"><code>}</code></span>
+<span class="codeline" id="line-82"><code></code></span>
+<span class="codeline" id="line-83"><code><span class="comment">// connRetryPause is the pause before the attempt-th resend after a closed</span></code></span>
+<span class="codeline" id="line-84"><code><span class="comment">// connection: 100 ms doubling up to 2 s, so that a lost network is not</span></code></span>
+<span class="codeline" id="line-85"><code><span class="comment">// hammered while the pool reconnects.</span></code></span>
+<span class="codeline" id="line-86"><code><span class="keyword">var</span> <a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-connRetryPause" class="ident">connRetryPause</a> = <a href="#line-88" class="ident">defaultConnRetryPause</a></code></span>
+<span class="codeline" id="line-87"><code></code></span>
+<span class="codeline" id="line-88"><code><span class="keyword">func</span> <label for="r18" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-defaultConnRetryPause" class="ident">defaultConnRetryPause</a></label>(<label for="r19" class="ident">attempt</label> <a href="../../../../../../pkg/builtin.html#name-int" class="ident">int</a>) <a href="../../../../../../pkg/time.html" class="ident i4">time</a>.<a href="../../../../../time/time.go.html#line-915" class="ident">Duration</a> {</code></span>
+<span class="codeline" id="line-89"><code>	<label for="r20" class="ident">d</label> := <span class="lit-number">100</span> * <a href="../../../../../../pkg/time.html" class="ident i4">time</a>.<a href="../../../../../time/time.go.html#line-937" class="ident">Millisecond</a></code></span>
+<span class="codeline" id="line-90"><code>	<span class="keyword">for</span> <label for="r21" class="ident">i</label> := <span class="lit-number">1</span>; <label for="r21" class="ident">i</label> &lt; <label for="r19" class="ident">attempt</label> &amp;&amp; <label for="r20" class="ident">d</label> &lt; <span class="lit-number">2</span>*<a href="../../../../../../pkg/time.html" class="ident i4">time</a>.<a href="../../../../../time/time.go.html#line-938" class="ident">Second</a>; <label for="r21" class="ident">i</label>++ {</code></span>
+<span class="codeline" id="line-91"><code>		<label for="r20" class="ident">d</label> *= <span class="lit-number">2</span></code></span>
+<span class="codeline" id="line-92"><code>	}</code></span>
+<span class="codeline" id="line-93"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-min" class="ident">min</a>(<label for="r20" class="ident">d</label>, <span class="lit-number">2</span>*<a href="../../../../../../pkg/time.html" class="ident i4">time</a>.<a href="../../../../../time/time.go.html#line-938" class="ident">Second</a>)</code></span>
+<span class="codeline" id="line-94"><code>}</code></span>
+<span class="codeline" id="line-95"><code></code></span>
+<span class="codeline" id="line-96"><code><span class="comment">// retryConn waits before resending a request after a closed connection, or</span></code></span>
+<span class="codeline" id="line-97"><code><span class="comment">// returns an error after maxRetryAttempts in a row.</span></code></span>
+<span class="codeline" id="line-98"><code><span class="keyword">func</span> <label for="r22" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-retryConn" class="ident">retryConn</a></label>(<label for="r23" class="ident">ctx</label> <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-71" class="ident">Context</a>, <label for="r24" class="ident">op</label> <a href="../../../../../../pkg/builtin.html#name-string" class="ident">string</a>, <label for="r25" class="ident">attempt</label> <a href="../../../../../../pkg/builtin.html#name-int" class="ident">int</a>, <label for="r26" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a> {</code></span>
+<span class="codeline" id="line-99"><code>	<span class="keyword">if</span> <label for="r25" class="ident">attempt</label> &gt;= <a href="#line-19" class="ident">maxRetryAttempts</a> {</code></span>
+<span class="codeline" id="line-100"><code>		<span class="keyword">return</span> <a href="#line-21" class="ident">retryLimitErr</a>(<label for="r23" class="ident">ctx</label>, <label for="r24" class="ident">op</label>, <label for="r25" class="ident">attempt</label>, <label for="r26" class="ident">err</label>)</code></span>
+<span class="codeline" id="line-101"><code>	}</code></span>
+<span class="codeline" id="line-102"><code>	<label for="r27" class="ident">t</label> := <a href="../../../../../../pkg/time.html" class="ident i4">time</a>.<a href="../../../../../time/sleep.go.html#line-143" class="ident">NewTimer</a>(<a href="#line-86" class="ident">connRetryPause</a>(<label for="r25" class="ident">attempt</label>))</code></span>
+<span class="codeline" id="line-103"><code>	<span class="keyword">defer</span> <label for="r27" class="ident">t</label>.<a href="../../../../../time/sleep.go.html#line-113" class="ident">Stop</a>()</code></span>
+<span class="codeline" id="line-104"><code>	<a href="../../../../../runtime/select.go.html#line-122"><span class="keyword">select</span></a> {</code></span>
+<span class="codeline" id="line-105"><code>	<span class="keyword">case</span> <a href="../../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r23" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-108" class="ident">Done</a>():</code></span>
+<span class="codeline" id="line-106"><code>		<span class="keyword">return</span> <label for="r23" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>()</code></span>
+<span class="codeline" id="line-107"><code>	<span class="keyword">case</span> <a href="../../../../../runtime/chan.go.html#line-508">&lt;-</a><label for="r27" class="ident">t</label>.<a href="../../../../../time/sleep.go.html#line-90" class="ident">C</a>:</code></span>
+<span class="codeline" id="line-108"><code>		<span class="keyword">return</span> <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
+<span class="codeline" id="line-109"><code>	}</code></span>
+<span class="codeline" id="line-110"><code>}</code></span>
+<span class="codeline" id="line-111"><code></code></span>
+<span class="codeline" id="line-112"><code><span class="keyword">func</span> <label for="r28" class="ident"><a href="../../../../../../pkg/github.com/gotd/td/telegram/downloader.html#name-retryRequest" class="ident">retryRequest</a></label>[<label for="r29" class="ident">T</label> <a href="../../../../../../pkg/builtin.html#name-any" class="ident">any</a>](</code></span>
+<span class="codeline" id="line-113"><code>	<label for="r30" class="ident">ctx</label> <a href="../../../../../../pkg/context.html" class="ident i0">context</a>.<a href="../../../../../context/context.go.html#line-71" class="ident">Context</a>,</code></span>
+<span class="codeline" id="line-114"><code>	<label for="r31" class="ident">op</label> <a href="../../../../../../pkg/builtin.html#name-string" class="ident">string</a>,</code></span>
+<span class="codeline" id="line-115"><code>	<label for="r32" class="ident">onRetry</label> <span class="keyword">func</span>(<label for="r33" class="ident">attempt</label> <a href="../../../../../../pkg/builtin.html#name-int" class="ident">int</a>, <label for="r34" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>),</code></span>
+<span class="codeline" id="line-116"><code>	<label for="r35" class="ident">fn</label> <span class="keyword">func</span>() (<label for="r29" class="ident">T</label>, <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>),</code></span>
+<span class="codeline" id="line-117"><code>) (<label for="r36" class="ident">_</label> <label for="r29" class="ident">T</label>, <label for="r37" class="ident">err</label> <a href="../../../../../../pkg/builtin.html#name-error" class="ident">error</a>) {</code></span>
+<span class="codeline" id="line-118"><code>	<span class="keyword">var</span> <label for="r38" class="ident">zero</label> <label for="r29" class="ident">T</label></code></span>
+<span class="codeline" id="line-119"><code>	<label for="r39" class="ident">timeoutRetries</label> := <span class="lit-number">0</span></code></span>
+<span class="codeline" id="line-120"><code>	<label for="r40" class="ident">retryAttempt</label> := <span class="lit-number">0</span></code></span>
+<span class="codeline" id="line-121"><code>	<span class="keyword">for</span> {</code></span>
+<span class="codeline" id="line-122"><code>		<span class="keyword">if</span> <label for="r41" class="ident">err</label> := <label for="r30" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>(); <label for="r41" class="ident">err</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-123"><code>			<span class="keyword">return</span> <label for="r38" class="ident">zero</label>, <label for="r41" class="ident">err</label></code></span>
+<span class="codeline" id="line-124"><code>		}</code></span>
+<span class="codeline" id="line-125"><code></code></span>
+<span class="codeline" id="line-126"><code>		<label for="r42" class="ident">result</label>, <label for="r43" class="ident">err</label> := <label for="r35" class="ident">fn</label>()</code></span>
+<span class="codeline" id="line-127"><code>		<span class="keyword">if</span> <label for="r44" class="ident">_</label>, <label for="r45" class="ident">ok</label> := <a href="../../../../../../pkg/github.com/gotd/td/tgerr.html" class="ident i10">tgerr</a>.<a href="../../tgerr/flood_wait.go.html#line-24" class="ident">AsFloodWait</a>(<label for="r43" class="ident">err</label>); <label for="r45" class="ident">ok</label> {</code></span>
+<span class="codeline" id="line-128"><code>			<span class="comment">// Let Scheduler of the request shrink its window before sleeping,</span></code></span>
+<span class="codeline" id="line-129"><code><span class="comment">			// as the request is retried here while still holding its slot.</span></code></span>
+<span class="codeline" id="line-130"><code>			<a href="scheduler.go.html#line-224" class="ident">reportBackoff</a>(<label for="r30" class="ident">ctx</label>, <label for="r43" class="ident">err</label>)</code></span>
+<span class="codeline" id="line-131"><code>		}</code></span>
+<span class="codeline" id="line-132"><code>		<span class="keyword">if</span> <label for="r46" class="ident">flood</label>, <label for="r47" class="ident">waitErr</label> := <a href="../../../../../../pkg/github.com/gotd/td/tgerr.html" class="ident i10">tgerr</a>.<a href="../../tgerr/flood_wait.go.html#line-57" class="ident">FloodWait</a>(<label for="r30" class="ident">ctx</label>, <label for="r43" class="ident">err</label>); <label for="r47" class="ident">waitErr</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-133"><code>			<span class="keyword">if</span> <label for="r46" class="ident">flood</label> {</code></span>
+<span class="codeline" id="line-134"><code>				<span class="comment">// FloodWait helper already slept required amount.</span></code></span>
+<span class="codeline" id="line-135"><code>				<span class="keyword">if</span> <label for="r48" class="ident">ctxErr</label> := <label for="r30" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>(); <label for="r48" class="ident">ctxErr</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-136"><code>					<span class="keyword">return</span> <label for="r38" class="ident">zero</label>, <label for="r48" class="ident">ctxErr</label></code></span>
+<span class="codeline" id="line-137"><code>				}</code></span>
+<span class="codeline" id="line-138"><code>				<label for="r40" class="ident">retryAttempt</label>++</code></span>
+<span class="codeline" id="line-139"><code>				<span class="keyword">if</span> <label for="r32" class="ident">onRetry</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-140"><code>					<label for="r32" class="ident">onRetry</label>(<label for="r40" class="ident">retryAttempt</label>, <label for="r47" class="ident">waitErr</label>)</code></span>
+<span class="codeline" id="line-141"><code>				}</code></span>
+<span class="codeline" id="line-142"><code>				<span class="keyword">continue</span></code></span>
+<span class="codeline" id="line-143"><code>			}</code></span>
+<span class="codeline" id="line-144"><code>			<span class="keyword">if</span> <a href="#line-79" class="ident">isRetryable</a>(<label for="r30" class="ident">ctx</label>, <label for="r47" class="ident">waitErr</label>) {</code></span>
+<span class="codeline" id="line-145"><code>				<span class="comment">// Timeout can happen on unstable proxy links, a closed</span></code></span>
+<span class="codeline" id="line-146"><code><span class="comment">				// connection under load; retry with bounded attempts to</span></code></span>
+<span class="codeline" id="line-147"><code><span class="comment">				// avoid infinite tight loops.</span></code></span>
+<span class="codeline" id="line-148"><code>				<label for="r39" class="ident">timeoutRetries</label>++</code></span>
+<span class="codeline" id="line-149"><code>				<span class="keyword">if</span> <label for="r39" class="ident">timeoutRetries</label> &gt;= <a href="#line-19" class="ident">maxRetryAttempts</a> {</code></span>
+<span class="codeline" id="line-150"><code>					<span class="comment">// Not retried: the error is reported by release of the</span></code></span>
+<span class="codeline" id="line-151"><code><span class="comment">					// request, so it is not reported here.</span></code></span>
+<span class="codeline" id="line-152"><code>					<span class="keyword">return</span> <label for="r38" class="ident">zero</label>, <a href="#line-21" class="ident">retryLimitErr</a>(<label for="r30" class="ident">ctx</label>, <label for="r31" class="ident">op</label>, <label for="r39" class="ident">timeoutRetries</label>, <label for="r47" class="ident">waitErr</label>)</code></span>
+<span class="codeline" id="line-153"><code>				}</code></span>
+<span class="codeline" id="line-154"><code>				<a href="scheduler.go.html#line-224" class="ident">reportBackoff</a>(<label for="r30" class="ident">ctx</label>, <label for="r47" class="ident">waitErr</label>)</code></span>
+<span class="codeline" id="line-155"><code>				<span class="keyword">if</span> <a href="#line-62" class="ident">isConnError</a>(<label for="r47" class="ident">waitErr</label>) {</code></span>
+<span class="codeline" id="line-156"><code>					<span class="keyword">if</span> <label for="r49" class="ident">err</label> := <a href="#line-98" class="ident">retryConn</a>(<label for="r30" class="ident">ctx</label>, <label for="r31" class="ident">op</label>, <label for="r39" class="ident">timeoutRetries</label>, <label for="r47" class="ident">waitErr</label>); <label for="r49" class="ident">err</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-157"><code>						<span class="keyword">return</span> <label for="r38" class="ident">zero</label>, <label for="r49" class="ident">err</label></code></span>
+<span class="codeline" id="line-158"><code>					}</code></span>
+<span class="codeline" id="line-159"><code>				}</code></span>
+<span class="codeline" id="line-160"><code>				<label for="r40" class="ident">retryAttempt</label>++</code></span>
+<span class="codeline" id="line-161"><code>				<span class="keyword">if</span> <label for="r32" class="ident">onRetry</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
+<span class="codeline" id="line-162"><code>					<label for="r32" class="ident">onRetry</label>(<label for="r40" class="ident">retryAttempt</label>, <label for="r47" class="ident">waitErr</label>)</code></span>
+<span class="codeline" id="line-163"><code>				}</code></span>
+<span class="codeline" id="line-164"><code>				<span class="keyword">continue</span></code></span>
+<span class="codeline" id="line-165"><code>			}</code></span>
+<span class="codeline" id="line-166"><code>			<span class="keyword">return</span> <label for="r38" class="ident">zero</label>, <label for="r47" class="ident">waitErr</label></code></span>
+<span class="codeline" id="line-167"><code>		}</code></span>
+<span class="codeline" id="line-168"><code></code></span>
+<span class="codeline" id="line-169"><code>		<span class="keyword">return</span> <label for="r42" class="ident">result</label>, <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a></code></span>
+<span class="codeline" id="line-170"><code>	}</code></span>
+<span class="codeline" id="line-171"><code>}</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

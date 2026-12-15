@@ -68,6 +68,14 @@ input[id=i1]:checked ~pre .i1
 <span class="codeline" id="line-28"><code></code></span>
 <span class="codeline" id="line-29"><code><span class="comment">// ErrEngineClosed means that engine was closed.</span></code></span>
 <span class="codeline" id="line-30"><code><span class="keyword">var</span> <a href="../../../../../pkg/github.com/gotd/td/rpc.html#name-ErrEngineClosed" class="ident">ErrEngineClosed</a> = <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i1">errors</a>.<a href="../../../go-faster/errors/errors.go.html#line-22" class="ident">New</a>(<span class="lit-string">"engine was closed"</span>)</code></span>
+<span class="codeline" id="line-31"><code></code></span>
+<span class="codeline" id="line-32"><code><span class="comment">// ErrResultLost means that the engine was closed after the server</span></code></span>
+<span class="codeline" id="line-33"><code><span class="comment">// acknowledged a request but before its result arrived: the server may</span></code></span>
+<span class="codeline" id="line-34"><code><span class="comment">// have processed it, so it is not resent transparently. Callers that know</span></code></span>
+<span class="codeline" id="line-35"><code><span class="comment">// the request is idempotent (e.g. upload.getFile) may send it again.</span></code></span>
+<span class="codeline" id="line-36"><code><span class="comment">//</span></code></span>
+<span class="codeline" id="line-37"><code><span class="comment">// The error also matches context.Canceled, as before it existed.</span></code></span>
+<span class="codeline" id="line-38"><code><span class="keyword">var</span> <a href="../../../../../pkg/github.com/gotd/td/rpc.html#name-ErrResultLost" class="ident">ErrResultLost</a> = <a href="../../../../../pkg/github.com/go-faster/errors.html" class="ident i1">errors</a>.<a href="../../../go-faster/errors/errors.go.html#line-22" class="ident">New</a>(<span class="lit-string">"result lost: engine closed after acknowledge"</span>)</code></span>
 </pre><pre id="footer">
 <table><tr><td><img src="../../../../../png/zigo101-twitter.png"></td>
 <td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)

@@ -388,7 +388,7 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-144"><code>	}</code></span>
 <span class="codeline" id="line-145"><code></code></span>
 <span class="codeline" id="line-146"><code>	<span class="comment">// Ask server for the current offset window and cache returned range.</span></code></span>
-<span class="codeline" id="line-147"><code>	<span class="keyword">for</span> <label for="r41" class="ident">attempt</label> := <span class="lit-number">0</span>; <label for="r41" class="ident">attempt</label> &lt; <a href="retry.go.html#line-14" class="ident">maxRetryAttempts</a>; <label for="r41" class="ident">attempt</label>++ {</code></span>
+<span class="codeline" id="line-147"><code>	<span class="keyword">for</span> <label for="r41" class="ident">attempt</label> := <span class="lit-number">0</span>; <label for="r41" class="ident">attempt</label> &lt; <a href="retry.go.html#line-19" class="ident">maxRetryAttempts</a>; <label for="r41" class="ident">attempt</label>++ {</code></span>
 <span class="codeline" id="line-148"><code>		<span class="keyword">if</span> <label for="r42" class="ident">err</label> := <label for="r37" class="ident">ctx</label>.<a href="../../../../../context/context.go.html#line-115" class="ident">Err</a>(); <label for="r42" class="ident">err</label> != <a href="../../../../../../pkg/builtin.html#name-nil" class="ident">nil</a> {</code></span>
 <span class="codeline" id="line-149"><code>			<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/gotd/td/tg.html" class="ident i9">tg</a>.<a href="../../tg/tl_file_hash_gen.go.html#line-37" class="ident">FileHash</a>{}, <label for="r42" class="ident">err</label></code></span>
 <span class="codeline" id="line-150"><code>		}</code></span>
@@ -405,10 +405,10 @@ input[id=i9]:checked ~pre .i9
 <span class="codeline" id="line-161"><code>		}</code></span>
 <span class="codeline" id="line-162"><code>	}</code></span>
 <span class="codeline" id="line-163"><code></code></span>
-<span class="codeline" id="line-164"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/gotd/td/tg.html" class="ident i9">tg</a>.<a href="../../tg/tl_file_hash_gen.go.html#line-37" class="ident">FileHash</a>{}, <a href="retry.go.html#line-16" class="ident">retryLimitErr</a>(</code></span>
+<span class="codeline" id="line-164"><code>	<span class="keyword">return</span> <a href="../../../../../../pkg/github.com/gotd/td/tg.html" class="ident i9">tg</a>.<a href="../../tg/tl_file_hash_gen.go.html#line-37" class="ident">FileHash</a>{}, <a href="retry.go.html#line-21" class="ident">retryLimitErr</a>(</code></span>
 <span class="codeline" id="line-165"><code>		<label for="r37" class="ident">ctx</label>,</code></span>
 <span class="codeline" id="line-166"><code>		<a href="retry_event.go.html#line-15" class="ident">RetryOperationGetFileHashes</a>,</code></span>
-<span class="codeline" id="line-167"><code>		<a href="retry.go.html#line-14" class="ident">maxRetryAttempts</a>,</code></span>
+<span class="codeline" id="line-167"><code>		<a href="retry.go.html#line-19" class="ident">maxRetryAttempts</a>,</code></span>
 <span class="codeline" id="line-168"><code>		<a href="../../../../../../pkg/github.com/go-faster/errors.html" class="ident i7">errors</a>.<a href="../../../../go-faster/errors/format.go.html#line-45" class="ident">Errorf</a>(<span class="lit-string">"hash for offset %d not found"</span>, <label for="r38" class="ident">offset</label>),</code></span>
 <span class="codeline" id="line-169"><code>	)</code></span>
 <span class="codeline" id="line-170"><code>}</code></span>

@@ -29,7 +29,7 @@
 	<span class="nodocs">    <a href="../../../../src/github.com/gotd/td/tdsync/supervisor.go.html">supervisor.go</a></span></div>
 <div id="exported-types"><span class="title">Package-Level Type Names<span class="title-stat"><i> (total 6, in which 5 are exported)</i></span></span>
 
-<div id="exported-types-buttons" class="js-on">	/* sort exporteds by: <label id="sort-types-by-alphabet" class="button">alphabet</label> | <label id="sort-types-by-popularity" class="button">popularity</label> */</div><div class="anchor type-res" id="name-CancellableGroup" data-popularity="225">	<input type='checkbox' class="fold" id="CancellableGroup-fold-content"><label for="CancellableGroup-fold-content"> <a href="../../../../use/github.com/gotd/td/tdsync..CancellableGroup.html">type</a> <a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-13">CancellableGroup</a> <i>(struct)</i></label><span id='CancellableGroup-fold-content-docs' class="fold-docs">
+<div id="exported-types-buttons" class="js-on">	/* sort exporteds by: <label id="sort-types-by-alphabet" class="button">alphabet</label> | <label id="sort-types-by-popularity" class="button">popularity</label> */</div><div class="anchor type-res" id="name-CancellableGroup" data-popularity="275">	<input type='checkbox' class="fold" id="CancellableGroup-fold-content"><label for="CancellableGroup-fold-content"> <a href="../../../../use/github.com/gotd/td/tdsync..CancellableGroup.html">type</a> <a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-13">CancellableGroup</a> <i>(struct)</i></label><span id='CancellableGroup-fold-content-docs' class="fold-docs">
 <span class="md-text">		CancellableGroup is simple wrapper around
 		errgroup.Group to make group cancellation easier.
 		Unlike WaitGroup and errgroup.Group this is not allowed to use zero value.</span>
@@ -39,11 +39,16 @@
 			<span class="nodocs"><a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-14">cancel</a> <i><a href="../../../context.html">context</a>.<a href="../../../context.html#name-CancelFunc">CancelFunc</a></i></span></i></span><span class="hidden"><i>
 			<span class="nodocs"><a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-17">ctx</a> <i><a href="../../../context.html">context</a>.<a href="../../../context.html#name-Context">Context</a></i></span></i></span><span class="hidden"><i>
 			<span class="nodocs"><a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-16">group</a> <i>*<a href="../../../golang.org/x/sync/errgroup.html">errgroup</a>.<a href="../../../golang.org/x/sync/errgroup.html#name-Group">Group</a></i></span></i></span></span>
-		<input type='checkbox' class="fold" id="CancellableGroup-fold-methods"><label for="CancellableGroup-fold-methods">Methods (<i>total 3, all are exported</i>)</label><span id='CancellableGroup-fold-methods-items' class="fold-items"><span>
-			<input type='checkbox' class="fold" id="CancellableGroup-fold-method-Cancel"><label for="CancellableGroup-fold-method-Cancel">(*CancellableGroup) <a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-55">Cancel</a>()</label><span id='CancellableGroup-fold-method-Cancel-docs' class="fold-docs">
+		<input type='checkbox' class="fold" id="CancellableGroup-fold-methods"><label for="CancellableGroup-fold-methods">Methods (<i>total 4, all are exported</i>)</label><span id='CancellableGroup-fold-methods-items' class="fold-items"><span>
+			<input type='checkbox' class="fold" id="CancellableGroup-fold-method-Cancel"><label for="CancellableGroup-fold-method-Cancel">(*CancellableGroup) <a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-62">Cancel</a>()</label><span id='CancellableGroup-fold-method-Cancel-docs' class="fold-docs">
 <span class="md-text">				Cancel cancels all goroutines in group.
 				
 				Note: context cancellation error will be returned by Wait().</span>
+</span></span><span>
+			<input type='checkbox' class="fold" id="CancellableGroup-fold-method-Context"><label for="CancellableGroup-fold-method-Context">(*CancellableGroup) <a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-55">Context</a>() <a href="../../../context.html">context</a>.<a href="../../../context.html#name-Context">Context</a></label><span id='CancellableGroup-fold-method-Context-docs' class="fold-docs">
+<span class="md-text">				Context returns the context of the group: it is done when the group is
+				canceled or a call of Go returned an error. Wait on it instead of starting
+				a goroutine that only waits.</span>
 </span></span><span>
 			<input type='checkbox' class="fold" id="CancellableGroup-fold-method-Go"><label for="CancellableGroup-fold-method-Go">(*CancellableGroup) <a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-46">Go</a>(f func(ctx <a href="../../../context.html">context</a>.<a href="../../../context.html#name-Context">Context</a>) <a href="../../../builtin.html#name-error">error</a>)</label><span id='CancellableGroup-fold-method-Go-docs' class="fold-docs">
 <span class="md-text">				Go calls the given function in a new goroutine.
@@ -51,7 +56,7 @@
 				The first call to return a non-nil error cancels the group; its error will be
 				returned by Wait.</span>
 </span></span><span>
-			<input type='checkbox' class="fold" id="CancellableGroup-fold-method-Wait"><label for="CancellableGroup-fold-method-Wait">(*CancellableGroup) <a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-62">Wait</a>() <a href="../../../builtin.html#name-error">error</a></label><span id='CancellableGroup-fold-method-Wait-docs' class="fold-docs">
+			<input type='checkbox' class="fold" id="CancellableGroup-fold-method-Wait"><label for="CancellableGroup-fold-method-Wait">(*CancellableGroup) <a href="../../../../src/github.com/gotd/td/tdsync/cancel_group.go.html#line-69">Wait</a>() <a href="../../../builtin.html#name-error">error</a></label><span id='CancellableGroup-fold-method-Wait-docs' class="fold-docs">
 <span class="md-text">				Wait blocks until all function calls from the Go method have returned, then
 				returns the first non-nil error (if any) from them.
 				Wait also cancels the group context and releases its connection to the parent.</span>
@@ -59,7 +64,7 @@
 		<input type='checkbox' class="fold" id="CancellableGroup-fold-results"><label for="CancellableGroup-fold-results">As Outputs Of (<i>at least one exported</i>)</label><span id='CancellableGroup-fold-results-items' class="fold-items"><span>
 			func <a href="#name-NewCancellableGroup">NewCancellableGroup</a>(parent <a href="../../../context.html">context</a>.<a href="../../../context.html#name-Context">Context</a>) *<b>CancellableGroup</b></span></span>
 
-</span></div><div class="anchor type-res" id="name-LogGroup" data-popularity="275">	<input type='checkbox' class="fold" id="LogGroup-fold-content"><label for="LogGroup-fold-content"> <a href="../../../../use/github.com/gotd/td/tdsync..LogGroup.html">type</a> <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-14">LogGroup</a> <i>(struct)</i></label><span id='LogGroup-fold-content-docs' class="fold-docs">
+</span></div><div class="anchor type-res" id="name-LogGroup" data-popularity="325">	<input type='checkbox' class="fold" id="LogGroup-fold-content"><label for="LogGroup-fold-content"> <a href="../../../../use/github.com/gotd/td/tdsync..LogGroup.html">type</a> <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-14">LogGroup</a> <i>(struct)</i></label><span id='LogGroup-fold-content-docs' class="fold-docs">
 <span class="md-text">		LogGroup is simple wrapper around CancellableGroup to log task state.
 		Unlike WaitGroup and errgroup.Group this is not allowed to use zero value.</span>
 
@@ -68,11 +73,14 @@
 			<span class="nodocs"><a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-18">clock</a> <i><a href="clock.html">clock</a>.<a href="clock.html#name-Clock">Clock</a></i></span></i></span><span class="hidden"><i>
 			<span class="nodocs"><a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-15">group</a> <i><a href="#name-CancellableGroup">CancellableGroup</a></i></span></i></span><span class="hidden"><i>
 			<span class="nodocs"><a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-17">log</a> <i><a href="../log.html">log</a>.<a href="../log.html#name-Logger">Logger</a></i></span></i></span></span>
-		<input type='checkbox' class="fold" id="LogGroup-fold-methods"><label for="LogGroup-fold-methods">Methods (<i>total 4, all are exported</i>)</label><span id='LogGroup-fold-methods-items' class="fold-items"><span>
-			<input type='checkbox' class="fold" id="LogGroup-fold-method-Cancel"><label for="LogGroup-fold-method-Cancel">(*LogGroup) <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-60">Cancel</a>()</label><span id='LogGroup-fold-method-Cancel-docs' class="fold-docs">
+		<input type='checkbox' class="fold" id="LogGroup-fold-methods"><label for="LogGroup-fold-methods">Methods (<i>total 5, all are exported</i>)</label><span id='LogGroup-fold-methods-items' class="fold-items"><span>
+			<input type='checkbox' class="fold" id="LogGroup-fold-method-Cancel"><label for="LogGroup-fold-method-Cancel">(*LogGroup) <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-65">Cancel</a>()</label><span id='LogGroup-fold-method-Cancel-docs' class="fold-docs">
 <span class="md-text">				Cancel cancels all goroutines in group.
 				
 				Note: context cancellation error will be returned by Wait().</span>
+</span></span><span>
+			<input type='checkbox' class="fold" id="LogGroup-fold-method-Context"><label for="LogGroup-fold-method-Context">(*LogGroup) <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-58">Context</a>() <a href="../../../context.html">context</a>.<a href="../../../context.html#name-Context">Context</a></label><span id='LogGroup-fold-method-Context-docs' class="fold-docs">
+<span class="md-text">				Context returns the context of the group, see CancellableGroup.Context.</span>
 </span></span><span>
 			<input type='checkbox' class="fold" id="LogGroup-fold-method-Go"><label for="LogGroup-fold-method-Go">(*LogGroup) <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-39">Go</a>(taskName <a href="../../../builtin.html#name-string">string</a>, f func(groupCtx <a href="../../../context.html">context</a>.<a href="../../../context.html#name-Context">Context</a>) <a href="../../../builtin.html#name-error">error</a>)</label><span id='LogGroup-fold-method-Go-docs' class="fold-docs">
 <span class="md-text">				Go calls the given function in a new goroutine.
@@ -83,7 +91,7 @@
 			<input type='checkbox' class="fold" id="LogGroup-fold-method-SetClock"><label for="LogGroup-fold-method-SetClock">(*LogGroup) <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-31">SetClock</a>(c <a href="clock.html">clock</a>.<a href="clock.html#name-Clock">Clock</a>)</label><span id='LogGroup-fold-method-SetClock-docs' class="fold-docs">
 <span class="md-text">				SetClock sets Clock to use.</span>
 </span></span><span>
-			<input type='checkbox' class="fold" id="LogGroup-fold-method-Wait"><label for="LogGroup-fold-method-Wait">(*LogGroup) <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-66">Wait</a>() <a href="../../../builtin.html#name-error">error</a></label><span id='LogGroup-fold-method-Wait-docs' class="fold-docs">
+			<input type='checkbox' class="fold" id="LogGroup-fold-method-Wait"><label for="LogGroup-fold-method-Wait">(*LogGroup) <a href="../../../../src/github.com/gotd/td/tdsync/log_group.go.html#line-71">Wait</a>() <a href="../../../builtin.html#name-error">error</a></label><span id='LogGroup-fold-method-Wait-docs' class="fold-docs">
 <span class="md-text">				Wait blocks until all function calls from the Go method have returned, then
 				returns the first non-nil error (if any) from them.</span>
 </span></span></span>

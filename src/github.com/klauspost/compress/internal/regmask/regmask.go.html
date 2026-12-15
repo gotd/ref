@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: regmask.go in package github.com/klauspost/compress/internal/regmask</title>
+<link href="../../../../../../css/auto-v0.8.7.css" rel="stylesheet">
+<script src="../../../../../../jvs/golds-v0.8.7.js"></script>
+<body onload="onPageLoad()"><div>
+
+<pre id="header"><code><span class="title">Source File</span>
+	regmask.go
+
+<span class="title">Belonging Package</span>
+	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html">github.com/klauspost/compress/internal/regmask</a>
+</code></pre>
+
+<pre class="line-numbers">
+<span class="codeline" id="line-1"><code><span class="comment">//go:build !386</span></code></span>
+<span class="codeline" id="line-2"><code></code></span>
+<div class="anchor" id="doc"><span class="codeline" id="line-3"><code><span class="comment">// Package regmask provides masks for variable shift counts.</span></code></span>
+<span class="codeline" id="line-4"><code><span class="comment">//</span></code></span>
+<span class="codeline" id="line-5"><code><span class="comment">// Go defines a shift by more than the width of the shifted value as producing</span></code></span>
+<span class="codeline" id="line-6"><code><span class="comment">// zero, so the compiler has to guard every variable shift against that: on</span></code></span>
+<span class="codeline" id="line-7"><code><span class="comment">// amd64 with a CMP and an SBB, on arm64 with a CMP and a CSEL, and so on. When</span></code></span>
+<span class="codeline" id="line-8"><code><span class="comment">// the count is known to be smaller than the width anyway, masking it with the</span></code></span>
+<span class="codeline" id="line-9"><code><span class="comment">// width minus one lets the compiler drop the guard. The mask itself costs</span></code></span>
+<span class="codeline" id="line-10"><code><span class="comment">// nothing on the architectures whose shift instructions already use only the</span></code></span>
+<span class="codeline" id="line-11"><code><span class="comment">// low bits of the count, which the compiler knows about.</span></code></span>
+<span class="codeline" id="line-12"><code><span class="comment">//</span></code></span>
+<span class="codeline" id="line-13"><code><span class="comment">// Each constant is named for the width of the value being shifted and the type</span></code></span>
+<span class="codeline" id="line-14"><code><span class="comment">// of the shift count, and may only be used where the count is always smaller</span></code></span>
+<span class="codeline" id="line-15"><code><span class="comment">// than that width:</span></code></span>
+<span class="codeline" id="line-16"><code><span class="comment">//</span></code></span>
+<span class="codeline" id="line-17"><code><span class="comment">//	x := y &gt;&gt; (n &amp; regmask.Shift64ByUint) // y is 64 bits, n is a uint below 64</span></code></span></div><span class="codeline" id="line-18"><code><span class="keyword">package</span> regmask</code></span>
+<span class="codeline" id="line-19"><code></code></span>
+<span class="codeline" id="line-20"><code><span class="keyword">const</span> (</code></span>
+<span class="codeline" id="line-21"><code>	<span class="comment">// ShiftNByUint8 - shifting an N bit value by a uint8</span></code></span>
+<span class="codeline" id="line-22"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift8ByUint8" class="ident">Shift8ByUint8</a>  = <span class="lit-number">7</span></code></span>
+<span class="codeline" id="line-23"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift16ByUint8" class="ident">Shift16ByUint8</a> = <span class="lit-number">15</span></code></span>
+<span class="codeline" id="line-24"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift32ByUint8" class="ident">Shift32ByUint8</a> = <span class="lit-number">31</span></code></span>
+<span class="codeline" id="line-25"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift64ByUint8" class="ident">Shift64ByUint8</a> = <span class="lit-number">63</span></code></span>
+<span class="codeline" id="line-26"><code></code></span>
+<span class="codeline" id="line-27"><code>	<span class="comment">// ShiftNByUint16 - shifting an N bit value by a uint16</span></code></span>
+<span class="codeline" id="line-28"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift8ByUint16" class="ident">Shift8ByUint16</a>  = <a href="#line-22" class="ident">Shift8ByUint8</a></code></span>
+<span class="codeline" id="line-29"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift16ByUint16" class="ident">Shift16ByUint16</a> = <a href="#line-23" class="ident">Shift16ByUint8</a></code></span>
+<span class="codeline" id="line-30"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift32ByUint16" class="ident">Shift32ByUint16</a> = <a href="#line-24" class="ident">Shift32ByUint8</a></code></span>
+<span class="codeline" id="line-31"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift64ByUint16" class="ident">Shift64ByUint16</a> = <a href="#line-25" class="ident">Shift64ByUint8</a></code></span>
+<span class="codeline" id="line-32"><code></code></span>
+<span class="codeline" id="line-33"><code>	<span class="comment">// ShiftNByUint32 - shifting an N bit value by a uint32</span></code></span>
+<span class="codeline" id="line-34"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift8ByUint32" class="ident">Shift8ByUint32</a>  = <a href="#line-22" class="ident">Shift8ByUint8</a></code></span>
+<span class="codeline" id="line-35"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift16ByUint32" class="ident">Shift16ByUint32</a> = <a href="#line-23" class="ident">Shift16ByUint8</a></code></span>
+<span class="codeline" id="line-36"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift32ByUint32" class="ident">Shift32ByUint32</a> = <a href="#line-24" class="ident">Shift32ByUint8</a></code></span>
+<span class="codeline" id="line-37"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift64ByUint32" class="ident">Shift64ByUint32</a> = <a href="#line-25" class="ident">Shift64ByUint8</a></code></span>
+<span class="codeline" id="line-38"><code></code></span>
+<span class="codeline" id="line-39"><code>	<span class="comment">// ShiftNByUint64 - shifting an N bit value by a uint64</span></code></span>
+<span class="codeline" id="line-40"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift8ByUint64" class="ident">Shift8ByUint64</a>  = <a href="#line-22" class="ident">Shift8ByUint8</a></code></span>
+<span class="codeline" id="line-41"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift16ByUint64" class="ident">Shift16ByUint64</a> = <a href="#line-23" class="ident">Shift16ByUint8</a></code></span>
+<span class="codeline" id="line-42"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift32ByUint64" class="ident">Shift32ByUint64</a> = <a href="#line-24" class="ident">Shift32ByUint8</a></code></span>
+<span class="codeline" id="line-43"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift64ByUint64" class="ident">Shift64ByUint64</a> = <a href="#line-25" class="ident">Shift64ByUint8</a></code></span>
+<span class="codeline" id="line-44"><code></code></span>
+<span class="codeline" id="line-45"><code>	<span class="comment">// ShiftNByUint - shifting an N bit value by a uint</span></code></span>
+<span class="codeline" id="line-46"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift8ByUint" class="ident">Shift8ByUint</a>  = <a href="#line-22" class="ident">Shift8ByUint8</a></code></span>
+<span class="codeline" id="line-47"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift16ByUint" class="ident">Shift16ByUint</a> = <a href="#line-23" class="ident">Shift16ByUint8</a></code></span>
+<span class="codeline" id="line-48"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift32ByUint" class="ident">Shift32ByUint</a> = <a href="#line-24" class="ident">Shift32ByUint8</a></code></span>
+<span class="codeline" id="line-49"><code>	<a href="../../../../../../pkg/github.com/klauspost/compress/internal/regmask.html#name-Shift64ByUint" class="ident">Shift64ByUint</a> = <a href="#line-25" class="ident">Shift64ByUint8</a></code></span>
+<span class="codeline" id="line-50"><code>)</code></span>
+</pre><pre id="footer">
+<table><tr><td><img src="../../../../../../png/zigo101-twitter.png"></td>
+<td>The pages are generated with <a href="https://go101.org/apps-and-libs/golds.html"><b>Golds</b></a> <i>v0.8.7</i>. (GOOS=linux GOARCH=amd64)
+<b>Golds</b> is a <a href="https://go101.org">Go 101</a> project developed by <a href="https://tapirgames.com">Tapir Liu</a>.
+PR and bug reports are welcome and can be submitted to <a href="https://github.com/go101/golds">the issue list</a>.
+Please follow <a href="https://twitter.com/zigo_101">@zigo_101</a> (reachable from the left QR code) to get the latest news of <b>Golds</b>.</td></tr></table></pre>
